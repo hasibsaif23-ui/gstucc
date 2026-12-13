@@ -349,29 +349,40 @@ export function answerClubQuestion(
       };
     }
 
-    // Specific secretary role search (e.g. "who is the IT secretary", "finance secretary", "PR secretary", "HR secretary")
-    const specificRoleMatches = EXECUTIVE_COMMITTEE_2025_26.filter((m) => {
-      const posWords = extractKeywords(m.position);
-      return posWords.length > 0 && posWords.some((pw) => pw.length >= 2 && q.includes(pw));
-    });
-    if (
-      specificRoleMatches.length > 0 &&
-      specificRoleMatches.length <= 4 &&
-      !/(committee|board|leader|executive)/.test(q)
-    ) {
-      return {
-        topic: "committee",
-        text:
-          `Here's who holds that role in the 2025–26 Executive Committee:\n\n` +
-          specificRoleMatches
-            .map(
-              (m) =>
-                `• ${m.position}: ${m.name}${m.department ? ` (${m.department}${m.batch ? `, ${m.batch}` : ""})` : ""}`
-            )
-            .join("\n"),
-        links: [{ label: "Browse Full 38-Member Roster", href: "/committee" }],
-        followUps: ["Who is the President & GS?", "Tell me more"],
-      };
+    // Specific non-board secretary/director role search (e.g., "who is the IT secretary", "finance secretary", "PR secretary", "HR secretary")
+    const asksBoardCombo =
+      (/(president|vice|vp)/.test(q) && /(\bgs\b|general secretary)/.test(q)) ||
+      /(committee|board|leader|executive)/.test(q);
+
+    if (!asksBoardCombo) {
+      const normalizedQ = q
+        .replace(/\bgs\b/g, "general secretary")
+        .replace(/\bvp\b/g, "vice-president");
+
+      const specificRoleMatches = EXECUTIVE_COMMITTEE_2025_26.filter((m) => {
+        const posLower = m.position.toLowerCase();
+        if (normalizedQ.includes(posLower)) return true;
+        if (posLower === "general secretary" && normalizedQ.includes("general secretary")) return true;
+        if (posLower === "president" && /\bpresident\b/.test(normalizedQ) && !normalizedQ.includes("vice")) return true;
+        const posWords = extractKeywords(posLower).filter((w) => !["secretary", "assistant", "director", "member"].includes(w));
+        return posWords.length > 0 && posWords.some((pw) => pw.length >= 2 && normalizedQ.includes(pw));
+      });
+
+      if (specificRoleMatches.length > 0 && specificRoleMatches.length <= 4) {
+        return {
+          topic: "committee",
+          text:
+            `Here's who holds that role in the 2025–26 Executive Committee:\n\n` +
+            specificRoleMatches
+              .map(
+                (m) =>
+                  `• ${m.position}: ${m.name}${m.department ? ` (${m.department}${m.batch ? `, ${m.batch}` : ""})` : ""}`
+              )
+              .join("\n"),
+          links: [{ label: "Browse Full 38-Member Roster", href: "/committee" }],
+          followUps: ["Who is the President & GS?", "Tell me more"],
+        };
+      }
     }
 
     const board = EXECUTIVE_COMMITTEE_2025_26.filter((m) => m.tier === "executive-board");
