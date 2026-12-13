@@ -14,7 +14,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { CLUB_WINGS, WingInfo } from "@/data/organization";
-import { BrandWaveCorner } from "@/components/BrandMotifs";
+import { BrandOrbitalArc, BrandWaveCorner } from "@/components/BrandMotifs";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 interface WingVisualConfig {
@@ -88,15 +89,16 @@ export function HowWeBuildLeadersWings() {
       ref={containerRef}
       id="wings"
       aria-label="How GSTU Career Club Builds Leaders Through Six Wings"
-      className="scroll-mt-24 relative bg-white py-20 lg:py-24 border-y border-[#CDE0DD]"
+      className="scroll-mt-28 relative bg-white py-20 lg:py-24 border-y border-[#CDE0DD]"
     >
       <BrandWaveCorner position="top-right" variant="light" />
+      <BrandOrbitalArc className="bottom-8 left-6 h-32 w-32 opacity-75 hidden xl:block" variant="light" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Merged Heading uniting Core Strategy & Constitutional Six Wings */}
-        <div className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <ScrollReveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-              What We Do · Operating Six Constitutional Wings (Art. 4.04 &amp; Schools)
+              What We Do · Six Specialized Wings &amp; Schools
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
               How GSTU Career Club{" "}
@@ -109,12 +111,12 @@ export function HowWeBuildLeadersWings() {
 
           <Link
             href="/about"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#17595D] hover:text-[#063F38] transition-colors cursor-pointer shrink-0"
+            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#17595D] hover:text-[#063F38] transition-colors cursor-pointer shrink-0"
           >
-            <span>Inspect Academic &amp; Wing Structure</span>
+            <span>See Full Wing Structure</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
-        </div>
+        </ScrollReveal>
 
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Interactive Six-Wing Narrative Cards */}
@@ -220,18 +222,22 @@ export function HowWeBuildLeadersWings() {
                       {activeMedia.captionBadge}
                     </p>
                   </div>
-                  <div className="flex gap-1.5">
+                  <div className="flex items-center gap-0.5">
                     {CLUB_WINGS.map((w, idx) => (
                       <button
                         key={`wing-dot-${w.code}`}
                         type="button"
                         aria-label={`View ${w.name}`}
                         onClick={() => setActiveIndex(idx)}
-                        className={cn(
-                          "h-2 rounded-full transition-all cursor-pointer",
-                          idx === activeIndex ? "w-6 bg-[#1ECAD3]" : "w-2 bg-white/35 hover:bg-white/65"
-                        )}
-                      />
+                        className="inline-flex h-8 min-w-[20px] items-center justify-center px-1 cursor-pointer"
+                      >
+                        <span
+                          className={cn(
+                            "block h-2 rounded-full transition-all",
+                            idx === activeIndex ? "w-6 bg-[#1ECAD3]" : "w-2 bg-white/35 hover:bg-white/65"
+                          )}
+                        />
+                      </button>
                     ))}
                   </div>
                 </div>

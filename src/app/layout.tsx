@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatbotProvider } from "@/components/ChatbotContext";
+import { ScrollProgressBar } from "@/components/MotionPrimitives";
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -57,6 +58,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ChatbotProvider>
+          <ScrollProgressBar />
           <Navbar />
           <main id="main-content" className="flex-1">
             {children}

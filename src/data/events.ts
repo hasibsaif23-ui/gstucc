@@ -195,7 +195,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Organizing Committee & Jury Panel",
     image: "/images/events/event_fpc_2026.webp",
     summary:
-      "Multi-round team public speaking & slide storytelling competition empowering freshers with BDT 10,000 total prize pool and certified evaluation.",
+      "Multi-round team speaking and slide storytelling contest giving first-year students jury feedback, certificates, and a BDT 10,000 prize pool.",
     source: "Facebook & Funding Proposal",
   },
   {
@@ -207,7 +207,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Faculty Advisors & Student Ventures",
     image: "/images/events/event_entrepreneurship_fair_2026.webp",
     summary:
-      "Bringing together aspiring student founders, innovation booths, creativity, and entrepreneurial venture showcases.",
+      "Student founders, campus startups, and creative venture booths coming together for GSTU Career Club's first Entrepreneurship Fair.",
     source: "All Info PDF (p. 12)",
   },
   {
@@ -219,7 +219,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Corporate Executives & Academic Mentors",
     image: "/images/events/event_industry_academia_2026.webp",
     summary:
-      "Bridging student skills and corporate talent pipelines to unlock direct internships and graduate career opportunities.",
+      "Connecting student skills with industry expectations to open up internships, mentoring, and graduate job paths.",
     source: "All Info PDF (p. 12)",
   },
   {
@@ -231,7 +231,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Advisory Council & Club Leadership",
     image: "/images/events/club_banner_group.webp",
     summary:
-      "Annual networking gala welcoming newly inducted club members into GSTUCC wings while celebrating departing leaders.",
+      "Annual gathering welcoming newly inducted members into our wings while honoring outgoing committee leaders.",
     source: "Funding Proposal (SL 26) & All Info PDF (p. 3)",
   },
   {
@@ -243,7 +243,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Career Club Resource Team & Facilitators",
     image: "/images/events/event_freshers_skill_dev.webp",
     summary:
-      "Intensive two-day foundational workshop equipping newly inducted freshers with teamwork, corporate etiquette, and verified completion certificates.",
+      "Two-day beginner workshop helping new freshers build teamwork, slide formatting, workplace etiquette, and earn completion certificates.",
     source: "Funding Proposal (SL 25 & 27) & All Info PDF",
   },
   {
@@ -255,7 +255,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "GSTUCC Spoken English Wing",
     image: "/images/events/poster_ielts_spoken_english.webp",
     summary:
-      "Peer-led outdoor speaking circle building confident conversational English, articulation, and impromptu speech poise.",
+      "Peer-led outdoor practice circle helping members speak English more naturally and comfortably in front of others.",
     source: "All Info PDF & Official Facebook Page",
   },
   {
@@ -267,7 +267,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "GSTUCC Organizing & Operations Wing",
     image: "/images/hero_highlights/fb_2025_outreach_team.webp",
     summary:
-      "Executive coordinators planning inter-wing outreach, corporate collaboration drives, and student career readiness operations.",
+      "Committee organizers coordinating campus outreach, partner workshops, and student career programs across wings.",
     source: "Official Facebook Page (Dec 2025)",
   },
   {
@@ -279,7 +279,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "GSTUCC Tech & Skill Development Wing",
     image: "/images/hero_highlights/fb_2025_blockchain_cert.webp",
     summary:
-      "Emerging-technology workshop cohort completing distributed ledger fundamentals and receiving formal achievement certificates.",
+      "Hands-on blockchain workshop cohort completing core distributed ledger lessons and receiving completion certificates.",
     source: "Official Facebook Page (Jul 2025)",
   },
   {
@@ -291,7 +291,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Chartered & Cost Management Mentors",
     image: "/images/hero_highlights/fb_2024_ca_cma_workshop.webp",
     summary:
-      "Comprehensive guidance session unpacking ICAB/ICMAB exam tracks, articleship planning, and corporate finance career growth.",
+      "Practical career session explaining ICAB and ICMAB exam routes, articleship planning, and finance career growth.",
     source: "Official Facebook Page (May 2024)",
   },
   {
@@ -303,7 +303,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Unimust International Ltd.",
     image: "/images/hero_highlights/fb_2023_edu_fair_group.webp",
     summary:
-      "Large-scale international higher-study counseling fair advising students on global university applications, SOPs, and scholarships.",
+      "Campus study-abroad counseling fair helping students explore overseas universities, SOP writing, and scholarship options.",
     source: "Official Facebook Page (Jun 2023)",
   },
   {
@@ -315,7 +315,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "GSTUCC Career Training Facilitators",
     image: "/images/hero_highlights/fb_2023_pgp_1_0.webp",
     summary:
-      "Structured multi-session workshop strengthening CV fundamentals, interview presence, and workplace adaptability for active club members.",
+      "Multi-session career workshop covering clear CV writing, interview confidence, and workplace habits for club members.",
     source: "Official Facebook Page (Jun 2023)",
   },
   {
@@ -327,7 +327,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Jalal Uddin & Hasan Ahmad",
     image: "/images/hero_highlights/fb_2022_professional_grooming.webp",
     summary:
-      "Interactive seminar focused on corporate etiquette, executive presence, and impactful slide delivery guided by invited industry professionals.",
+      "Interactive campus seminar on workplace etiquette, confident presence, and effective slide delivery with invited professionals.",
     source: "Official Facebook Page (Nov 2022)",
   },
   {
@@ -339,7 +339,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Imran Hossain (Founding Advisor) & Core Committee",
     image: "/images/hero_highlights/fb_2021_advisor_meeting.webp",
     summary:
-      "Executive leadership consultation aligning post-pandemic campus reactivation, recruitment standards, and mentorship strategy.",
+      "Leadership planning session with Founding Advisor Imran Hossain setting post-pandemic campus activities, recruitment, and mentoring goals.",
     source: "Official Facebook Page (Dec 2021)",
   },
   {
@@ -351,7 +351,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Founding Executive Team",
     image: "/images/hero_highlights/fb_2017_planning_lab.webp",
     summary:
-      "Pioneering working session organizing early campus workshops, student outreach workflows, and foundational club operations.",
+      "Early working session where founding members planned initial campus workshops and student outreach.",
     source: "Official Facebook Page (Aug 2017)",
   },
   {
@@ -363,7 +363,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Founding Core Committee & Mentors",
     image: "/images/hero_highlights/fb_2017_founding_team.webp",
     summary:
-      "Historic milestone gathering marking the formal establishment era of GSTU Career Club and its founding student community.",
+      "Milestone group gathering from the founding week of GSTU Career Club with our earliest organizers and mentors.",
     source: "Official Facebook Page (Apr 2017)",
   },
   {
@@ -375,7 +375,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "S. M. Shohidul Islam Hridoy, Asshash Health",
     image: "/images/events/event_student_wellbeing.webp",
     summary:
-      "Guided mental wellbeing, emotional stress reset toolkit (5-4-3-2-1 method), and personal development session led by Asshash Health counselor.",
+      "Guided mental wellbeing session introducing the 5-4-3-2-1 stress-reset method and healthy study habits with an Asshash Health counselor.",
     source: "Official Facebook Page (Dec 2026)",
   },
   {
@@ -411,7 +411,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "GSTUCC Tech & Research Wing",
     image: "/images/events/poster_ai_literacy_101.webp",
     summary:
-      "Practical training covering 30+ productivity, research, and modern AI tools for workplace automation and academic efficiency.",
+      "Practical training covering 30+ AI tools for everyday research, writing, productivity, and early-career workflows.",
     source: "All Info PDF (p. 11) & Funding Proposal (SL 30)",
   },
   {
@@ -423,7 +423,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Tahsin Anjum, PhD Candidate, Swinburne University",
     image: "/images/events/poster_write_to_publish.webp",
     summary:
-      "Guiding aspiring student researchers through literature reviews, manuscript structure, and international academic publication.",
+      "Guiding student researchers step by step through literature reviews, paper writing, and international journal publishing.",
     source: "All Info PDF (p. 11)",
   },
   {
@@ -459,7 +459,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
     speakerOrPartner: "Tamanna Akter, HR Professional, SEBPO Bangladesh",
     image: "/images/events/comp_fresher_cv_2025.webp",
     summary:
-      "First-year exclusive competition paired with HR trainer feedback, prizes, and ATS-friendly resume clinics.",
+      "First-year CV competition paired with live HR feedback, prizes, and practical resume review clinics.",
     source: "All Info PDF (p. 6 & p. 11)",
   },
 ];
@@ -489,7 +489,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Freshers’ Presentation Competition 2.0 & 3.0",
     date: "May & Nov 2026",
     category: "Competitions",
-    caption: "Adjudication panel, finalists, and club members celebrating podium storytelling excellence.",
+    caption: "Jury panel, finalists, and club members celebrating the podium winners.",
     url: "/images/events/event_fpc_2026.webp",
     span: "md:col-span-1",
   },
@@ -507,7 +507,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Freshers’ Skill Development Masterclass",
     date: "September 2026",
     category: "Workshops",
-    caption: "Certified participants holding completion credentials after intensive soft-skill workshops.",
+    caption: "Newly inducted members holding their certificates after a two-day skill workshop.",
     url: "/images/events/event_freshers_skill_dev.webp",
     span: "md:col-span-1",
   },
@@ -516,7 +516,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Student Wellbeing & Transition Session",
     date: "August 2026",
     category: "Wellbeing",
-    caption: "Packed classroom dialogue on mental resilience, adaptability, and confidence.",
+    caption: "Students gathered for an open conversation on wellbeing, adjustment, and confidence.",
     url: "/images/events/event_student_wellbeing.webp",
     span: "md:col-span-1",
   },
@@ -525,7 +525,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Career Counselling & Self Development",
     date: "October 2026",
     category: "Mentorship",
-    caption: "Auditorium career strategy masterclass guided by industry leadership.",
+    caption: "Students taking part in an auditorium career strategy talk with industry mentors.",
     url: "/images/events/event_career_counselling.webp",
     span: "md:col-span-2",
   },
@@ -543,7 +543,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Deep Dive into Blockchain & Tech Certification",
     date: "July 2025",
     category: "Tech & Skills",
-    caption: "Graduating workshop participants celebrating emerging tech credentials.",
+    caption: "Workshop participants celebrating their blockchain training certificates.",
     url: "/images/hero_highlights/fb_2025_blockchain_cert.webp",
     span: "md:col-span-1",
   },

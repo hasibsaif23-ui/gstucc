@@ -9,7 +9,22 @@ import { HowWeBuildLeadersWings } from "@/components/HowWeBuildLeadersWings";
 import { BentoEventGallery } from "@/components/BentoEventGallery";
 import { NoticeBoardSection } from "@/components/NoticeBoardSection";
 import { PartnerMarquee } from "@/components/PartnerMarquee";
-import { BrandCrestWatermark, BrandDiagonalRibbon, BrandWaveCorner } from "@/components/BrandMotifs";
+import {
+  BrandBrushHighlight,
+  BrandCrestWatermark,
+  BrandDiagonalRibbon,
+  BrandDiamondDivider,
+  BrandDotGrid4x4,
+  BrandOrbitalArc,
+  BrandWaveCorner,
+} from "@/components/BrandMotifs";
+import {
+  ParallaxBrandLayer,
+  ScrollReveal,
+  SpotlightCard,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import { FeaturedEventsInteractive } from "@/components/HomepageInteractiveSections";
 import { ABOUT_GSTU_INFO, CLUB_IDENTITY, CLUB_PRINCIPLES } from "@/data/organization";
 import { ADVISORY_COUNCIL, EXECUTIVE_COMMITTEE_2025_26 } from "@/data/committee";
@@ -25,12 +40,14 @@ export default function HomePage() {
       <AnimatedCounters />
 
       {/* 2. ABOUT SECTION (PART 1: ABOUT GSTU CAREER CLUB | PART 2: ABOUT GSTU) */}
-      <section id="about" className="scroll-mt-24 relative overflow-hidden bg-[#E7F1EF] py-14 lg:py-18">
+      <section id="about" className="scroll-mt-28 relative overflow-hidden bg-[#E7F1EF] py-14 lg:py-18">
         <BrandWaveCorner position="top-right" variant="light" />
-        <BrandCrestWatermark className="-left-16 bottom-12 h-80 w-80 opacity-[0.045]" />
+        <ParallaxBrandLayer offset={16} className="pointer-events-none absolute -left-16 bottom-12">
+          <BrandCrestWatermark className="relative h-80 w-80 opacity-[0.045]" />
+        </ParallaxBrandLayer>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Part 1: About GSTU Career Club */}
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <ScrollReveal className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="min-w-0 lg:col-span-6 relative">
               <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-[#CDE0DD] bg-white p-2.5 shadow-lg">
                 <div className="relative h-full w-full overflow-hidden rounded-2xl">
@@ -78,13 +95,13 @@ export default function HomePage() {
 
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#17595D] mb-2.5">
-                  Eight Guiding Principles (Constitution Art. 1.02)
+                  Eight Core Values (Constitution Art. 1.03)
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {CLUB_PRINCIPLES.map((principle) => (
                     <span
                       key={principle}
-                      className="rounded-lg border border-[#CDE0DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#232935] shadow-2xs"
+                      className="rounded-lg border border-[#CDE0DD] bg-white px-3 py-1.5 text-xs font-semibold text-[#232935] shadow-2xs transition-colors hover:border-[#17595D] hover:text-[#17595D]"
                     >
                       {principle}
                     </span>
@@ -95,84 +112,89 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#17595D] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
+                  className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#17595D] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
                 >
-                  <span>Explore Club Story &amp; About GSTU</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Read Our Story &amp; About GSTU</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
+
+          <BrandDiamondDivider className="py-1" variant="light" />
 
           {/* Part 2: Dedicated About GSTU Card */}
-          <div className="relative overflow-hidden rounded-3xl border border-[#CDE0DD] bg-white p-6 sm:p-8 shadow-sm">
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935]" />
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="min-w-0 lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#17595D]">
-                  <Landmark className="h-4 w-4 shrink-0" />
-                  <span>About · Part 02 — About GSTU</span>
+          <ScrollReveal delay={0.05}>
+            <div className="relative overflow-hidden rounded-3xl border border-[#CDE0DD] bg-white p-6 sm:p-8 shadow-sm">
+              <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935]" />
+              <BrandDotGrid4x4 className="bottom-4 right-5 h-11 w-11 opacity-40 hidden lg:block" variant="light" />
+              <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+                <div className="min-w-0 lg:col-span-7 space-y-4">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#17595D]">
+                    <Landmark className="h-4 w-4 shrink-0" />
+                    <span>About · Part 02 — About GSTU</span>
+                  </div>
+                  <div className="flex items-center gap-3.5">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#CDE0DD] bg-white p-1">
+                      <Image
+                        src={ABOUT_GSTU_INFO.sealImage}
+                        alt="Gopalganj Science and Technology University Emblem"
+                        fill
+                        sizes="48px"
+                        className="object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-[family-name:var(--font-lexend)] text-xl sm:text-2xl font-bold text-[#232935]">
+                        {ABOUT_GSTU_INFO.title}
+                      </h3>
+                      <p className="font-mono text-xs text-[#4A5A6A]">
+                        Est. {ABOUT_GSTU_INFO.established} · {ABOUT_GSTU_INFO.campusArea} · Motto: &ldquo;{ABOUT_GSTU_INFO.motto}&rdquo;
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#4A5A6A]">
+                    {ABOUT_GSTU_INFO.paragraphs[0]} {ABOUT_GSTU_INFO.paragraphs[1]}
+                  </p>
                 </div>
-                <div className="flex items-center gap-3.5">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#CDE0DD] bg-white p-1">
+
+                <div className="min-w-0 lg:col-span-5">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#CDE0DD]">
                     <Image
-                      src={ABOUT_GSTU_INFO.sealImage}
-                      alt="Gopalganj Science and Technology University Emblem"
+                      src={ABOUT_GSTU_INFO.campusImage}
+                      alt="Gopalganj Science and Technology University Campus"
                       fill
-                      sizes="48px"
-                      className="object-contain"
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover"
                     />
                   </div>
-                  <div>
-                    <h3 className="font-[family-name:var(--font-lexend)] text-xl sm:text-2xl font-bold text-[#232935]">
-                      {ABOUT_GSTU_INFO.title}
-                    </h3>
-                    <p className="font-mono text-xs text-[#4A5A6A]">
-                      Est. {ABOUT_GSTU_INFO.established} · {ABOUT_GSTU_INFO.campusArea} · Motto: &ldquo;{ABOUT_GSTU_INFO.motto}&rdquo;
-                    </p>
-                  </div>
-                </div>
-                <p className="text-sm leading-relaxed text-[#4A5A6A]">
-                  {ABOUT_GSTU_INFO.paragraphs[0]} {ABOUT_GSTU_INFO.paragraphs[1]}
-                </p>
-              </div>
-
-              <div className="min-w-0 lg:col-span-5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#CDE0DD]">
-                  <Image
-                    src={ABOUT_GSTU_INFO.campusImage}
-                    alt="Gopalganj Science and Technology University Campus"
-                    fill
-                    loading="eager"
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover"
-                  />
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
       {/* 3. EVENTS — ANIMATED HIGHLIGHTS MARQUEE + PREVIOUS EVENTS & FLAGSHIP PROGRAMS */}
       <section
         id="events"
-        className="scroll-mt-24 relative overflow-hidden bg-[#E7F1EF]/55 pt-16 pb-14 lg:pt-20 lg:pb-16 border-t border-[#CDE0DD]"
+        className="scroll-mt-28 relative overflow-hidden bg-[#E7F1EF]/55 pt-16 pb-14 lg:pt-20 lg:pb-16 border-t border-[#CDE0DD]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <ScrollReveal className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-                Event Highlights · Continuous Showcase
+                Club Moments · On Campus &amp; Stage
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
                 Moments Across Seminars &amp; Stage
               </h2>
             </div>
             <p className="max-w-md text-sm text-[#4A5A6A]">
-              Select any frame to expand verified photography from GSTU Career Club fairs, competitions, and training workshops.
+              Click any photo to view it full-size with stories and dates from our fairs, competitions, and training workshops.
             </p>
-          </div>
+          </ScrollReveal>
         </div>
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
           <BentoEventGallery showMarquee={true} showGrid={false} />
@@ -184,42 +206,45 @@ export default function HomePage() {
       {/* 4. UPCOMING EVENTS — STRATEGIC ROADMAP PREVIEW */}
       <section
         id="upcoming-events"
-        className="scroll-mt-24 relative bg-[#f8fbfa] py-20 lg:py-24 border-t border-[#CDE0DD]"
+        className="scroll-mt-28 relative overflow-hidden bg-[#f8fbfa] py-20 lg:py-24 border-t border-[#CDE0DD]"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
+        <BrandOrbitalArc className="top-6 right-8 h-36 w-36 opacity-70 hidden md:block" variant="light" />
+        <BrandDotGrid4x4 className="bottom-10 left-8 h-12 w-12 opacity-45 hidden lg:block" variant="light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="mb-10">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-              Strategic Roadmap · Dec 2026 – Dec 2027
+              Upcoming Calendar · Dec 2026 – Dec 2027
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
               Upcoming Club Initiatives
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {ROADMAP_TIMELINE.slice(0, 4).map((item) => (
-              <div
-                key={item.id}
-                className="rounded-2xl border border-[#CDE0DD] bg-white p-5 transition-all hover:border-[#17595D] hover:shadow-md"
-              >
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#17595D]">
-                  {item.date}
-                </span>
-                <h3 className="mt-2 font-[family-name:var(--font-lexend)] text-base font-bold text-[#232935]">
-                  {item.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A6A]">{item.description}</p>
-              </div>
+              <StaggerItem key={item.id}>
+                <SpotlightCard className="h-full rounded-2xl border border-[#CDE0DD] bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#17595D] hover:shadow-md">
+                  <div className="relative z-10">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#17595D]">
+                      {item.date}
+                    </span>
+                    <h3 className="mt-2 font-[family-name:var(--font-lexend)] text-base font-bold text-[#232935]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A6A]">{item.description}</p>
+                  </div>
+                </SpotlightCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
-          {/* Enlarged centered Inspect Complete 13-Month Roadmap CTA below the 4 cards */}
+          {/* Enlarged centered Roadmap CTA below the 4 cards */}
           <div className="mt-10 flex justify-center">
             <Link
               href="/initiatives"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-8 py-4 font-[family-name:var(--font-lexend)] text-sm sm:text-base font-bold text-white shadow-lg shadow-[#17595D]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
+              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-8 py-3.5 font-[family-name:var(--font-lexend)] text-sm sm:text-base font-bold text-white shadow-lg shadow-[#17595D]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
             >
-              <span>Inspect Complete 13-Month Roadmap</span>
+              <span>Explore the 13-Month Roadmap</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -232,15 +257,16 @@ export default function HomePage() {
       {/* 6. TEAM — EXECUTIVE COMMITTEE 2025-26 LEADERSHIP PREVIEW */}
       <section
         id="team"
-        className="scroll-mt-24 relative overflow-hidden bg-gradient-to-br from-[#232935] via-[#13383b] to-[#063F38] text-white"
+        className="scroll-mt-28 relative overflow-hidden bg-gradient-to-br from-[#232935] via-[#13383b] to-[#063F38] text-white"
       >
         <BrandDiagonalRibbon flip={true} />
         <BrandWaveCorner position="top-right" variant="dark" />
+        <BrandDotGrid4x4 className="bottom-10 right-8 h-12 w-12 opacity-45 hidden lg:block" variant="dark" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 lg:py-24 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <ScrollReveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#1ECAD3]">
-                Club Leadership · 2025–26 Term
+                Club Leadership · 2025–26 Charter Roster
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight">
                 Executive Board &amp; Advisory Panel
@@ -248,14 +274,14 @@ export default function HomePage() {
             </div>
             <Link
               href="/committee"
-              className="inline-flex items-center gap-2 rounded-full border border-[#1ECAD3]/40 bg-[#063F38]/70 px-5 py-2.5 text-sm font-semibold text-[#E7F1EF] hover:bg-[#17595D] hover:text-white transition-colors cursor-pointer self-start"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#1ECAD3]/40 bg-[#063F38]/70 px-5 py-2.5 text-sm font-semibold text-[#E7F1EF] hover:bg-[#17595D] hover:text-white transition-colors cursor-pointer self-start"
             >
               <span>View Full Committee List ({EXECUTIVE_COMMITTEE_2025_26.length}) &amp; Past Leaders</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {topBoard.map((member) => {
               const initials = member.name
                 .split(" ")
@@ -263,42 +289,43 @@ export default function HomePage() {
                 .slice(0, 2)
                 .join("");
               return (
-                <Link
-                  key={`${member.position}-${member.name}`}
-                  href="/committee"
-                  className="group overflow-hidden rounded-2xl border border-[#17595D]/70 bg-[#1b2430]/95 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-[#1ECAD3]/80 hover:shadow-2xl cursor-pointer"
-                >
-                  {member.photo ? (
-                    <div className="relative aspect-[940/788] w-full overflow-hidden bg-white">
-                      <Image
-                        src={member.photo}
-                        alt={`${member.name} — ${member.position}`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex aspect-[940/788] w-full items-center justify-center bg-gradient-to-br from-[#063F38] to-[#17595D] font-[family-name:var(--font-lexend)] text-3xl font-bold text-white">
-                      {initials}
-                    </div>
-                  )}
-                  <div className="flex items-center justify-between border-t border-white/10 bg-[#16202b] px-4 py-2.5 text-[11px] font-mono">
-                    <span className="text-[#1ECAD3] uppercase tracking-wider font-semibold">
-                      {member.position}
-                    </span>
-                    {member.department && member.batch && (
-                      <span className="text-slate-300">
-                        {member.department} · {member.batch}
-                      </span>
+                <StaggerItem key={`${member.position}-${member.name}`}>
+                  <Link
+                    href="/committee"
+                    className="group block overflow-hidden rounded-2xl border border-[#17595D]/70 bg-[#1b2430]/95 shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-[#1ECAD3]/80 hover:shadow-2xl cursor-pointer"
+                  >
+                    {member.photo ? (
+                      <div className="relative aspect-[940/788] w-full overflow-hidden bg-white">
+                        <Image
+                          src={member.photo}
+                          alt={`${member.name} — ${member.position}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    ) : (
+                      <div className="flex aspect-[940/788] w-full items-center justify-center bg-gradient-to-br from-[#063F38] to-[#17595D] font-[family-name:var(--font-lexend)] text-3xl font-bold text-white">
+                        {initials}
+                      </div>
                     )}
-                  </div>
-                </Link>
+                    <div className="flex items-center justify-between border-t border-white/10 bg-[#16202b] px-4 py-2.5 text-[11px] font-mono">
+                      <span className="text-[#1ECAD3] uppercase tracking-wider font-semibold">
+                        {member.position}
+                      </span>
+                      {member.department && member.batch && (
+                        <span className="text-slate-300">
+                          {member.department} · {member.batch}
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
 
-          <div className="mt-10 rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-xs">
+          <ScrollReveal delay={0.08} className="mt-10 rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-xs">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2.5 text-[#1ECAD3]">
                 <Award className="h-5 w-5" />
@@ -307,7 +334,7 @@ export default function HomePage() {
                 </span>
               </div>
               <span className="font-mono text-xs text-slate-300">
-                Mentoring Executive Initiatives &amp; Organizational Continuity
+                Faculty Mentors Guiding Our Programs &amp; Growth
               </span>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -320,7 +347,7 @@ export default function HomePage() {
                 </span>
               ))}
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -330,31 +357,32 @@ export default function HomePage() {
       {/* 8. COLLABORATIONS — TRUSTED BY CORPORATE RECRUITERS & CAREER CLUBS */}
       <section
         id="collaborations"
-        className="scroll-mt-24 relative bg-[#f7fbfa] py-20 border-t border-[#CDE0DD]"
+        className="scroll-mt-28 relative bg-[#f7fbfa] py-20 border-t border-[#CDE0DD]"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-8">
+        <ScrollReveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-8">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
             50+ Club &amp; Industry Collaborations
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
             Trusted by Corporate Recruiters &amp; Career Clubs
           </h2>
-        </div>
+          <BrandDiamondDivider className="mt-4" variant="light" />
+        </ScrollReveal>
         <PartnerMarquee />
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 px-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 px-4">
           <Link
             href="/partnerships"
-            className="inline-flex items-center gap-2 rounded-full border border-[#17595D]/40 bg-[#E7F1EF] px-6 py-3 text-sm font-semibold text-[#17595D] hover:bg-[#17595D] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#17595D]/40 bg-[#E7F1EF] px-6 py-3 text-sm font-semibold text-[#17595D] hover:bg-[#17595D] hover:text-white transition-colors cursor-pointer"
           >
-            <span>View All Verified Collaborations</span>
+            <span>See All Collaborations</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#17595D] px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#063F38] transition-colors cursor-pointer"
+            className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#17595D] px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-[#063F38] transition-colors cursor-pointer"
           >
             <span>Collaborate with GSTUCC</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </section>
@@ -362,33 +390,38 @@ export default function HomePage() {
       {/* 9. CONTACT — FINAL CLUB CTA BANNER */}
       <section
         id="contact"
-        className="scroll-mt-24 relative overflow-hidden bg-gradient-to-br from-[#063F38] via-[#17595D] to-[#232935] py-20 text-white"
+        className="scroll-mt-28 relative overflow-hidden bg-gradient-to-br from-[#063F38] via-[#17595D] to-[#0d3d3c] py-20 text-white"
       >
         <div className="bg-brand-dots-dark pointer-events-none absolute inset-0 opacity-40" />
         <BrandWaveCorner position="bottom-left" variant="dark" />
-        <BrandCrestWatermark className="right-6 top-6 h-64 w-64 opacity-[0.08]" />
-        <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#1ECAD3]/40 bg-white/10 px-4 py-1 text-xs font-mono uppercase tracking-widest">
-            <Users className="h-3.5 w-3.5 text-[#1ECAD3]" />
-            <span>Join and Grow With Us</span>
-          </span>
+        <ParallaxBrandLayer offset={14} className="pointer-events-none absolute right-6 top-6">
+          <BrandCrestWatermark className="relative h-64 w-64 opacity-[0.08]" />
+        </ParallaxBrandLayer>
+        <ScrollReveal className="relative mx-auto max-w-5xl px-4 text-center sm:px-6">
+          <BrandBrushHighlight className="text-xs font-mono uppercase tracking-widest text-[#5EEAD4]">
+            <span className="inline-flex items-center gap-2">
+              <Users className="h-3.5 w-3.5 text-[#1ECAD3]" />
+              <span>Join and Grow With Us</span>
+            </span>
+          </BrandBrushHighlight>
           <h2 className="mt-5 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
             Ready to Collaborate or Join GSTU Career Club?
           </h2>
+          <BrandDiamondDivider className="mt-4" variant="dark" />
           <p className="mx-auto mt-4 max-w-2xl text-base text-[#E7F1EF]/90">
-            Whether you are an aspiring student member, a corporate partner planning a workshop, or a sister career club—our executive desk is ready to connect.
+            Whether you are a student eager to grow your skills, a company planning a campus session, or a fellow university club, our team would love to hear from you.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
             <Link
               href="/join"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#232935] shadow-xl hover:bg-[#E7F1EF] transition-colors cursor-pointer"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#232935] shadow-xl hover:bg-[#E7F1EF] transition-colors cursor-pointer"
             >
               <span>Join the Club</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#1ECAD3]/75 bg-[#063F38]/75 px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#17595D] transition-colors cursor-pointer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#1ECAD3]/75 bg-[#063F38]/75 px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#17595D] transition-colors cursor-pointer"
             >
               <span>Collaborate with GSTUCC</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -397,13 +430,13 @@ export default function HomePage() {
               href={CLUB_IDENTITY.contacts.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
             >
               <span>Official Facebook Page (7.3K+)</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </div>
   );

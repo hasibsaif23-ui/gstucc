@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +44,7 @@ const SCROLL_SPY_SECTIONS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("home");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -90,8 +92,18 @@ export function Navbar() {
         setEventsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setEventsOpen(false);
+        setMobileOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   return (
@@ -106,7 +118,7 @@ export function Navbar() {
 
       <div className="relative flex min-h-[70px] sm:min-h-[78px] w-full items-stretch justify-between overflow-x-clip">
         {/* Full-width Nav Bar so right angled wedge fills cleanly to viewport edge */}
-        <div className="flex w-full items-center justify-between gap-4 pl-4 pr-3 sm:pl-6 sm:pr-4 lg:pl-10 lg:pr-0">
+        <div className="flex w-full items-center justify-between gap-3 pl-4 pr-3 sm:pl-6 sm:pr-4 xl:pl-10 xl:pr-0">
           {/* Official GSTUCC Horizontal Lockup Logo + Tagline (Branding PDF p. 3 — undistorted) */}
           <Link
             href="/"
@@ -125,17 +137,17 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Primary Links (Exact Order: Home, About, Events, Upcoming Events, Notices, Team, Wings, Collaborations, Contact) */}
+          {/* Desktop Primary Links (Switch at xl: 1280px+ so 1024px tablets never overlap or clip) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 mx-auto min-w-0"
+            className="hidden xl:flex items-center justify-center gap-0.5 2xl:gap-1.5 mx-auto min-w-0"
           >
             {MAIN_LINKS.map((item) => {
               const isEvents = item.label === "Events";
               const active =
                 pathname === "/"
                   ? activeSection === item.sectionId
-                  : pathname === item.matchPath || (isEvents && pathname === "/constitution");
+                  : pathname === item.matchPath;
 
               if (isEvents && item.children) {
                 return (
@@ -149,12 +161,13 @@ export function Navbar() {
                     <div className="flex items-center">
                       <Link
                         href={item.href}
+                        aria-current={active ? "page" : undefined}
                         onClick={() => {
                           setActiveSection(item.sectionId);
                           setEventsOpen(false);
                         }}
                         className={cn(
-                          "relative whitespace-nowrap pl-2 xl:pl-2.5 pr-1 py-2 text-[13px] xl:text-sm font-medium transition-colors cursor-pointer",
+                          "relative whitespace-nowrap pl-2 2xl:pl-2.5 pr-1 py-2 text-[13px] 2xl:text-sm font-medium transition-colors cursor-pointer",
                           active
                             ? "text-[#17595D] font-semibold"
                             : "text-[#232935] hover:text-[#17595D]"
@@ -162,7 +175,7 @@ export function Navbar() {
                       >
                         {item.label}
                         {active && (
-                          <span className="absolute right-1 bottom-0.5 left-2 xl:left-2.5 h-0.5 rounded-full bg-[#17595D]" />
+                          <span className="absolute right-1 bottom-0.5 left-2 2xl:left-2.5 h-0.5 rounded-full bg-[#17595D]" />
                         )}
                       </Link>
                       <button
@@ -170,7 +183,7 @@ export function Navbar() {
                         onClick={() => setEventsOpen((p) => !p)}
                         aria-expanded={eventsOpen}
                         aria-label="Toggle Events menu"
-                        className="pr-2 py-2 text-[#232935] hover:text-[#17595D] transition-colors cursor-pointer"
+                        className="pr-1.5 py-2 text-[#232935] hover:text-[#17595D] transition-colors cursor-pointer"
                       >
                         <ChevronDown
                           className={cn(
@@ -181,22 +194,30 @@ export function Navbar() {
                       </button>
                     </div>
 
-                    {eventsOpen && (
-                      <div className="absolute left-0 top-full z-50 w-64 pt-1.5">
-                        <div className="rounded-xl border border-[#CDE0DD] bg-white p-1.5 shadow-xl shadow-[#232935]/12">
-                          {item.children.map((sub) => (
-                            <Link
-                              key={sub.href}
-                              href={sub.href}
-                              onClick={() => setEventsOpen(false)}
-                              className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D] transition-colors cursor-pointer"
-                            >
-                              <span>{sub.label}</span>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+                    <AnimatePresence>
+                      {eventsOpen && (
+                        <motion.div
+                          initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={prefersReduced ? undefined : { opacity: 0, y: 4 }}
+                          transition={{ duration: 0.16 }}
+                          className="absolute left-0 top-full z-50 w-64 pt-1.5"
+                        >
+                          <div className="rounded-xl border border-[#CDE0DD] bg-white p-1.5 shadow-xl shadow-[#232935]/12">
+                            {item.children.map((sub) => (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={() => setEventsOpen(false)}
+                                className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-xs font-medium text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D] transition-colors cursor-pointer"
+                              >
+                                <span>{sub.label}</span>
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 );
               }
@@ -205,9 +226,10 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   onClick={() => setActiveSection(item.sectionId)}
                   className={cn(
-                    "relative whitespace-nowrap px-2 xl:px-2.5 py-2 text-[13px] xl:text-sm font-medium transition-colors cursor-pointer",
+                    "relative whitespace-nowrap px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-sm font-medium transition-colors cursor-pointer",
                     active
                       ? "text-[#17595D] font-semibold"
                       : "text-[#232935] hover:text-[#17595D]"
@@ -215,29 +237,29 @@ export function Navbar() {
                 >
                   {item.label}
                   {active && (
-                    <span className="absolute right-2 xl:right-2.5 bottom-0.5 left-2 xl:left-2.5 h-0.5 rounded-full bg-[#17595D]" />
+                    <span className="absolute right-2 2xl:right-2.5 bottom-0.5 left-2 2xl:left-2.5 h-0.5 rounded-full bg-[#17595D]" />
                   )}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Right Signature Letterhead Wedge + CTA (extends flush to viewport right edge) */}
-          <div className="hidden lg:flex items-stretch self-stretch shrink-0 ml-2">
+          {/* Right Signature Letterhead Wedge + CTA (extends flush to viewport right edge at xl+) */}
+          <div className="hidden xl:flex items-stretch self-stretch shrink-0 ml-1">
             {/* Angled Silver-White Stripes */}
             <div
               aria-hidden="true"
-              className="bg-brand-stripes relative -mr-6 w-24 shrink-0"
+              className="bg-brand-stripes relative -mr-6 w-20 2xl:w-24 shrink-0"
               style={{ clipPath: "polygon(0 0, 60% 0, 100% 100%, 40% 100%)" }}
             />
             {/* Dark Teal-to-Navy Polygon Container filled edge-to-edge on the right */}
             <div
-              className="flex items-center bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] pl-12 pr-8 xl:pr-12"
-              style={{ clipPath: "polygon(26px 0, 100% 0, 100% 100%, 0 100%)" }}
+              className="flex items-center bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] pl-10 pr-6 2xl:pl-12 2xl:pr-12"
+              style={{ clipPath: "polygon(24px 0, 100% 0, 100% 100%, 0 100%)" }}
             >
               <Link
                 href="/join"
-                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/60 bg-[#063F38]/65 px-5 py-2 text-xs xl:text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:border-[#1ECAD3] hover:bg-[#17595D] cursor-pointer"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/60 bg-[#063F38]/65 px-5 py-2 text-xs 2xl:text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:border-[#1ECAD3] hover:bg-[#17595D] cursor-pointer"
               >
                 <span>Join the Club</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -245,11 +267,11 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Compact CTA + Menu Button */}
-          <div className="flex lg:hidden items-center gap-2 pr-1">
+          {/* Mobile & Tablet Compact CTA + Menu Button (below 1280px) */}
+          <div className="flex xl:hidden items-center gap-2.5 pr-1">
             <Link
               href="/join"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#17595D] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#063F38] transition-colors cursor-pointer"
+              className="hidden sm:inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#17595D] px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#063F38] transition-colors cursor-pointer"
             >
               <span>Join the Club</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -267,47 +289,89 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-[#CDE0DD] bg-white px-4 pb-5 pt-3 shadow-lg space-y-1 max-h-[80vh] overflow-y-auto">
-          {[
-            { href: "/#home", label: "Home" },
-            { href: "/#about", label: "About" },
-            { href: "/#events", label: "Events & Highlights" },
-            { href: "/#upcoming-events", label: "Upcoming Events" },
-            { href: "/#notices", label: "Notices" },
-            { href: "/#team", label: "Team & Executive Board" },
-            { href: "/#wings", label: "Six Specialized Wings" },
-            { href: "/#collaborations", label: "Collaborations" },
-            { href: "/#contact", label: "Contact" },
-          ].map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "flex min-h-[44px] items-center rounded-xl px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer",
-                  active
-                    ? "bg-[#17595D] text-white"
-                    : "text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D]"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <Link
-            href="/join"
-            onClick={() => setMobileOpen(false)}
-            className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
+      {/* Mobile & Tablet Navigation Drawer with Accurate Active Indicator & Direct Sub-Pages */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="xl:hidden overflow-hidden border-t border-[#CDE0DD] bg-white shadow-lg"
           >
-            <span>Join the Club · Membership Form</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
+            <div className="px-4 pb-5 pt-3 space-y-1 max-h-[80dvh] overflow-y-auto">
+              {MAIN_LINKS.map((item) => {
+                const active =
+                  pathname === "/"
+                    ? activeSection === item.sectionId
+                    : pathname === item.matchPath;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      setActiveSection(item.sectionId);
+                      setMobileOpen(false);
+                    }}
+                    className={cn(
+                      "flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer",
+                      active
+                        ? "bg-[#17595D] text-white font-semibold"
+                        : "text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D]"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    {active && <span className="h-2 w-2 rounded-full bg-[#1ECAD3]" />}
+                  </Link>
+                );
+              })}
+
+              {/* Quick Access to Full Standalone Pages */}
+              <div className="mt-3 border-t border-[#E7F1EF] pt-3">
+                <p className="px-2 pb-2 font-mono text-[10px] uppercase tracking-widest text-[#17595D]">
+                  Explore Full Pages
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { href: "/events", label: "All Events" },
+                    { href: "/initiatives", label: "13-Month Roadmap" },
+                    { href: "/committee", label: "Full Committee" },
+                    { href: "/constitution", label: "Constitution" },
+                  ].map((sub) => {
+                    const subActive = pathname === sub.href;
+                    return (
+                      <Link
+                        key={sub.href}
+                        href={sub.href}
+                        aria-current={subActive ? "page" : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "flex min-h-[42px] items-center justify-center rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                          subActive
+                            ? "border-[#17595D] bg-[#E7F1EF] text-[#17595D]"
+                            : "border-[#CDE0DD] bg-[#f7fbfa] text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
+                        )}
+                      >
+                        {sub.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Link
+                href="/join"
+                onClick={() => setMobileOpen(false)}
+                className="mt-3 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
+              >
+                <span>Join the Club · Membership Form</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

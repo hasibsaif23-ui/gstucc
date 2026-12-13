@@ -121,6 +121,43 @@ body {
   animation-play-state: paused;
 }
 
+/* Additive 21st.dev-inspired cursor-reactive spotlight sheen (lightweight CSS vars) */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card-light::before {
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(23, 89, 93, 0.08),
+    transparent 65%
+  );
+}
+
+.spotlight-card-dark::before {
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(30, 202, 211, 0.14),
+    transparent 65%
+  );
+}
+
+/* Prevent duplicate browser-native search clear button next to custom clear controls */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -129,5 +166,8 @@ body {
   .animate-marquee-right {
     animation: none;
     overflow-x: auto;
+  }
+  .spotlight-card::before {
+    display: none;
   }
 }

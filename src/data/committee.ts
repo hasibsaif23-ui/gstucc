@@ -68,10 +68,10 @@ export const EXECUTIVE_COMMITTEE_2025_26: CommitteeMember[] = [
   { name: "Mohuya Khatun", position: "Executive Member", tier: "executive-members", department: "FE", batch: "2023-24", photo: "/images/committee/mohuya_khatun.webp" },
   { name: "Nabiul Hasan", position: "Executive Member", tier: "executive-members", department: "THM", batch: "2024-25", photo: "/images/committee/nabiul_hasan.webp" },
   { name: "Salman A Rahman", position: "Executive Member", tier: "executive-members", department: "MKT", batch: "2024-25", note: "Also Director, Debating & Public Speaking Wings (Nov 2026)", photo: "/images/committee/salman_a_rahman.webp" },
-  { name: "Md. Rezone", position: "Executive Member", tier: "executive-members", note: "Listed on Page 3 of EC 2025-26 PDF", photo: "/images/committee/md_rezone.webp" },
-  { name: "Eshita", position: "Executive Member", tier: "executive-members", note: "Listed on Page 3 of EC 2025-26 PDF", photo: "/images/committee/eshita.webp" },
-  { name: "Sakib Ahmed", position: "Executive Member", tier: "executive-members", note: "Listed on Page 3 of EC 2025-26 PDF", photo: "/images/committee/sakib_ahmed.webp" },
-  { name: "Mehedi Milon", position: "Executive Member", tier: "executive-members", note: "Listed on Page 3 of EC 2025-26 PDF" },
+  { name: "Md. Rezone", position: "Executive Member", tier: "executive-members", photo: "/images/committee/md_rezone.webp" },
+  { name: "Eshita", position: "Executive Member", tier: "executive-members", photo: "/images/committee/eshita.webp" },
+  { name: "Sakib Ahmed", position: "Executive Member", tier: "executive-members", photo: "/images/committee/sakib_ahmed.webp" },
+  { name: "Mehedi Milon", position: "Executive Member", tier: "executive-members" },
 ];
 
 export const ADVISORY_COUNCIL: AdvisorMember[] = [

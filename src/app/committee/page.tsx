@@ -2,8 +2,11 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Award, Expand, History, Search, Users, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { BrandDotGrid4x4, BrandWaveCorner } from "@/components/BrandMotifs";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 import {
   ADVISORY_COUNCIL,
   CommitteeMember,
@@ -21,6 +24,7 @@ const TIERS: { id: "all" | CommitteeMember["tier"]; label: string }[] = [
 ];
 
 export default function CommitteePage() {
+  const prefersReduced = useReducedMotion();
   const [tier, setTier] = useState<"all" | CommitteeMember["tier"]>("all");
   const [search, setSearch] = useState("");
   const [selectedMember, setSelectedMember] = useState<CommitteeMember | null>(null);
@@ -49,17 +53,17 @@ export default function CommitteePage() {
   return (
     <div>
       <PageHeader
-        eyebrow="Authoritative Roster · 2025–26 Term"
+        eyebrow="Leadership Roster · 2025–26 Term (Serving into 2026–27)"
         title="Executive Committee &"
         accent="Advisory Council"
-        description="Official executive committee leadership verified from the GSTU Career Club 2025–26 Charter Roster, paired with member cards, faculty advisors, and former leaders."
+        description="Meet the student leaders running GSTU Career Club across the Executive Board, Secretariat, and Wings—alongside our Faculty Advisors and past leaders."
         breadcrumb="Committee"
       />
 
       {/* Filterable Executive Committee Roster with Official Template Portraits */}
-      <section className="bg-[#E7F1EF]/55 py-16">
+      <section className="relative bg-[#E7F1EF]/55 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {TIERS.map((t) => (
                 <button
@@ -67,7 +71,7 @@ export default function CommitteePage() {
                   type="button"
                   onClick={() => setTier(t.id)}
                   className={cn(
-                    "cursor-pointer rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all",
+                    "cursor-pointer min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all",
                     tier === t.id
                       ? "bg-[#17595D] text-white shadow-sm"
                       : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
@@ -78,20 +82,32 @@ export default function CommitteePage() {
               ))}
             </div>
 
-            <div className="relative w-full md:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#17595D]" />
+            <div className="relative w-full lg:w-80">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#17595D]" />
               <input
-                type="search"
+                type="text"
+                inputMode="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search name, role, or dept (MKT, FE, IR...)"
+                placeholder="Search name, role, or dept..."
                 aria-label="Search committee members"
-                className="w-full rounded-full border border-[#CDE0DD] bg-white py-2 pl-9 pr-4 text-sm text-[#232935] focus:border-[#17595D] focus:outline-none"
+                className="w-full min-h-[42px] rounded-full border border-[#CDE0DD] bg-white py-2 pl-10 pr-9 text-sm text-[#232935] placeholder:text-slate-400 focus:border-[#17595D] focus:outline-none"
               />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear committee search"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
             </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredMembers.length > 0 ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredMembers.map((member) => {
               const initials = member.name
                 .split(" ")
@@ -221,30 +237,41 @@ export default function CommitteePage() {
                 </article>
               );
             })}
-          </div>
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-[#CDE0DD] bg-white p-10 text-center">
+              <p className="font-[family-name:var(--font-lexend)] text-base font-bold text-[#232935]">
+                No committee members matched &ldquo;{search}&rdquo;.
+              </p>
+              <p className="mt-1 text-sm text-[#4A5A6A]">
+                Try searching by name, position, or department code (such as MKT, FE, IR, or AIS).
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Advisory Council */}
-      <section className="bg-white py-16 border-t border-[#CDE0DD]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center gap-3">
+      <section className="relative overflow-hidden bg-white py-16 border-t border-[#CDE0DD]">
+        <BrandDotGrid4x4 className="top-8 right-8 h-12 w-12 opacity-45 hidden sm:block" variant="light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="mb-8 flex items-center gap-3">
             <Award className="h-6 w-6 text-[#17595D]" />
             <div>
               <h2 className="font-[family-name:var(--font-lexend)] text-2xl font-bold text-[#232935]">
                 Faculty Advisory Council
               </h2>
               <p className="text-sm text-[#4A5A6A]">
-                Faculty mentors &amp; constitutional advisors guiding GSTUCC governance.
+                Faculty mentors supporting GSTU Career Club programs, standards, and long-term direction.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {ADVISORY_COUNCIL.map((adv) => (
               <div
                 key={adv.name}
-                className="rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/45 p-5"
+                className="rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/45 p-5 transition-colors hover:border-[#17595D] hover:bg-white"
               >
                 <p className="font-mono text-xs uppercase tracking-wider text-[#17595D]">
                   {adv.role} · GSTU Career Club
@@ -260,25 +287,26 @@ export default function CommitteePage() {
       </section>
 
       {/* Former Presidents & General Secretaries (2021-2025) */}
-      <section className="bg-gradient-to-br from-[#232935] via-[#13383b] to-[#063F38] py-16 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-center gap-3">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#232935] via-[#13383b] to-[#063F38] py-16 text-white">
+        <BrandWaveCorner position="top-right" variant="dark" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="mb-8 flex items-center gap-3">
             <History className="h-6 w-6 text-[#1ECAD3]" />
             <div>
               <h2 className="font-[family-name:var(--font-lexend)] text-2xl font-bold">
                 Alumni Executive Heritage (2021–2025)
               </h2>
               <p className="text-sm text-slate-300">
-                Past Presidents &amp; General Secretaries recorded in the official EC 2025–26 roster.
+                Former Presidents and General Secretaries who led GSTU Career Club through earlier terms.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {PAST_LEADERS.map((leader) => (
               <div
                 key={`${leader.term}-${leader.name}`}
-                className="rounded-2xl border border-[#17595D]/60 bg-[#1b2430]/90 p-5"
+                className="rounded-2xl border border-[#17595D]/60 bg-[#1b2430]/90 p-5 transition-colors hover:border-[#1ECAD3]/65"
               >
                 <div className="flex items-center justify-between text-xs font-mono text-[#1ECAD3]">
                   <span>{leader.term}</span>
@@ -295,51 +323,62 @@ export default function CommitteePage() {
       </section>
 
       {/* Member Portrait Card Lightbox */}
-      {selectedMember?.photo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedMember.name} template preview`}
-          onClick={() => setSelectedMember(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#063F38]/85 p-4 backdrop-blur-md"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-[#1ECAD3]/35 bg-[#232935] shadow-2xl"
+      <AnimatePresence>
+        {selectedMember?.photo && (
+          <motion.div
+            key="committee-lightbox"
+            initial={prefersReduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedMember.name} template preview`}
+            onClick={() => setSelectedMember(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#063F38]/85 p-4 backdrop-blur-md"
           >
-            <button
-              type="button"
-              onClick={() => setSelectedMember(null)}
-              aria-label="Close card preview"
-              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#232935]/80 text-white hover:bg-[#17595D] transition-colors cursor-pointer"
+            <motion.div
+              initial={prefersReduced ? false : { scale: 0.95, y: 12 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={prefersReduced ? undefined : { scale: 0.95, y: 12 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-[#1ECAD3]/35 bg-[#232935] shadow-2xl"
             >
-              <X className="h-4 w-4" />
-            </button>
-            <div className="relative aspect-[940/788] w-full bg-white">
-              <Image
-                src={selectedMember.photo}
-                alt={`${selectedMember.name} — ${selectedMember.position}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 576px"
-                className="object-contain"
-              />
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-xs text-white">
-              <div>
-                <p className="font-[family-name:var(--font-lexend)] text-sm font-bold">
-                  {selectedMember.name}
-                </p>
-                <p className="font-mono text-[#1ECAD3]">{selectedMember.position}</p>
+              <button
+                type="button"
+                onClick={() => setSelectedMember(null)}
+                aria-label="Close card preview"
+                className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#232935]/85 text-white hover:bg-[#17595D] transition-colors cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <div className="relative aspect-[940/788] w-full bg-white">
+                <Image
+                  src={selectedMember.photo}
+                  alt={`${selectedMember.name} — ${selectedMember.position}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 576px"
+                  className="object-contain"
+                />
               </div>
-              {(selectedMember.department || selectedMember.batch) && (
-                <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-slate-200">
-                  {[selectedMember.department, selectedMember.batch].filter(Boolean).join(" · ")}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 text-xs text-white">
+                <div>
+                  <p className="font-[family-name:var(--font-lexend)] text-sm font-bold">
+                    {selectedMember.name}
+                  </p>
+                  <p className="font-mono text-[#1ECAD3]">{selectedMember.position}</p>
+                </div>
+                {(selectedMember.department || selectedMember.batch) && (
+                  <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-slate-200">
+                    {[selectedMember.department, selectedMember.batch].filter(Boolean).join(" · ")}
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

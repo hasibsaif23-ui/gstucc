@@ -49,7 +49,7 @@ export function ScrollTimeline({
 
       {/* Active Scroll Progress Line */}
       <div
-        className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#0f5c61] to-[#2dd4bf] transition-all duration-100 ease-out"
+        className="absolute left-4 md:left-1/2 top-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#17595D] to-[#1ECAD3] transition-all duration-100 ease-out"
         style={{ height: `${scrollProgress * 100}%` }}
       />
 
@@ -72,10 +72,10 @@ export function ScrollTimeline({
                 className={cn(
                   "absolute left-4 md:left-1/2 top-1.5 h-4 w-4 -translate-x-1/2 rounded-full border-2 transition-all duration-300 z-20",
                   isActive
-                    ? "border-[#2dd4bf] bg-[#0f5c61] scale-125 shadow-[0_0_0_4px_rgba(15,92,97,0.2)]"
+                    ? "border-[#1ECAD3] bg-[#17595D] scale-125 shadow-[0_0_0_4px_rgba(23,89,93,0.2)]"
                     : dark
                       ? "border-slate-700 bg-slate-800"
-                      : "border-slate-300 bg-slate-200"
+                      : "border-[#CDE0DD] bg-[#E7F1EF]"
                 )}
               />
 
@@ -92,8 +92,8 @@ export function ScrollTimeline({
                   className={cn(
                     "inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-mono tracking-wider",
                     dark
-                      ? "border-teal-800/70 bg-teal-950/60 text-teal-300"
-                      : "border-teal-200 bg-teal-50 text-[#0f5c61]"
+                      ? "border-[#17595D]/70 bg-[#063F38]/60 text-[#5EEAD4]"
+                      : "border-[#CDE0DD] bg-[#E7F1EF] text-[#17595D]"
                   )}
                 >
                   <span>{entry.date}</span>
@@ -104,7 +104,7 @@ export function ScrollTimeline({
                 <h3
                   className={cn(
                     "mt-3 font-[family-name:var(--font-lexend)] text-xl font-bold tracking-tight",
-                    dark ? "text-white" : "text-[#09121a]"
+                    dark ? "text-white" : "text-[#232935]"
                   )}
                 >
                   {entry.title}
@@ -114,7 +114,7 @@ export function ScrollTimeline({
                   <p
                     className={cn(
                       "mt-1 text-xs font-mono uppercase tracking-wider",
-                      dark ? "text-teal-300/90" : "text-[#0f5c61]"
+                      dark ? "text-[#5EEAD4]/90" : "text-[#17595D]"
                     )}
                   >
                     {entry.subtitle}
@@ -124,7 +124,7 @@ export function ScrollTimeline({
                 <p
                   className={cn(
                     "mt-2 text-sm leading-relaxed",
-                    dark ? "text-slate-300" : "text-slate-600"
+                    dark ? "text-slate-300" : "text-[#4A5A6A]"
                   )}
                 >
                   {entry.description}

@@ -9,11 +9,11 @@ export const CONSTITUTION_ARTICLES: ConstitutionArticle[] = [
   {
     number: "Preamble & Art. 1",
     title: "Name, Status & Fundamental Principles",
-    summary: "Establishes GSTU Career Club (GSTUCC) as a non-profit, non-political student-centered organization.",
+    summary: "Defines GSTU Career Club (GSTUCC) as a non-profit, non-political student organization.",
     clauses: [
       {
         heading: "1.01–1.02 Name & Organizational Status",
-        text: "Officially named GSTU Career Club, abbreviated as GSTUCC, operating strictly as a non-profit and non-political organization dedicated to career development, leadership, communication, creativity, research, and entrepreneurship.",
+        text: "Officially named GSTU Career Club (GSTUCC), the club operates strictly as a non-profit, non-political student organization focused on career readiness, leadership, communication, creativity, research, and entrepreneurship.",
       },
       {
         heading: "1.03 Eight Fundamental Principles",
@@ -24,11 +24,11 @@ export const CONSTITUTION_ARTICLES: ConstitutionArticle[] = [
   {
     number: "Art. 2",
     title: "History, Vision, Mission & Tagline",
-    summary: "Documents the April 19, 2017 founding, founding pioneers, and core mission objectives.",
+    summary: "Records our April 19, 2017 founding, founding members, and core mission.",
     clauses: [
       {
         heading: "2.01 Historical Lineage",
-        text: "Originated on April 19, 2017 as an entrepreneurship initiative with Founding Adviser Md. Imran Hossain and inaugural Entrepreneurial Talk (160+ participants), evolving into Career Club to serve broader career readiness across disciplines.",
+        text: "Started on April 19, 2017 as an entrepreneurship initiative with Founding Adviser Md. Imran Hossain and an inaugural Entrepreneurial Talk attended by 160+ students, before expanding into GSTU Career Club to serve students across all disciplines.",
       },
       {
         heading: "2.02–2.04 Vision & Tagline",
@@ -39,11 +39,11 @@ export const CONSTITUTION_ARTICLES: ConstitutionArticle[] = [
   {
     number: "Art. 3",
     title: "Membership Categories, Rights & Conduct",
-    summary: "Open equal-opportunity admission through formal screening across four membership tiers.",
+    summary: "Open, fair membership process across four membership categories.",
     clauses: [
       {
         heading: "3.01–3.03 Eligibility & Equal Opportunity",
-        text: "Membership is open through a fair recruitment process covering application, screening, interview/viva, and orientation—without discrimination of gender, religion, ethnicity, or background.",
+        text: "Membership is open to students through a transparent recruitment process—application, screening, viva interview, and orientation—without discrimination based on gender, religion, ethnicity, or background.",
       },
       {
         heading: "3.04 Categories",

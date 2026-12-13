@@ -199,7 +199,7 @@ export function BentoEventGallery({
                           : 0
                       )
                     }
-                    className="rounded-xl border border-white/15 bg-white/5 p-2.5 text-white hover:bg-white/15 cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/15 cursor-pointer"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -211,7 +211,7 @@ export function BentoEventGallery({
                         prev !== null ? (prev + 1) % GALLERY_ITEMS.length : 0
                       )
                     }
-                    className="rounded-xl border border-white/15 bg-white/5 p-2.5 text-white hover:bg-white/15 cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/15 cursor-pointer"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -219,7 +219,7 @@ export function BentoEventGallery({
                     type="button"
                     aria-label="Close lightbox"
                     onClick={() => setSelectedIndex(null)}
-                    className="rounded-xl bg-[#0f5c61] p-2.5 text-white hover:bg-[#178a91] cursor-pointer"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#17595D] text-white hover:bg-[#063F38] cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>

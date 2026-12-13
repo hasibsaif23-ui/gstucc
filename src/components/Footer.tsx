@@ -3,16 +3,22 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
 import { CLUB_IDENTITY } from "@/data/organization";
-import { BrandDiagonalRibbon, BrandWaveCorner } from "@/components/BrandMotifs";
+import {
+  BrandDiagonalRibbon,
+  BrandDotGrid4x4,
+  BrandFlowingWaveFooter,
+  BrandWaveCorner,
+} from "@/components/BrandMotifs";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#232935] text-slate-200">
-      {/* Top Official Letterhead Ribbon (Forest Teal -> Diagonal Silver Stripes -> Deep Navy) */}
-      <BrandDiagonalRibbon flip={true} />
+      {/* Official Flowing Wave Footer Transition (Graphic Library 09) */}
+      <BrandFlowingWaveFooter topBg="#0d3d3c" />
       <BrandWaveCorner position="top-right" variant="dark" />
+      <BrandDotGrid4x4 className="bottom-12 left-6 h-12 w-12 opacity-65" variant="dark" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Identity Column */}
           <div className="space-y-4">
@@ -31,8 +37,11 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-300/90">
-              Non-profit, non-political student-led career development organization empowering students with professional skills, mentorship, leadership, and corporate opportunities since{" "}
+              Student-led, non-profit career community helping GSTU students build practical skills, leadership, and industry connections since{" "}
               <span className="text-white font-medium">{CLUB_IDENTITY.foundedDate}</span>.
+            </p>
+            <p className="font-mono text-[11px] tracking-wider text-[#5EEAD4]">
+              More Skills · Better Connections · Greater Opportunities
             </p>
           </div>
 
@@ -43,15 +52,15 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               {[
-                { href: "/about", label: "About Club & Origins" },
+                { href: "/about", label: "About Club & GSTU" },
                 { href: "/committee", label: "Executive Committee 2025–26" },
-                { href: "/events", label: "Events & Photo Gallery" },
-                { href: "/initiatives", label: "Strategic Roadmap 2026–27" },
+                { href: "/events", label: "Events & Photo Archive" },
+                { href: "/initiatives", label: "2026–27 Strategic Roadmap" },
               ].map((l) => (
                 <li key={l.href}>
                   <Link
                     href={l.href}
-                    className="text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer"
+                    className="inline-flex min-h-[32px] items-center text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer"
                   >
                     {l.label}
                   </Link>
@@ -63,22 +72,27 @@ export function Footer() {
           {/* Charter & Partnerships Column */}
           <div>
             <h3 className="font-[family-name:var(--font-lexend)] text-xs font-semibold uppercase tracking-[0.2em] text-[#1ECAD3] mb-4">
-              Charter &amp; Network
+              Governance &amp; Network
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/constitution" className="text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
+                <Link href="/constitution" className="inline-flex min-h-[32px] items-center text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
                   Club Constitution (Art. 1–13)
                 </Link>
               </li>
               <li>
-                <Link href="/partnerships" className="text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
+                <Link href="/partnerships" className="inline-flex min-h-[32px] items-center text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
                   Company &amp; Club Collaborations
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
-                  Contact &amp; Inquiries Desk
+                <Link href="/join" className="inline-flex min-h-[32px] items-center text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
+                  Join the Club
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="inline-flex min-h-[32px] items-center text-slate-300 hover:text-[#1ECAD3] transition-colors cursor-pointer">
+                  Contact &amp; Collaborate
                 </Link>
               </li>
             </ul>
@@ -87,31 +101,53 @@ export function Footer() {
           {/* Verified Contact Column */}
           <div className="space-y-3 text-sm">
             <h3 className="font-[family-name:var(--font-lexend)] text-xs font-semibold uppercase tracking-[0.2em] text-[#1ECAD3] mb-4">
-              Official Desk
+              Get in Touch
             </h3>
             <div className="flex items-start gap-2.5 text-slate-300">
               <MapPin className="h-4 w-4 text-[#1ECAD3] mt-0.5 shrink-0" />
               <span>{CLUB_IDENTITY.contacts.location}</span>
             </div>
-            <div className="flex items-center gap-2.5 text-slate-300">
-              <Mail className="h-4 w-4 text-[#1ECAD3] shrink-0" />
-              <a
-                href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
-                className="hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
-              >
-                {CLUB_IDENTITY.contacts.primaryEmail}
-              </a>
+            <div className="flex items-start gap-2.5 text-slate-300">
+              <Mail className="h-4 w-4 text-[#1ECAD3] mt-0.5 shrink-0" />
+              <div className="space-y-0.5">
+                <a
+                  href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
+                  className="block hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
+                >
+                  {CLUB_IDENTITY.contacts.primaryEmail}
+                </a>
+                <a
+                  href={`mailto:${CLUB_IDENTITY.contacts.universityEmail}`}
+                  className="block text-xs text-slate-400 hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
+                >
+                  {CLUB_IDENTITY.contacts.universityEmail}
+                </a>
+              </div>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <Phone className="h-4 w-4 text-[#1ECAD3] shrink-0" />
-              <span>{CLUB_IDENTITY.contacts.officialPhone} / {CLUB_IDENTITY.contacts.pagePhone}</span>
+              <span className="flex flex-wrap gap-x-1.5">
+                <a
+                  href={`tel:${CLUB_IDENTITY.contacts.officialPhone.replace(/[^+\d]/g, "")}`}
+                  className="hover:text-[#1ECAD3] transition-colors"
+                >
+                  {CLUB_IDENTITY.contacts.officialPhone}
+                </a>
+                <span aria-hidden="true">/</span>
+                <a
+                  href={`tel:+88${CLUB_IDENTITY.contacts.pagePhone.replace(/[^\d]/g, "")}`}
+                  className="hover:text-[#1ECAD3] transition-colors"
+                >
+                  {CLUB_IDENTITY.contacts.pagePhone}
+                </a>
+              </span>
             </div>
             <div className="pt-2 flex flex-wrap gap-2">
               <a
                 href={CLUB_IDENTITY.contacts.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3.5 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
               >
                 <span>Facebook ({CLUB_IDENTITY.contacts.facebookFollowers})</span>
                 <ExternalLink className="h-3 w-3" />
@@ -120,7 +156,7 @@ export function Footer() {
                 href={CLUB_IDENTITY.contacts.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3.5 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
               >
                 <span>YouTube</span>
                 <ExternalLink className="h-3 w-3" />

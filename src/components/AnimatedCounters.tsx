@@ -38,7 +38,16 @@ function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) 
   );
 }
 
-import { BrandCrestWatermark, BrandWaveCorner } from "@/components/BrandMotifs";
+import {
+  BrandCrestWatermark,
+  BrandGrowthArrow,
+  BrandWaveCorner,
+} from "@/components/BrandMotifs";
+import {
+  ParallaxBrandLayer,
+  ScrollReveal,
+  SpotlightCard,
+} from "@/components/MotionPrimitives";
 
 export function AnimatedCounters() {
   return (
@@ -48,38 +57,41 @@ export function AnimatedCounters() {
     >
       <div className="bg-brand-dots-dark pointer-events-none absolute inset-0 opacity-50" />
       <BrandWaveCorner position="top-right" variant="dark" />
-      <BrandCrestWatermark className="-left-16 bottom-4 h-72 w-72 opacity-[0.06]" />
+      <ParallaxBrandLayer offset={16} className="pointer-events-none absolute -left-16 bottom-4">
+        <BrandCrestWatermark className="relative h-72 w-72 opacity-[0.06]" />
+      </ParallaxBrandLayer>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <ScrollReveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#1ECAD3]">
-              Institutional Footprint · Since 2017
+              Our Reach · Since 2017
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Measured Impact Across <span className="text-[#1ECAD3]">Campus &amp; Industry</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-200/90">
-            Sustained career transformation connecting club members with corporate employers, alumni mentors, specialized skills wings, and global pathways.
+            Nine years of student-led workshops, competitions, alumni mentoring, and industry connections built by and for GSTU students.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Hairline 4-Column Dark Impact Band styled in GSTUCC Deep Navy & Primary Teal */}
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#17595D]/60 bg-[#17595D]/40 sm:grid-cols-2 lg:grid-cols-4 shadow-2xl">
           {MANDATORY_STATS.map((stat: StatMetric) => (
-            <div
+            <SpotlightCard
               key={stat.id}
-              className="group relative flex flex-col justify-between bg-[#1b2430]/95 p-7 sm:p-8 transition-colors duration-200 hover:bg-[#063F38]/90"
+              dark
+              className="group flex flex-col justify-between bg-[#1b2430]/95 p-7 sm:p-8 transition-colors duration-200 hover:bg-[#063F38]/90"
             >
-              <div className="flex items-center justify-between">
+              <div className="relative z-10 flex items-center justify-between">
                 <span className="font-mono text-[11px] tracking-widest text-[#1ECAD3]">
                   {stat.code}
                 </span>
-                <span className="h-2 w-2 rounded-full bg-[#1ECAD3]/70 transition-transform duration-300 group-hover:scale-125 group-hover:bg-[#1ECAD3]" />
+                <BrandGrowthArrow className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" variant="dark" />
               </div>
 
-              <div className="my-6">
+              <div className="relative z-10 my-6">
                 <div className="font-[family-name:var(--font-lexend)] text-4xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-[0_6px_20px_rgba(30,202,211,0.2)]">
                   <AnimatedNumber target={stat.numericTarget} suffix={stat.suffix} />
                 </div>
@@ -88,8 +100,8 @@ export function AnimatedCounters() {
                 </h3>
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-300/90">{stat.caption}</p>
-            </div>
+              <p className="relative z-10 text-xs leading-relaxed text-slate-300/90">{stat.caption}</p>
+            </SpotlightCard>
           ))}
         </div>
       </div>

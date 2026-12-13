@@ -34,9 +34,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "pinned",
     venue: "Campus Quadrangle & All 6 Wings",
     summary:
-      "Upcoming 13-month schedule opening with the Campus Job Fair (Dec 2026), Resume & LinkedIn Clinics (Jan 2027), and Inter-University Presentation Championship (Feb 2027).",
+      "Our 13-month club calendar opens with the Annual Campus Job Fair (Dec 2026), followed by Resume & LinkedIn Clinics (Jan 2027) and the Inter-University Presentation Championship (Feb 2027).",
     details:
-      "Approved by the Executive Committee and Advisory Council, the upcoming 2026–2027 club cycle schedules monthly employability clinics, business case championships, applied AI workshops, civil service mock exams, and research publication seminars.",
+      "Approved by the Executive Committee and Advisory Council, the 2026–2027 cycle brings monthly CV clinics, business case contests, applied AI workshops, BCS and banking mock exams, and departmental research seminars.",
     actionLabel: "View Strategic Roadmap",
     actionHref: "/initiatives",
   },
@@ -49,10 +49,10 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "pinned",
     venue: "Google Meet (Virtual)",
     summary:
-      "Guided mental wellbeing, emotional stress-reset toolkit (5-4-3-2-1 method), and personal focus seminar led by Asshash Health counselor.",
+      "A practical mental wellbeing session sharing simple stress-reset habits (the 5-4-3-2-1 method) and focus techniques with an Asshash Health counselor.",
     details:
-      "Facilitated by S. M. Shohidul Islam Hridoy (Asshash Health) under the Cultural, Mental Wellbeing & Creative Wing, equipping university students with calm exam-season practices and peer resilience.",
-    actionLabel: "Explore Events Log",
+      "Led by S. M. Shohidul Islam Hridoy (Asshash Health) under our Cultural, Mental Wellbeing & Creative Wing, giving students grounded habits for exam stress and daily balance.",
+    actionLabel: "See Event Details",
     actionHref: "/events",
   },
   {
@@ -64,9 +64,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "pinned",
     venue: "Debating & Public Speaking Wing",
     summary:
-      "Active parliamentary debate orientation covering motion analysis, constructive argument building, rebuttal structure, and scoring benchmarks.",
+      "Hands-on parliamentary debate training covering motion breakdown, building clear arguments, structured rebuttals, and judge scoring.",
     details:
-      "Conducted by the Debating & Public Speaking Wing to train new speakers ahead of inter-department and inter-university parliamentary tournaments.",
+      "Hosted by the Debating & Public Speaking Wing to prepare new speakers for upcoming inter-department and inter-university parliamentary tournaments.",
     actionLabel: "See Wing Programs",
     actionHref: "/events",
   },
@@ -81,9 +81,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "newest",
     venue: "Online / Spoken English Wing",
     summary:
-      "Collaborative IELTS and academic English training partnership unlocked for active GSTU Career Club learners.",
+      "Joint IELTS and academic English learning partnership now open to active GSTU Career Club members.",
     details:
-      "Launched jointly between GSTUCC Spoken English Wing and Fahad's Tutorial to strengthen student readiness for global graduate admissions, IELTS bands, and English workplace fluency.",
+      "Launched by our Spoken English Wing together with Fahad's Tutorial to help students prepare for IELTS, graduate admissions abroad, and confident workplace English.",
     actionLabel: "View Collaborations",
     actionHref: "/partnerships",
   },
@@ -96,9 +96,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "newest",
     venue: "Google Meet (Virtual)",
     summary:
-      "Interactive evening logical argumentation & analytical persuasion workshop under the Debating & Public Speaking Wing.",
+      "Evening online workshop on logical argumentation, quick case building, and clear speaking hosted by the Debating & Public Speaking Wing.",
     details:
-      "Designed to strengthen structured rebuttal delivery, rapid case construction, and confident stage presence among newly inducted debaters.",
+      "Built for new debaters looking to sharpen rebuttal delivery, structure stronger arguments under time pressure, and speak with confidence.",
     actionLabel: "Browse Events Archive",
     actionHref: "/events",
   },
@@ -111,9 +111,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "newest",
     venue: "Auditorium Hall",
     summary:
-      "Multi-round team public speaking & slide storytelling competition empowering freshers with formal jury evaluation and certificates.",
+      "Multi-round team speaking and slide storytelling contest giving first-year students live jury feedback, certificates, and a BDT 10,000 prize pool.",
     details:
-      "Flagship competition pairing first-year student teams with senior presentation mentors across screening rounds and auditorium finale.",
+      "Pairs first-year student teams with senior club mentors from initial screening rounds all the way to the auditorium finale.",
     actionLabel: "View Flagship Event",
     actionHref: "/#previous-events",
   },
@@ -126,9 +126,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "newest",
     venue: "Academic Building Seminar Hall",
     summary:
-      "Masterclass on career roadmapping, personal branding, and corporate expectations guided by Founder & CEO of Sourcingdoor.com / SeekingJobbd.com.",
+      "Career planning, personal branding, and workplace readiness session with the Founder & CEO of Sourcingdoor.com / SeekingJobbd.com.",
     details:
-      "Featured certified participation and practical guidance on transitioning academic strengths into industry competencies.",
+      "Included participation certificates and practical advice on turning university coursework and projects into strengths recruiters look for.",
     actionLabel: "See Program Details",
     actionHref: "/events",
   },
@@ -143,9 +143,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Club Seminar Hall",
     summary:
-      "Annual onboarding gala welcoming newly inducted club members into specialized wings while honoring departing committee seniors.",
+      "Annual welcome and farewell gathering inducting new club members into specialized wings while celebrating outgoing committee seniors.",
     details:
-      "Brought together faculty advisors, executive board leadership, wing directors, and fresh general members.",
+      "Brought together faculty advisors, the executive board, wing directors, and our newest general members on campus.",
     actionLabel: "Browse Previous Events",
     actionHref: "/#previous-events",
   },
@@ -158,9 +158,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Computer Lab & Training Hall",
     summary:
-      "Two-day foundational bootcamp covering basic presentation slide design, formatting workflows, and teamwork.",
+      "Two-day beginner bootcamp covering slide design basics, clean document formatting, and collaborative teamwork.",
     details:
-      "Instructed by VP Saifur Rahman and Content Creation Secretary Jahidul Islam Shayem for newly inducted freshers.",
+      "Led by Vice-President Saifur Rahman and Content Creation Secretary Jahidul Islam Shayem for newly inducted freshers.",
     actionLabel: "View Past Training",
     actionHref: "/#previous-events",
   },
@@ -173,9 +173,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Higher Studies Wing",
     summary:
-      "Graduate research advisory session with Hasan Ahmad covering UK university applications, funding paths, and teaching tracks.",
+      "Higher-study talk with Hasan Ahmad covering UK university applications, scholarship routes, and academic careers.",
     details:
-      "Guided final-year students and alumni planning funded Master's and doctoral research in the United Kingdom.",
+      "Walked final-year students and graduates through practical steps for applying to funded Master's and PhD programs in the United Kingdom.",
     actionLabel: "Explore 2026 Program Log",
     actionHref: "/events",
   },
@@ -188,11 +188,11 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Club Secretariat & Viva Boards",
     summary:
-      "Campaign (Aug 4–18), 1st Viva Round (Aug 28), and 2nd Viva Round (Sep 04) welcoming new general members into GSTUCC.",
+      "Registration drive (Aug 4–18), 1st Viva Round (Aug 28), and 2nd Viva Round (Sep 04) welcoming new general members to GSTU Career Club.",
     details:
-      "Published general induction notice covering departmental selection and wing placement under the Supervision of the Executive Committee.",
-    actionLabel: "Join Club Desk",
-    actionHref: "/contact",
+      "General member selection and wing placement conducted by the Executive Committee across all university departments.",
+    actionLabel: "Join the Club",
+    actionHref: "/join",
   },
   {
     id: "notice-adapting-wellbeing-2026",
@@ -203,9 +203,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Seminar Classroom",
     summary:
-      "Freshers' orientation and adjustment session led by Founding Advisor Imran Hossain on campus adaptation and focus.",
+      "Freshers' orientation and campus life session with Founding Advisor Imran Hossain focused on settling in and staying balanced.",
     details:
-      "Supported incoming cohorts with structured peer mentorship and academic transition strategies.",
+      "Helped incoming students adjust to university academics with peer mentoring and practical time-management habits.",
     actionLabel: "See Program Record",
     actionHref: "/events",
   },
@@ -218,9 +218,9 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     group: "older",
     venue: "Club Desk",
     summary:
-      "Prior annual general member intake notice and campus talent onboarding drive for the 2024–2025 club term.",
+      "Annual general member recruitment drive welcoming students from across departments for the 2024–2025 club term.",
     details:
-      "Archived recruitment circular documented in the club's multi-year operational record.",
+      "Past recruitment announcement kept in the club's yearly notice archive.",
     actionLabel: "Browse Historical Archive",
     actionHref: "/events",
   },

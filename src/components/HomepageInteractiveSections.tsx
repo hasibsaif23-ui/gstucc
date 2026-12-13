@@ -7,6 +7,7 @@ import { ArrowRight, Calendar, MapPin, Search, UserCheck, X } from "lucide-react
 import { FEATURED_EVENTS, EventCategory } from "@/data/events";
 import { CLUB_WINGS } from "@/data/organization";
 import { BrandWaveCorner } from "@/components/BrandMotifs";
+import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const CATEGORIES: EventCategory[] = [
@@ -120,16 +121,16 @@ export function FeaturedEventsInteractive() {
   }, [latestFive, searchQuery, selectedCategory]);
 
   return (
-    <section id="previous-events" className="bg-white py-20 lg:py-24 border-t border-[#CDE0DD]">
+    <section id="previous-events" className="scroll-mt-28 bg-white py-20 lg:py-24 border-t border-[#CDE0DD]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div>
+        <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-            500+ Total Programs · Latest Verified Highlights
+            500+ Total Programs · Recent Highlights
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
             Previous Events &amp; Flagship Programs
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Category Filter Pills + Inline Event Name Search Box beside Wellbeing & Campus */}
         <div className="mt-8 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Event Categories">
@@ -143,7 +144,7 @@ export function FeaturedEventsInteractive() {
                 aria-selected={active}
                 onClick={() => setSelectedCategory(cat)}
                 className={cn(
-                  "cursor-pointer rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium transition-all",
+                  "cursor-pointer min-h-[38px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all",
                   active
                     ? "bg-[#232935] text-white shadow-sm"
                     : "border border-[#CDE0DD] bg-[#E7F1EF]/70 text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
@@ -155,22 +156,23 @@ export function FeaturedEventsInteractive() {
           })}
 
           {/* Inline Event Name Search Box right after Wellbeing & Campus */}
-          <div className="relative flex-1 min-w-[220px] sm:max-w-[270px] sm:ml-auto">
+          <div className="relative flex-1 min-w-[220px] sm:max-w-[280px] sm:ml-auto">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#17595D]" />
             <input
-              type="search"
+              type="text"
+              inputMode="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search event by name..."
+              placeholder="Search events by name..."
               aria-label="Search events by name"
-              className="w-full rounded-full border border-[#CDE0DD] bg-[#f7fbfa] py-1.5 pl-9 pr-8 text-xs sm:text-sm text-[#232935] placeholder:text-slate-400 focus:border-[#17595D] focus:bg-white focus:outline-none"
+              className="w-full min-h-[40px] rounded-full border border-[#CDE0DD] bg-[#f7fbfa] py-2 pl-9 pr-9 text-sm text-[#232935] placeholder:text-slate-400 focus:border-[#17595D] focus:bg-white focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear event search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -182,9 +184,9 @@ export function FeaturedEventsInteractive() {
         {filtered.length > 0 ? (
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {filtered.map((event) => (
-              <article
+              <SpotlightCard
                 key={event.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl"
+                className="group flex flex-col rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
                   <Image
@@ -200,7 +202,7 @@ export function FeaturedEventsInteractive() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-4">
+                <div className="relative z-10 flex flex-1 flex-col justify-between p-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-[#17595D]">
                       <span className="inline-flex items-center gap-1">
@@ -228,16 +230,16 @@ export function FeaturedEventsInteractive() {
                     </span>
                   </div>
                 </div>
-              </article>
+              </SpotlightCard>
             ))}
           </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/45 p-8 text-center">
             <p className="font-[family-name:var(--font-lexend)] text-base font-semibold text-[#232935]">
-              No homepage events matched &ldquo;{searchQuery}&rdquo;.
+              No matching homepage events found for &ldquo;{searchQuery}&rdquo;.
             </p>
             <p className="mt-1 text-sm text-[#4A5A6A]">
-              Try another keyword or explore our complete 2017–2026 event archive.
+              Try a different keyword or browse our full 2017–2026 event archive.
             </p>
           </div>
         )}
@@ -246,7 +248,7 @@ export function FeaturedEventsInteractive() {
         <div className="mt-12 flex justify-center">
           <Link
             href="/events"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-8 py-4 font-[family-name:var(--font-lexend)] text-sm sm:text-base font-bold text-white shadow-lg shadow-[#17595D]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
+            className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-8 py-3.5 font-[family-name:var(--font-lexend)] text-sm sm:text-base font-bold text-white shadow-lg shadow-[#17595D]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl cursor-pointer"
           >
             <span>View All Events &amp; Explore More</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

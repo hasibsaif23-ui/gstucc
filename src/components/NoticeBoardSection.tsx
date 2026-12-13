@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Archive,
   ArrowRight,
@@ -17,7 +18,8 @@ import {
   X,
 } from "lucide-react";
 import { CLUB_NOTICES, ClubNoticeItem, NoticeGroup, NoticeSection } from "@/data/notices";
-import { BrandWaveCorner } from "@/components/BrandMotifs";
+import { BrandDotGrid4x4, BrandSkewedBadge, BrandWaveCorner } from "@/components/BrandMotifs";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 const DEFAULT_NOTICE_SECTIONS: NoticeSection[] = [
@@ -39,13 +41,15 @@ function NoticeCard({
   isOpen: boolean;
   onToggle: () => void;
 }) {
+  const prefersReduced = useReducedMotion();
+
   return (
     <article
       className={cn(
         "group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white p-5 transition-all duration-200",
         isOpen
           ? "border-[#17595D] shadow-lg shadow-[#17595D]/10"
-          : "border-[#CDE0DD] shadow-xs hover:border-[#17595D]/60 hover:shadow-md"
+          : "border-[#CDE0DD] shadow-xs hover:-translate-y-0.5 hover:border-[#17595D]/60 hover:shadow-md"
       )}
     >
       <div
@@ -63,10 +67,12 @@ function NoticeCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             {notice.group === "pinned" && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#063F38] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5EEAD4]">
+              <BrandSkewedBadge variant="forest" className="px-2.5 py-0.5">
                 <Pin className="h-2.5 w-2.5" />
-                Pinned
-              </span>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider">
+                  Pinned
+                </span>
+              </BrandSkewedBadge>
             )}
             {notice.group === "newest" && (
               <span className="inline-flex items-center gap-1 rounded-full bg-[#17595D] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
@@ -108,18 +114,30 @@ function NoticeCard({
 
         <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#4A5A6A]">{notice.summary}</p>
 
-        {isOpen && (
-          <div className="mt-3.5 rounded-xl border border-[#CDE0DD] bg-[#E7F1EF]/55 p-3.5 text-xs leading-relaxed text-[#232935]">
-            {notice.details}
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="notice-details"
+              initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="mt-3.5 rounded-xl border border-[#CDE0DD] bg-[#E7F1EF]/55 p-3.5 text-xs leading-relaxed text-[#232935]">
+                {notice.details}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7F1EF] pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7F1EF] pt-2.5">
         <button
           type="button"
           onClick={onToggle}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#17595D] hover:text-[#063F38] transition-colors cursor-pointer"
+          aria-expanded={isOpen}
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 py-1.5 -ml-2 text-xs font-semibold text-[#17595D] hover:bg-[#E7F1EF]/70 hover:text-[#063F38] transition-colors cursor-pointer"
         >
           <span>{isOpen ? "Hide Details" : "Read Notice"}</span>
           <ChevronDown
@@ -132,7 +150,7 @@ function NoticeCard({
 
         <Link
           href={notice.actionHref}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#232935] hover:text-[#17595D] transition-colors cursor-pointer"
+          className="inline-flex min-h-[38px] items-center gap-1 rounded-lg px-2 py-1.5 -mr-2 text-xs font-semibold text-[#232935] hover:bg-[#E7F1EF]/70 hover:text-[#17595D] transition-colors cursor-pointer"
         >
           <span>{notice.actionLabel}</span>
           <ArrowRight className="h-3.5 w-3.5" />
@@ -157,8 +175,15 @@ export function NoticeBoardSection() {
         setSearchMenuOpen(false);
       }
     };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchMenuOpen(false);
+    };
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleKey);
+    };
   }, []);
 
   const q = searchQuery.trim().toLowerCase();
@@ -188,20 +213,21 @@ export function NoticeBoardSection() {
     <section
       id="notices"
       aria-label="Official Club Notices and Announcements"
-      className="scroll-mt-24 relative overflow-hidden bg-[#E7F1EF] py-16 lg:py-20 border-t border-[#CDE0DD]"
+      className="scroll-mt-28 relative overflow-hidden bg-[#E7F1EF] py-16 lg:py-20 border-t border-[#CDE0DD]"
     >
       <BrandWaveCorner position="bottom-left" variant="light" />
+      <BrandDotGrid4x4 className="top-8 right-8 h-12 w-12 opacity-60 hidden sm:block" variant="light" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="mb-7">
+        <ScrollReveal className="mb-7">
           <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
             <Bell className="h-3.5 w-3.5 text-[#17595D]" />
-            <span>Official Desk · Circulars &amp; Updates</span>
+            <span>Announcements &amp; Circulars</span>
           </div>
           <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
             Notice Board &amp; Announcements
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Single-Row Unified Toolbar: Pinned | Latest | Oldest | Search Notice */}
         <div className="mb-7 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between rounded-2xl border border-[#CDE0DD] bg-white p-2.5 shadow-sm">
@@ -227,7 +253,7 @@ export function NoticeBoardSection() {
                     setSearchMenuOpen(false);
                   }}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
+                    "inline-flex min-h-[42px] items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
                     active
                       ? "bg-[#063F38] text-white shadow-sm"
                       : "bg-[#E7F1EF]/65 text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D]"
@@ -254,20 +280,21 @@ export function NoticeBoardSection() {
               <div className="relative flex-1 flex items-center">
                 <Search className="pointer-events-none ml-2.5 h-4 w-4 text-[#17595D] shrink-0" />
                 <input
-                  type="search"
+                  type="text"
+                  inputMode="search"
                   value={searchQuery}
                   onFocus={() => setSearchMenuOpen(true)}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search notices..."
                   aria-label="Search club notices"
-                  className="w-full bg-transparent px-2.5 py-1.5 text-xs sm:text-sm text-[#232935] placeholder:text-slate-400 focus:outline-none"
+                  className="w-full min-h-[38px] bg-transparent px-2.5 py-1.5 text-sm text-[#232935] placeholder:text-slate-400 focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear notice search"
-                    className="mr-1 rounded-full p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                    className="mr-1 inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer shrink-0"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -278,10 +305,10 @@ export function NoticeBoardSection() {
                 type="button"
                 onClick={() => setSearchMenuOpen((prev) => !prev)}
                 aria-expanded={searchMenuOpen}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#17595D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer shrink-0"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#17595D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer shrink-0"
               >
                 <FolderSearch className="h-3.5 w-3.5" />
-                <span>{selectedSection === "All" ? "Search" : selectedSection}</span>
+                <span>{selectedSection === "All" ? "Filter" : selectedSection}</span>
                 <ChevronDown
                   className={cn(
                     "h-3.5 w-3.5 transition-transform duration-200",
@@ -292,23 +319,21 @@ export function NoticeBoardSection() {
             </div>
 
             {searchMenuOpen && (
-              <div className="absolute right-0 left-0 top-full z-30 mt-2 rounded-2xl border border-[#CDE0DD] bg-white p-4 shadow-xl shadow-[#232935]/12">
+              <div className="absolute right-0 left-0 top-full z-40 mt-2 rounded-2xl border border-[#CDE0DD] bg-white p-4 shadow-xl shadow-[#232935]/14">
                 <div className="mb-2.5 flex items-center justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-wider text-[#17595D] font-semibold">
-                    Select Notice Section
+                    Browse by Notice Category
                   </span>
-                  {selectedSection !== "All" && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedSection("All");
-                        setSearchMenuOpen(false);
-                      }}
-                      className="text-xs font-medium text-[#17595D] hover:underline cursor-pointer"
-                    >
-                      Reset
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedSection("All");
+                      setSearchMenuOpen(false);
+                    }}
+                    className="inline-flex min-h-[32px] items-center px-2 text-xs font-medium text-[#17595D] hover:underline cursor-pointer"
+                  >
+                    {selectedSection !== "All" ? "Reset" : "Close"}
+                  </button>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -323,7 +348,7 @@ export function NoticeBoardSection() {
                           setSearchMenuOpen(false);
                         }}
                         className={cn(
-                          "rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all cursor-pointer",
+                          "min-h-[40px] rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-all cursor-pointer",
                           active
                             ? "border-[#17595D] bg-[#17595D] text-white shadow-xs"
                             : "border-[#CDE0DD] bg-[#E7F1EF]/55 text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF]"
@@ -341,13 +366,13 @@ export function NoticeBoardSection() {
 
         {/* Active Search Info Bar */}
         {isSearchMode && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CDE0DD] bg-white px-4 py-2 text-xs">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CDE0DD] bg-white px-4 py-2.5 text-xs">
             <span className="text-[#4A5A6A]">
-              Filtered results in <strong className="text-[#17595D]">{selectedSection}</strong>
+              Showing results in <strong className="text-[#17595D]">{selectedSection}</strong>
               {q ? (
                 <>
                   {" "}
-                  for <strong className="text-[#232935]">&ldquo;{searchQuery}&rdquo;</strong>
+                  matching <strong className="text-[#232935]">&ldquo;{searchQuery}&rdquo;</strong>
                 </>
               ) : null}{" "}
               ({displayedNotices.length} found)
@@ -357,8 +382,9 @@ export function NoticeBoardSection() {
               onClick={() => {
                 setSelectedSection("All");
                 setSearchQuery("");
+                setSearchMenuOpen(false);
               }}
-              className="font-semibold text-[#17595D] hover:underline cursor-pointer"
+              className="inline-flex min-h-[34px] items-center rounded-lg bg-[#E7F1EF] px-3 py-1 font-semibold text-[#17595D] hover:bg-[#17595D] hover:text-white transition-colors cursor-pointer"
             >
               Back to Tabs
             </button>
@@ -385,27 +411,27 @@ export function NoticeBoardSection() {
                   Other Notice Inquiry
                 </span>
                 <h3 className="mt-3 font-[family-name:var(--font-lexend)] text-xl font-bold text-[#232935]">
-                  Looking for Another Circular, Membership Rule, or Custom Notice?
+                  Looking for Another Circular, Membership Rule, or Wing Notice?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#4A5A6A]">
                   {selectedSection === "Other"
-                    ? "Explore our Constitutional Policy Desk or contact the GSTU Career Club Secretariat directly for departmental notices, sponsorship circulars, or wing-specific inquiries."
-                    : `No published notices matched "${searchQuery || selectedSection}". Explore the Club Constitution or reach out under Other Inquiries.`}
+                    ? "Check our Club Constitution or reach out to the GSTU Career Club team directly for departmental circulars, partnership queries, or wing-specific announcements."
+                    : `No published notices matched "${searchQuery || selectedSection}". You can check the Club Constitution or contact our team directly.`}
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link
                   href="/constitution"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#CDE0DD] bg-[#E7F1EF]/70 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#232935] hover:border-[#17595D] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#CDE0DD] bg-[#E7F1EF]/70 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#232935] hover:border-[#17595D] transition-colors cursor-pointer"
                 >
                   <span>Club Constitution</span>
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#17595D] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#17595D] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
                 >
-                  <span>Contact Secretariat Desk</span>
+                  <span>Contact Our Team</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

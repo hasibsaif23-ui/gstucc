@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Building2, Handshake, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { BrandDotGrid4x4, BrandWaveCorner } from "@/components/BrandMotifs";
+import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
 import {
   CLUB_PARTNERS,
   COMPANY_PARTNERS,
@@ -13,42 +15,42 @@ import {
 export const metadata: Metadata = {
   title: "Collaborations & Partnerships",
   description:
-    "Explore 50+ verified corporate, training, educational, and inter-university club collaborations powering GSTU Career Club programs.",
+    "Explore 50+ corporate, training, educational, and inter-university club collaborations supporting GSTU Career Club programs.",
 };
 
 export default function PartnershipsPage() {
   return (
     <div>
       <PageHeader
-        eyebrow="50+ Collaborations · Industry & Academia"
+        eyebrow="50+ Collaborations · Industry & Campus"
         title="Corporate Allies &"
         accent="Club Partnerships"
-        description="Building sustainable talent bridges with national corporations, EdTech innovators, global education advisors, and fellow university clubs since 2017."
+        description="Working alongside national employers, training platforms, higher-study advisors, and fellow university clubs to bring real opportunities to students since 2017."
         breadcrumb="Partnerships"
       />
 
       {/* Company & Institutional Collaborations */}
-      <section className="bg-white py-16 lg:py-20">
+      <section className="relative bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex items-center gap-3">
-            <Building2 className="h-6 w-6 text-[#0f5c61]" />
+          <ScrollReveal className="mb-10 flex items-center gap-3">
+            <Building2 className="h-6 w-6 text-[#17595D]" />
             <div>
-              <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#09121a]">
+              <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
                 Company &amp; Training Collaborations ({COMPANY_PARTNERS.length} Featured)
               </h2>
-              <p className="text-sm text-slate-600">
-                Verified logos and program collaborators recorded in GSTUCC official records.
+              <p className="text-sm text-[#4A5A6A]">
+                Companies and skill platforms partnering with GSTU Career Club on workshops, fairs, and career talks.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {COMPANY_PARTNERS.map((p) => (
-              <div
+              <SpotlightCard
                 key={p.id}
-                className="flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-[#f6f9f9] p-5 text-center transition-all hover:border-[#0f5c61]/50 hover:bg-white hover:shadow-md"
+                className="flex flex-col items-center justify-between rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/35 p-5 text-center transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:bg-white hover:shadow-md"
               >
-                <div className="relative h-20 w-full rounded-xl bg-white p-2 border border-slate-100">
+                <div className="relative z-10 h-20 w-full rounded-xl bg-white p-2 border border-[#E7F1EF]">
                   <Image
                     src={p.logo}
                     alt={p.name}
@@ -57,41 +59,42 @@ export default function PartnershipsPage() {
                     className="object-contain p-2"
                   />
                 </div>
-                <div className="mt-3">
-                  <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#09121a]">
+                <div className="relative z-10 mt-3">
+                  <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935]">
                     {p.name}
                   </h3>
-                  <p className="mt-0.5 text-[11px] font-mono text-[#0f5c61]">{p.category}</p>
-                  <p className="mt-1 text-xs text-slate-600">{p.verifiedContext}</p>
+                  <p className="mt-0.5 text-[11px] font-mono text-[#17595D]">{p.category}</p>
+                  <p className="mt-1 text-xs text-[#4A5A6A]">{p.verifiedContext}</p>
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* Inter-University & Campus Club Collaborations */}
-      <section className="bg-[#f6f9f9] py-16 lg:py-20 border-y border-slate-200">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex items-center gap-3">
-            <Users className="h-6 w-6 text-[#0f5c61]" />
+      <section className="relative overflow-hidden bg-[#E7F1EF]/55 py-16 lg:py-20 border-y border-[#CDE0DD]">
+        <BrandDotGrid4x4 className="top-8 right-8 h-12 w-12 opacity-45 hidden sm:block" variant="light" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="mb-10 flex items-center gap-3">
+            <Users className="h-6 w-6 text-[#17595D]" />
             <div>
-              <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#09121a]">
+              <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
                 University &amp; Campus Club Collaborations ({CLUB_PARTNERS.length} Featured)
               </h2>
-              <p className="text-sm text-slate-600">
-                Inter-university career clubs and GSTU sister campus societies partnering on joint summits and workshops.
+              <p className="text-sm text-[#4A5A6A]">
+                Inter-university career clubs and GSTU sister societies collaborating on joint summits and workshops.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {CLUB_PARTNERS.map((c) => (
               <div
                 key={c.id}
-                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-[#0f5c61]/50 hover:shadow-md"
+                className="flex items-center gap-4 rounded-2xl border border-[#CDE0DD] bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:shadow-md"
               >
-                <div className="relative h-16 w-16 shrink-0 rounded-xl bg-[#f6f9f9] p-1 border border-slate-100">
+                <div className="relative h-16 w-16 shrink-0 rounded-xl bg-[#E7F1EF]/45 p-1 border border-[#E7F1EF]">
                   <Image
                     src={c.logo}
                     alt={c.name}
@@ -100,12 +103,12 @@ export default function PartnershipsPage() {
                     className="object-contain p-1"
                   />
                 </div>
-                <div>
-                  <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#09121a]">
+                <div className="min-w-0">
+                  <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935]">
                     {c.name}
                   </h3>
-                  <p className="text-[11px] font-mono text-[#0f5c61]">{c.category}</p>
-                  <p className="mt-1 text-xs text-slate-600">{c.verifiedContext}</p>
+                  <p className="text-[11px] font-mono text-[#17595D]">{c.category}</p>
+                  <p className="mt-1 text-xs text-[#4A5A6A]">{c.verifiedContext}</p>
                 </div>
               </div>
             ))}
@@ -116,12 +119,13 @@ export default function PartnershipsPage() {
       {/* Additional Session & Corporate Mentorship Collaborators */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-teal-500/25 bg-[#091219] p-8 sm:p-10 text-white">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative overflow-hidden rounded-3xl border border-[#17595D]/50 bg-gradient-to-br from-[#232935] via-[#13383b] to-[#063F38] p-8 sm:p-10 text-white">
+            <BrandWaveCorner position="top-right" variant="dark" />
+            <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-teal-300">
-                  <Handshake className="h-4 w-4" />
-                  <span>Extended Session &amp; Program Partners</span>
+                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#5EEAD4]">
+                  <Handshake className="h-4 w-4 text-[#1ECAD3]" />
+                  <span>Guest Speakers &amp; Program Partners</span>
                 </div>
                 <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold">
                   Industry Speakers, E-Learning &amp; National Organizations
@@ -141,14 +145,14 @@ export default function PartnershipsPage() {
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#17595D] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#17595D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#063F38] transition-colors cursor-pointer"
                 >
                   <span>Collaborate with GSTUCC</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/join"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#1ECAD3]/60 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#1ECAD3]/60 bg-white/10 px-6 py-3 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
                 >
                   <span>Join with GSTUCC</span>
                   <ArrowUpRight className="h-4 w-4" />

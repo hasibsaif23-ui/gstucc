@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { HeroGroupPhoto } from "@/components/HeroPhotoShowcase";
+import { BrandDotGrid4x4, BrandSkewedBadge } from "@/components/BrandMotifs";
 import { cn } from "@/lib/utils";
 
 interface HeroBannerMarqueeProps {
@@ -113,10 +114,11 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
     >
       {/* Background Dark Forest Teal to Deep Navy Canvas */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#063F38] via-[#0c4a48] to-[#232935]" />
+      <BrandDotGrid4x4 className="top-6 left-6 h-12 w-12 opacity-40 hidden sm:block z-10" variant="dark" />
 
       {/* Full-Height Horizontal Continuous Marquee with Smooth Gradient Feathering & Touch/Drag Scrub */}
       <div
-        className="relative order-2 lg:order-none lg:absolute lg:inset-0 h-[320px] sm:h-[400px] lg:h-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
+        className="relative order-2 lg:order-none lg:absolute lg:inset-0 h-[270px] sm:h-[380px] lg:h-full overflow-hidden select-none touch-pan-y cursor-grab active:cursor-grabbing"
         onMouseMove={(e) => {
           // Only slow down when pointer actually hovers visible right-side photos, not empty left backdrop
           hoveredRef.current = e.clientX > window.innerWidth * 0.36;
@@ -156,6 +158,7 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
                   alt={`${photo.title} (${photo.date})`}
                   fill
                   priority={idx < 4}
+                  loading={idx >= 4 ? "eager" : undefined}
                   sizes="(max-width: 640px) 260px, (max-width: 1024px) 410px, 500px"
                   className="object-cover transition-transform duration-300 group-hover:scale-105"
                   draggable={false}
@@ -168,8 +171,8 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
                   {photo.date}
                 </div>
 
-                {/* Bottom Program Caption Pill */}
-                <div className="absolute right-8 bottom-14 lg:bottom-16 left-8 rounded-xl bg-[#0e1b23]/80 border border-white/12 px-4 py-2.5 backdrop-blur-md transition-colors group-hover:border-[#1ECAD3]/45">
+                {/* Bottom Program Caption Pill — Lifted cleanly above dock & floating AI launcher */}
+                <div className="absolute right-8 bottom-6 sm:bottom-10 lg:bottom-20 left-8 rounded-xl bg-[#0e1b23]/84 border border-white/14 px-4 py-2.5 backdrop-blur-md transition-colors group-hover:border-[#1ECAD3]/45">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#1ECAD3]">
                     {photo.category}
                   </p>
@@ -190,12 +193,16 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
       </div>
 
       {/* Left Foreground Hero Content — Left Padding Strictly Aligned with Navbar Brand Logo (pl-4 / sm:pl-6 / lg:pl-10) */}
-      <div className="relative order-1 lg:order-none z-20 flex min-h-[360px] sm:min-h-[420px] lg:min-h-[calc(100svh-81px)] w-full items-center pl-4 pr-4 pt-10 pb-8 sm:pl-6 sm:pr-6 lg:pl-10 lg:pr-12 lg:py-20 pointer-events-none">
+      <div className="relative order-1 lg:order-none z-20 flex min-h-[300px] sm:min-h-[390px] lg:min-h-[calc(100svh-81px)] w-full items-center pl-4 pr-4 pt-8 pb-6 sm:pl-6 sm:pr-6 lg:pl-10 lg:pr-12 lg:py-20 pointer-events-none">
         <div className="relative z-20 max-w-xl pointer-events-auto">
           <div className="inline-flex items-center gap-2.5">
-            <span className="h-[1.5px] w-6 rounded-full bg-[#1ECAD3]" />
-            <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#5EEAD4]">
-              GSTU Career Club · Est. 2017
+            <BrandSkewedBadge variant="teal" className="px-2.5 py-0.5 border border-[#1ECAD3]/35">
+              <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7F1EF]">
+                Est. 2017
+              </span>
+            </BrandSkewedBadge>
+            <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4]">
+              GSTU Career Club
             </p>
           </div>
 
@@ -209,15 +216,15 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
           </h1>
 
           <p className="mt-5 max-w-[30rem] font-[family-name:var(--font-source-sans)] text-[16px] sm:text-[18px] leading-[1.65] font-normal text-[#E7F1EF]/90 tracking-[0.005em]">
-            Building skills. Creating connections.
+            More skills. Better connections. Greater opportunities.
             <br />
-            Shaping future careers across 500+ workshops, fairs &amp; leadership programs.
+            Shaping student careers through 500+ workshops, fairs, and leadership programs.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href="#previous-events"
-              className="group inline-flex items-center gap-2.5 rounded-full border-2 border-[#1ECAD3]/85 bg-[#17595D]/85 px-7 py-3.5 font-[family-name:var(--font-lexend)] text-sm sm:text-[15px] font-semibold tracking-tight text-white shadow-[0_8px_28px_rgba(30,202,211,0.22)] backdrop-blur-sm transition-all duration-200 hover:bg-[#17595D] hover:border-[#1ECAD3] cursor-pointer"
+              className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-2 border-[#1ECAD3]/85 bg-[#17595D]/85 px-7 py-3 font-[family-name:var(--font-lexend)] text-sm sm:text-[15px] font-semibold tracking-tight text-white shadow-[0_8px_28px_rgba(30,202,211,0.22)] backdrop-blur-sm transition-all duration-200 hover:bg-[#17595D] hover:border-[#1ECAD3] cursor-pointer"
             >
               <span>Explore Our Journey</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -225,7 +232,7 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
 
             <Link
               href="/events"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#232935]/75 px-6 py-3.5 font-[family-name:var(--font-lexend)] text-sm font-medium tracking-tight text-slate-100 backdrop-blur-sm transition-colors hover:border-[#1ECAD3]/65 hover:bg-[#232935] cursor-pointer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/25 bg-[#232935]/75 px-6 py-3 font-[family-name:var(--font-lexend)] text-sm font-medium tracking-tight text-slate-100 backdrop-blur-sm transition-colors hover:border-[#1ECAD3]/65 hover:bg-[#232935] cursor-pointer"
             >
               <span>500+ Programs</span>
             </Link>
@@ -233,28 +240,28 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
         </div>
       </div>
 
-      {/* Bottom Interactive Dock with Prev / Pause / Single Active Indicator Dot / Next */}
+      {/* Bottom Interactive Dock with Touch-Friendly Controls (Prev / Pause / Indicator Dots / Next) */}
       <div className="relative order-3 lg:order-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 z-30 flex items-center justify-center gap-3 pb-4 pt-2 lg:pb-0 lg:pt-0">
-        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0e1b23]/85 px-3 py-1.5 backdrop-blur-md shadow-xl">
+        <div className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0e1b23]/88 px-2.5 py-1 backdrop-blur-md shadow-xl">
           <button
             type="button"
             onClick={() => jumpSlides(-1)}
             aria-label="Scroll previous club event photos"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
           >
-            <ChevronLeft className="h-3.5 w-3.5" />
+            <ChevronLeft className="h-4 w-4" />
           </button>
 
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume automatic photo marquee" : "Pause automatic photo marquee"}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-teal-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-teal-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
           >
-            {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           </button>
 
-          <div className="flex items-center gap-1.5 px-1" role="tablist" aria-label="Hero showcase highlights">
+          <div className="flex items-center gap-0.5 px-1" role="tablist" aria-label="Hero showcase highlights">
             {dotIndices.map((idx) => {
               const isActive = idx === activeDotIdx;
               return (
@@ -265,13 +272,17 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
                   aria-selected={isActive}
                   aria-label={`Jump to showcase photo ${idx + 1}`}
                   onClick={() => jumpToIndex(idx)}
-                  className={cn(
-                    "h-2 rounded-full transition-all duration-300 cursor-pointer",
-                    isActive
-                      ? "w-6 bg-[#1ECAD3] shadow-[0_0_8px_rgba(30,202,211,0.75)]"
-                      : "w-2 bg-white/40 hover:bg-white/75"
-                  )}
-                />
+                  className="inline-flex h-9 min-w-[20px] items-center justify-center px-1 cursor-pointer"
+                >
+                  <span
+                    className={cn(
+                      "block h-2 rounded-full transition-all duration-300",
+                      isActive
+                        ? "w-6 bg-[#1ECAD3] shadow-[0_0_8px_rgba(30,202,211,0.75)]"
+                        : "w-2 bg-white/40 hover:bg-white/75"
+                    )}
+                  />
+                </button>
               );
             })}
           </div>
@@ -280,9 +291,9 @@ export function HeroBannerMarquee({ items }: HeroBannerMarqueeProps) {
             type="button"
             onClick={() => jumpSlides(1)}
             aria-label="Scroll next club event photos"
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
           >
-            <ChevronRight className="h-3.5 w-3.5" />
+            <ChevronRight className="h-4 w-4" />
           </button>
 
           {currentHighlight && (

@@ -22,6 +22,24 @@ import { CONSTITUTION_ARTICLES } from "@/data/governance";
 export const JOIN_CLUB_GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScPCJRezxyo2ghYlzYzZGKeSL2TLlmULxtK6xZi0b-dgkhZDg/viewform";
 
+export type ChatTopic =
+  | "greeting"
+  | "join"
+  | "committee"
+  | "advisors"
+  | "founders"
+  | "wings"
+  | "roadmap"
+  | "notices"
+  | "events"
+  | "partners"
+  | "stats"
+  | "constitution"
+  | "about_club"
+  | "about_gstu"
+  | "contact"
+  | "fallback";
+
 export interface ChatbotActionLink {
   label: string;
   href: string;
@@ -31,46 +49,224 @@ export interface ChatbotActionLink {
 export interface ChatbotReply {
   text: string;
   links?: ChatbotActionLink[];
+  followUps?: string[];
+  topic: ChatTopic;
 }
 
-function buildContactFallback(reason?: string): ChatbotReply {
-  const prefix =
-    reason ??
-    "I don't have that exact detail in the verified GSTU Career Club database yet. Please reach out directly to our official desk and our team will gladly help you:";
+export interface ChatConversationContext {
+  lastTopic?: ChatTopic;
+  turnCount?: number;
+}
 
+const STOP_WORDS = new Set([
+  "the",
+  "and",
+  "for",
+  "with",
+  "that",
+  "this",
+  "from",
+  "have",
+  "about",
+  "what",
+  "when",
+  "where",
+  "which",
+  "does",
+  "club",
+  "gstucc",
+  "gstu",
+  "career",
+  "tell",
+  "know",
+  "please",
+  "give",
+  "want",
+  "show",
+  "more",
+  "info",
+  "details",
+]);
+
+function extractKeywords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
+}
+
+function buildContactReply(intro: string, topic: ChatTopic = "contact"): ChatbotReply {
   return {
-    text: `${prefix}\n\n• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n• University Email: ${CLUB_IDENTITY.contacts.universityEmail}\n• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}\n• Facebook: ${CLUB_IDENTITY.contacts.facebookUrl} (${CLUB_IDENTITY.contacts.facebookFollowers})\n• Campus Address: ${CLUB_IDENTITY.contacts.location}`,
+    topic,
+    text:
+      `${intro}\n\n` +
+      `• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
+      `• University Email: ${CLUB_IDENTITY.contacts.universityEmail}\n` +
+      `• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}\n` +
+      `• Facebook: facebook.com/bsmrstucc.org (${CLUB_IDENTITY.contacts.facebookFollowers})\n` +
+      `• Campus: ${CLUB_IDENTITY.contacts.location}`,
     links: [
-      { label: "Collaborate / Contact Page", href: "/contact" },
-      { label: "Join the Club Form", href: "/join" },
+      { label: "Contact & Collaborate", href: "/contact" },
       { label: "Official Facebook Page", href: CLUB_IDENTITY.contacts.facebookUrl, external: true },
     ],
+    followUps: ["How do I join the club?", "Upcoming events & Job Fair"],
   };
 }
 
-export function answerClubQuestion(rawQuery: string): ChatbotReply {
+function buildHonestUnavailableReply(q: string): ChatbotReply {
+  if (/(fee|cost|tk|bdt|taka|price|payment|bkash|nagad|registration fee|টাকা|ফি)/.test(q)) {
+    return {
+      topic: "fallback",
+      text:
+        "Registration fees depend on each recruitment cycle or individual workshop, and we only publish active fee details when a specific notice opens. Because I don't want to give you an outdated number, please check our latest Facebook posts or message our team directly to confirm the current fee.",
+      links: [
+        { label: "Open Join Page", href: "/join" },
+        { label: "Message on Facebook", href: CLUB_IDENTITY.contacts.facebookUrl, external: true },
+        { label: "Check Notice Board", href: "/#notices" },
+      ],
+      followUps: ["How do I join GSTUCC?", "See latest notices"],
+    };
+  }
+
+  if (/(certificate|verify|id card|transcript|result|selected|merit list|viva date|deadline|last date)/.test(q)) {
+    return {
+      topic: "fallback",
+      text:
+        "I don't have access to live participant lists, personal certificate status, or unpublished viva schedules here. Our organizing team handles those directly on Facebook and email—reach out with your name, department, and event title and they'll help you quickly:\n\n" +
+        `• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
+        `• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}`,
+      links: [
+        { label: "Notice Board", href: "/#notices" },
+        { label: "Official Facebook Page", href: CLUB_IDENTITY.contacts.facebookUrl, external: true },
+        { label: "Contact Page", href: "/contact" },
+      ],
+      followUps: ["Official contact info", "Upcoming 2026–27 events"],
+    };
+  }
+
+  return buildContactReply(
+    "I don't have that exact detail in our club records yet, and I don't want to guess. Your best bet is to check in directly with our team—they reply quickly on Facebook and Gmail:",
+    "fallback"
+  );
+}
+
+export function answerClubQuestion(
+  rawQuery: string,
+  context: ChatConversationContext = {}
+): ChatbotReply {
   const q = rawQuery.trim().toLowerCase();
+  const { lastTopic, turnCount = 0 } = context;
+
   if (!q) {
     return {
-      text: "Hello! I am the GSTU Career Club Assistant. Ask me about joining the club, our Executive Committee 2025–26, six specialized wings, upcoming 2026–27 events, notices, collaborations, constitution, or official contact info.",
+      topic: "greeting",
+      text: "Hey there! Ask me anything about GSTU Career Club—like how to become a member, who leads the club, our six wings, upcoming programs, or how to partner with us.",
+      followUps: ["How do I join?", "What are the 6 wings?", "Upcoming Job Fair"],
     };
   }
 
-  // 1. Greetings
-  if (/^(hi|hello|hey|salam|assalamu|aoa|good morning|good evening|hlw|kemon|help)\b/.test(q) && q.length < 32) {
+  // 1. Gratitude / Closing
+  if (/^(thanks|thank you|thx|ty|tysm|dhonnobad|ধন্যবাদ|okay thanks|ok thanks|great thanks|bye|goodbye|allah hafez|see you)\b/.test(q) && q.length < 48) {
+    const isBye = /(bye|goodbye|allah hafez|see you)/.test(q);
     return {
-      text: `Assalamu Alaikum & welcome to ${CLUB_IDENTITY.name} (${CLUB_IDENTITY.shortName}) — "${CLUB_IDENTITY.tagline}"!\n\nHow can I help you today? You can ask about:\n• Joining the club & Google Membership Form\n• Executive Committee 2025–26 (President, VPs, GS & Secretaries)\n• Previous & Upcoming 2026–27 Events / Job Fair\n• Six Specialized Wings & Schools\n• Corporate Collaborations & Official Contact Info`,
-      links: [
-        { label: "Join Our Club", href: "/join" },
-        { label: "Upcoming Events", href: "/initiatives" },
-      ],
+      topic: lastTopic ?? "greeting",
+      text: isBye
+        ? "Allah Hafez! Feel free to drop back in anytime you have a question about GSTU Career Club. Hope to see you at our next campus session!"
+        : "You're very welcome! If anything else comes to mind—about joining, our wings, upcoming events, or reaching the team—just ask.",
+      followUps: ["Explore all events", "Join the Club page"],
     };
   }
 
-  // 2. Direct lookup of any Executive Committee member, Advisor, Founder, or Past Leader by name
+  // 2. Greetings / Bot Identity
+  if (
+    (/^(hi|hello|hey|salam|assalamu|aoa|good morning|good afternoon|good evening|hlw|kemon|how are you|ki khobor|হ্যালো|সালাম)\b/.test(q) &&
+      q.length < 42) ||
+    /(who are you|what can you do|what are you|help me|তুমি কে)/.test(q)
+  ) {
+    const opener =
+      turnCount > 0
+        ? "Happy to help! Here are a few things I can look up for you right away:"
+        : `Assalamu Alaikum! Welcome to ${CLUB_IDENTITY.name}. I can help you find real club details quickly—no hunting through pages needed:`;
+    return {
+      topic: "greeting",
+      text:
+        `${opener}\n\n` +
+        "• How to join as a General Member & the Google Form link\n" +
+        "• Our 2025–26 Executive Committee, Advisors, and Past Leaders\n" +
+        "• Six specialized wings and weekly skill sessions\n" +
+        "• Upcoming 2026–27 roadmap, past events, and official notices\n" +
+        "• Corporate collaborations and contact channels",
+      links: [
+        { label: "Join the Club", href: "/join" },
+        { label: "Explore Events", href: "/events" },
+      ],
+      followUps: ["How do I join?", "Who is the President & GS?", "What are the 6 wings?"],
+    };
+  }
+
+  // 3. Contextual follow-ups ("tell me more", "what else", "how do I apply", "where", "who else")
+  if (
+    lastTopic &&
+    /^(tell me more|more info|more details|what else|anything else|more|aro bolo|আরো বলো|details please|and who else|next)\b/.test(q)
+  ) {
+    if (lastTopic === "committee") {
+      const secretaries = EXECUTIVE_COMMITTEE_2025_26.filter((m) => m.tier === "secretariat").slice(0, 6);
+      return {
+        topic: "committee",
+        text:
+          `Alongside the Executive Board, our Secretariat handles daily club operations. A few of the serving Secretaries include:\n\n` +
+          secretaries.map((m) => `• ${m.position}: ${m.name} (${m.department ?? "GSTU"})`).join("\n") +
+          `\n\nYou can browse all ${EXECUTIVE_COMMITTEE_2025_26.length} members with their official portrait cards on the Committee page.`,
+        links: [{ label: "View Full Committee Roster", href: "/committee" }],
+        followUps: ["Who are the Faculty Advisors?", "Past Presidents & GS"],
+      };
+    }
+    if (lastTopic === "roadmap") {
+      const laterItems = ROADMAP_TIMELINE.slice(5, 10);
+      return {
+        topic: "roadmap",
+        text:
+          "Looking further into 2027, our roadmap continues with:\n\n" +
+          laterItems.map((r) => `• ${r.date}: ${r.title}`).join("\n") +
+          "\n\nThe full 13-month schedule wraps up in December 2027 with Departmental Research Workshops & Roundtables.",
+        links: [{ label: "See Complete 13-Month Roadmap", href: "/initiatives" }],
+        followUps: ["Check latest notices", "How do I collaborate?"],
+      };
+    }
+    if (lastTopic === "wings") {
+      return {
+        topic: "join",
+        text:
+          "Once you join GSTU Career Club as a General Member, you can participate in sessions across any of our six wings—from weekly Spoken English circles and debate workshops to research clinics and startup fairs.",
+        links: [
+          { label: "Join the Club", href: "/join" },
+          { label: "Explore Six Wings", href: "/#wings" },
+        ],
+        followUps: ["Open Google Form", "Upcoming events"],
+      };
+    }
+    if (lastTopic === "events") {
+      const moreEvents = FEATURED_EVENTS.slice(4, 9);
+      return {
+        topic: "events",
+        text:
+          "A few more highlights from our event archive:\n\n" +
+          moreEvents.map((e) => `• ${e.title} (${e.date})`).join("\n") +
+          `\n\nYou can search all ${PROGRAMS_2026_CALENDAR.length} programs from 2026 and historical milestones going back to 2017 on our Events page.`,
+        links: [{ label: "Browse All Events", href: "/events" }],
+        followUps: ["Upcoming 2026–27 Roadmap", "Latest Notices"],
+      };
+    }
+  }
+
+  // 4. Direct lookup of any Executive Committee member, Advisor, Founder, or Past Leader by name
+  const queryWords = extractKeywords(q);
   const matchedEC = EXECUTIVE_COMMITTEE_2025_26.filter((m) => {
-    const tokens = m.name.toLowerCase().split(/\s+/).filter((t) => t.length >= 4);
-    return tokens.some((tok) => q.includes(tok));
+    const fullLower = m.name.toLowerCase();
+    if (q.includes(fullLower)) return true;
+    const tokens = fullLower.split(/\s+/).filter((t) => t.length >= 4 && !["islam", "rahman", "hasan", "ahmed", "khan", "akter", "khatun"].includes(t));
+    return tokens.some((tok) => queryWords.includes(tok) || q.includes(tok));
   });
   if (matchedEC.length > 0 && matchedEC.length <= 4) {
     const lines = matchedEC.map(
@@ -78,186 +274,329 @@ export function answerClubQuestion(rawQuery: string): ChatbotReply {
         `• ${m.name} — ${m.position}${m.department ? ` (${m.department}${m.batch ? `, ${m.batch}` : ""})` : ""}${m.note ? ` · ${m.note}` : ""}`
     );
     return {
-      text: `Here is the verified Executive Committee 2025–26 record matching your query:\n\n${lines.join("\n")}`,
+      topic: "committee",
+      text:
+        matchedEC.length === 1
+          ? `Here's what we have in the 2025–26 Executive Committee roster:\n\n${lines[0]}`
+          : `I found ${matchedEC.length} matching members in our 2025–26 Executive Committee:\n\n${lines.join("\n")}`,
       links: [{ label: "View Full Committee Roster", href: "/committee" }],
+      followUps: ["Who is the President & GS?", "Who are the Advisors?"],
     };
   }
 
   const matchedAdvisors = ADVISORY_COUNCIL.filter((a) => {
-    const tokens = a.name.toLowerCase().split(/\s+/).filter((t) => t.length >= 4);
-    return tokens.some((tok) => q.includes(tok));
+    const tokens = a.name.toLowerCase().split(/\s+/).filter((t) => t.length >= 4 && !["islam", "hossain"].includes(t));
+    return q.includes(a.name.toLowerCase()) || tokens.some((tok) => queryWords.includes(tok));
   });
-  if (matchedAdvisors.length > 0) {
-    const lines = matchedAdvisors.map(
-      (a) => `• ${a.name} — ${a.role}${a.note ? ` (${a.note})` : ""}`
-    );
+  if (matchedAdvisors.length > 0 && matchedAdvisors.length <= 3) {
     return {
-      text: `Verified GSTU Career Club Advisory Council record:\n\n${lines.join("\n")}`,
+      topic: "advisors",
+      text: `From our Faculty Advisory Council:\n\n${matchedAdvisors
+        .map((a) => `• ${a.name} — ${a.role}${a.note ? ` (${a.note})` : ""}`)
+        .join("\n")}`,
       links: [{ label: "Committee & Advisors", href: "/committee" }],
+      followUps: ["Who is on the Executive Board?", "About GSTU Career Club"],
     };
   }
 
-  // 3. Join / Membership / Form / Recruitment
+  // 5. Join / Membership / Form / Recruitment / Eligibility (English + Banglish + Bangla)
   if (
-    /(join|member|membership|apply|registration|form|recruit|gm |viva|ভর্তি|সদস্য|যোগ|কিভাবে জয়েন)/.test(q)
+    /(join|member|membership|apply|registration|form|recruit|\bgm\b|viva|eligibility|freshers can|first year|1st year|kivabe join|সদস্য|ভর্তি|যোগ দিতে|জয়েন)/.test(q) &&
+    !/(fee|cost|tk|bdt|taka|টাকা|ফি)/.test(q)
   ) {
     return {
-      text: `Becoming a member of ${CLUB_IDENTITY.name} is open to students across all departments under Constitution Art. 3 (Equal Opportunity).\n\nHow to Join:\n1. Fill out our official online membership Google Form.\n2. Attend the General Member viva/orientation screening and choose from our 6 specialized wings.\n\nYou can also visit our dedicated Join Our Club page for club info and direct form access.`,
+      topic: "join",
+      text:
+        `Students from any department and academic year at GSTU are welcome to join ${CLUB_IDENTITY.name} (under Constitution Article 3 — Equal Opportunity).\n\n` +
+        "Here's how it works:\n" +
+        "1. Submit our official Membership Google Form.\n" +
+        "2. Attend the General Member viva and orientation when the intake opens.\n" +
+        "3. Start participating in workshops, competitions, and any of our 6 specialized wings.",
       links: [
-        { label: "Open Join Our Club Page", href: "/join" },
-        { label: "Google Membership Form", href: JOIN_CLUB_GOOGLE_FORM_URL, external: true },
+        { label: "Open Join the Club Page", href: "/join" },
+        { label: "Membership Google Form", href: JOIN_CLUB_GOOGLE_FORM_URL, external: true },
       ],
+      followUps: ["What are the 6 wings?", "When is the next event?", "Official contact info"],
     };
   }
 
-  // 4. Specific Executive Roles (President, VP, GS, Committee, Advisors, Founders)
-  if (/(president|vice|vp|general secretary|\bgs\b|executive|committee|board|leader|advisor|founder|committee)/.test(q)) {
+  // 6. Committee / Roles / Advisors / Founders / Past Leaders
+  if (
+    /(president|vice|vp|general secretary|\bgs\b|secretary|executive|committee|board|leader|advisor|adviser|founder|past|former|previous president|প্রেসিডেন্ট|সভাপতি|কমিটি)/.test(q)
+  ) {
+    if (/(advisor|adviser|teacher|faculty|স্যার|উপদেষ্টা)/.test(q)) {
+      return {
+        topic: "advisors",
+        text:
+          `Our Club Advisory Council has ${ADVISORY_COUNCIL.length} faculty mentors guiding GSTU Career Club:\n\n` +
+          ADVISORY_COUNCIL.map((a) => `• ${a.name} (${a.role})`).join("\n"),
+        links: [{ label: "Committee & Advisors", href: "/committee" }],
+        followUps: ["Who is on the Executive Board?", "Founding history"],
+      };
+    }
+    if (/(founder|founded by|past|previous|former|alumni leader|প্রতিষ্ঠাতা)/.test(q)) {
+      return {
+        topic: "founders",
+        text:
+          `GSTU Career Club was started on ${CLUB_IDENTITY.foundedDate} by our Founding Body:\n` +
+          FOUNDING_BODY.slice(0, 6)
+            .map((f) => `• ${f.name} — ${f.title}`)
+            .join("\n") +
+          ` (and ${FOUNDING_BODY.length - 6} more Co-Founders).\n\nFormer Presidents & General Secretaries (2021–2025):\n` +
+          PAST_LEADERS.map((p) => `• ${p.name} — ${p.role} (${p.term})`).join("\n"),
+        links: [{ label: "See Full Heritage & Roster", href: "/committee" }],
+        followUps: ["Current Executive Board", "Read Club Story"],
+      };
+    }
+
+    // Specific secretary role search (e.g. "who is the IT secretary", "finance secretary", "PR secretary", "HR secretary")
+    const specificRoleMatches = EXECUTIVE_COMMITTEE_2025_26.filter((m) => {
+      const posWords = extractKeywords(m.position);
+      return posWords.length > 0 && posWords.some((pw) => pw.length >= 2 && q.includes(pw));
+    });
+    if (
+      specificRoleMatches.length > 0 &&
+      specificRoleMatches.length <= 4 &&
+      !/(committee|board|leader|executive)/.test(q)
+    ) {
+      return {
+        topic: "committee",
+        text:
+          `Here's who holds that role in the 2025–26 Executive Committee:\n\n` +
+          specificRoleMatches
+            .map(
+              (m) =>
+                `• ${m.position}: ${m.name}${m.department ? ` (${m.department}${m.batch ? `, ${m.batch}` : ""})` : ""}`
+            )
+            .join("\n"),
+        links: [{ label: "Browse Full 38-Member Roster", href: "/committee" }],
+        followUps: ["Who is the President & GS?", "Tell me more"],
+      };
+    }
+
     const board = EXECUTIVE_COMMITTEE_2025_26.filter((m) => m.tier === "executive-board");
-    const boardLines = board.map(
-      (m) => `• ${m.position}: ${m.name} (${m.department}, ${m.batch})`
-    );
-    if (/(advisor|adviser)/.test(q)) {
-      return {
-        text: `GSTU Career Club Advisory Council (${ADVISORY_COUNCIL.length} Advisors):\n\n${ADVISORY_COUNCIL.map((a) => `• ${a.name} — ${a.role}`).join("\n")}`,
-        links: [{ label: "Committee & Advisory Council", href: "/committee" }],
-      };
-    }
-    if (/(founder|founded by|past|previous president|former)/.test(q)) {
-      return {
-        text: `Founding Body (Est. ${CLUB_IDENTITY.foundedDate}):\n${FOUNDING_BODY.map((f) => `• ${f.name} — ${f.title}`).join("\n")}\n\nAlumni Executive Heritage (2021–2025):\n${PAST_LEADERS.map((p) => `• ${p.name} — ${p.role} (${p.term})`).join("\n")}`,
-        links: [{ label: "View Full Heritage & Roster", href: "/committee" }],
-      };
-    }
     return {
-      text: `Executive Committee 2025–26 Top Leadership Board (${EXECUTIVE_COMMITTEE_2025_26.length} total members):\n\n${boardLines.join("\n")}\n\nVisit the Committee page to browse all Secretaries, Wing Directors, and Executive Members with their official member cards.`,
-      links: [{ label: "View Full 38-Member Committee", href: "/committee" }],
+      topic: "committee",
+      text:
+        `The 2025–26 Executive Committee (${EXECUTIVE_COMMITTEE_2025_26.length} members total) is led by:\n\n` +
+        board.map((m) => `• ${m.position}: ${m.name} (${m.department}, ${m.batch})`).join("\n") +
+        "\n\nYou can also ask me about any specific secretary, wing director, or member by name.",
+      links: [{ label: "View Full Committee Roster", href: "/committee" }],
+      followUps: ["Tell me more", "Who are the Advisors?", "Past Presidents & GS"],
     };
   }
 
-  // 5. Collaborate / Sponsorship / Partnerships
-  if (/(collaborat|partner|sponsor|company|corporate|alliance|mou|tie up|ko-lab|কোলাব)/.test(q)) {
-    const companies = COMPANY_PARTNERS.slice(0, 6).map((c) => c.name).join(", ");
-    const clubs = CLUB_PARTNERS.slice(0, 5).map((c) => c.name).join(", ");
+  // 7. Collaborate / Sponsor / Partnerships
+  if (/(collaborat|partner|sponsor|company|corporate|alliance|mou|tie up|host a session|workshop together|কোলাব|পার্টনার)/.test(q)) {
+    const companies = COMPANY_PARTNERS.slice(0, 6)
+      .map((c) => c.name)
+      .join(", ");
+    const clubs = CLUB_PARTNERS.slice(0, 5)
+      .map((c) => c.name)
+      .join(", ");
     return {
-      text: `GSTU Career Club maintains 50+ corporate, training, and inter-university club collaborations!\n\n• Featured Corporate & Training Allies: ${companies}, plus ${NOTABLE_SESSION_PARTNERS.slice(0, 4).join(", ")}.\n• University & Campus Club Allies: ${clubs}.\n\nWant to host a workshop, campus recruitment drive, or joint competition? Visit our Collaborate with GSTUCC page to message us directly via Gmail.`,
+      topic: "partners",
+      text:
+        "We work with 50+ companies, training institutes, and university clubs across Bangladesh.\n\n" +
+        `• Corporate & Training Partners include: ${companies}, along with session guests from ${NOTABLE_SESSION_PARTNERS.slice(0, 4).join(", ")}.\n` +
+        `• University & Campus Club Allies include: ${clubs}.\n\n` +
+        "Interested in hosting a campus hiring drive, workshop, or joint event? Reach our partnership desk directly on Gmail or Facebook.",
       links: [
         { label: "Collaborate with GSTUCC", href: "/contact" },
-        { label: "View All Partnerships", href: "/partnerships" },
+        { label: "See All Collaborations", href: "/partnerships" },
       ],
+      followUps: ["Official contact info", "Upcoming 2026–27 Roadmap"],
     };
   }
 
-  // 6. Six Specialized Wings & Schools
-  if (/(wing|school|entrepreneurship|spoken english|ielts|research|publication|debate|public speaking|cultural|wellbeing|mental|foreign affairs)/.test(q)) {
+  // 8. Six Specialized Wings & Schools
+  if (
+    /(wing|wings|school|entrepreneurship|spoken english|ielts|research|publication|debate|public speaking|cultural|wellbeing|mental|foreign affairs|উইং)/.test(q)
+  ) {
     const matchedWing = CLUB_WINGS.find(
       (w) =>
-        q.includes(w.name.toLowerCase().split(" ")[2] || "___") ||
         (q.includes("entrepreneur") && w.code === "W.01") ||
         ((q.includes("spoken") || q.includes("english") || q.includes("ielts")) && w.code === "W.02") ||
-        ((q.includes("research") || q.includes("publish")) && w.code === "W.03") ||
-        ((q.includes("debate") || q.includes("speaking")) && w.code === "W.04") ||
+        ((q.includes("research") || q.includes("publish") || q.includes("thesis") || q.includes("phd")) && w.code === "W.03") ||
+        ((q.includes("debate") || q.includes("speaking") || q.includes("presentation")) && w.code === "W.04") ||
         ((q.includes("cultural") || q.includes("wellbeing") || q.includes("mental")) && w.code === "W.05") ||
-        ((q.includes("foreign") || q.includes("corporate")) && w.code === "W.06")
+        ((q.includes("foreign") || q.includes("corporate") || q.includes("study abroad")) && w.code === "W.06")
     );
     if (matchedWing) {
       return {
-        text: `${matchedWing.code} — ${matchedWing.name} (${matchedWing.status}):\n${matchedWing.focus}\n\nKey Programs:\n${matchedWing.highlights.map((h) => `• ${h}`).join("\n")}`,
+        topic: "wings",
+        text:
+          `${matchedWing.name} (${matchedWing.code} · ${matchedWing.status}):\n` +
+          `${matchedWing.focus}\n\nNotable activities:\n` +
+          matchedWing.highlights.map((h) => `• ${h}`).join("\n"),
         links: [{ label: "Explore All 6 Wings", href: "/#wings" }],
+        followUps: ["Show all 6 wings", "How do I join?"],
       };
     }
     return {
-      text: `GSTU Career Club builds leaders through Six Specialized Constitutional Wings (Art. 4.04 & Schools):\n\n${CLUB_WINGS.map((w) => `• ${w.code} ${w.name}: ${w.focus}`).join("\n")}`,
+      topic: "wings",
+      text:
+        "GSTU Career Club runs six active wings and schools so students can focus on the skills they care about most:\n\n" +
+        CLUB_WINGS.map((w) => `• ${w.code} ${w.name} — ${w.focus}`).join("\n"),
       links: [{ label: "Explore Six Wings", href: "/#wings" }],
+      followUps: ["Tell me about Spoken English Wing", "How do I join?"],
     };
   }
 
-  // 7. Upcoming Events / Strategic Roadmap 2026–2027
-  if (/(upcoming|roadmap|future|plan|2027|next event|job fair|hackathon|bcs|initiative)/.test(q)) {
-    const nextFour = ROADMAP_TIMELINE.slice(0, 5)
-      .map((r) => `• ${r.date}: ${r.title} (${r.format})`)
+  // 9. Upcoming Events / Strategic Roadmap 2026–2027
+  if (/(upcoming|roadmap|future|plan|2027|next event|job fair|hackathon|bcs|initiative|কবে হবে|সামনে)/.test(q)) {
+    const nextFive = ROADMAP_TIMELINE.slice(0, 5)
+      .map((r) => `• ${r.date}: ${r.title}`)
       .join("\n");
     return {
-      text: `Upcoming GSTU Career Club 13-Month Strategic Roadmap (Dec 2026 – Dec 2027 · ${STRATEGIC_PILLARS.length} Pillars):\n\n${nextFour}\n\nSee all 13 upcoming monthly milestones on our Upcoming Events / Roadmap page.`,
-      links: [{ label: "Inspect 13-Month Roadmap", href: "/initiatives" }],
+      topic: "roadmap",
+      text:
+        `Our 13-month roadmap (December 2026 – December 2027) spans ${STRATEGIC_PILLARS.length} strategic pillars. Here's what's lined up first:\n\n` +
+        `${nextFive}\n\n` +
+        "For exact registration dates as each event opens, keep an eye on our Notice Board and Facebook page.",
+      links: [
+        { label: "Explore 13-Month Roadmap", href: "/initiatives" },
+        { label: "Check Notice Board", href: "/#notices" },
+      ],
+      followUps: ["Tell me more", "How do I join?", "See past events"],
     };
   }
 
-  // 8. Notices & Announcements
-  if (/(notice|circular|announcement|pinned|update|news)/.test(q)) {
+  // 10. Notices & Announcements
+  if (/(notice|circular|announcement|pinned|update|news|নোটিশ)/.test(q)) {
     const pinned = CLUB_NOTICES.filter((n) => n.group === "pinned")
-      .map((n) => `• [${n.date}] ${n.title} (${n.venue})`)
+      .map((n) => `• ${n.title} (${n.date} · ${n.venue})`)
       .join("\n");
     return {
-      text: `Latest Pinned Notices on our Official Notice Board:\n\n${pinned}\n\nYou can search all Pinned, Latest, and Oldest circulars directly on the Notice Board.`,
+      topic: "notices",
+      text:
+        `Here are our current pinned notices on the Notice Board:\n\n${pinned}\n\n` +
+        "You can switch between Pinned, Latest, and Oldest posts—or filter by section—right on the homepage Notice Board.",
       links: [{ label: "Open Notice Board", href: "/#notices" }],
+      followUps: ["Upcoming 2026–27 Roadmap", "How do I join?"],
     };
   }
 
-  // 9. Events, Workshops, Seminars, Competitions
-  if (/(event|program|workshop|seminar|competition|fpc|mindscape|blockchain|fair|session|cv|ai literacy|counselling)/.test(q)) {
-    const specificMatches = FEATURED_EVENTS.filter((e) => {
-      const words = q.split(/\s+/).filter((w) => w.length >= 4 && !["event", "events", "program", "programs", "about", "tell", "what"].includes(w));
-      return words.some(
-        (w) => e.title.toLowerCase().includes(w) || e.summary.toLowerCase().includes(w)
-      );
-    }).slice(0, 3);
+  // 11. Events, Workshops, Seminars, Competitions
+  if (/(event|program|workshop|seminar|competition|fpc|mindscape|blockchain|fair|session|\bcv\b|resume|ai literacy|counselling|linkedin|ca |cma|ইভেন্ট)/.test(q)) {
+    const searchWords = extractKeywords(q).filter(
+      (w) => !["event", "events", "program", "programs", "workshop", "seminar", "competition", "session", "past", "recent", "latest"].includes(w)
+    );
 
-    if (specificMatches.length > 0) {
-      return {
-        text: `Matching verified GSTU Career Club events:\n\n${specificMatches
-          .map((e) => `• ${e.title} (${e.date} · ${e.venue})\n  ${e.summary}`)
-          .join("\n\n")}`,
-        links: [{ label: "Explore All Events", href: "/events" }],
-      };
+    if (searchWords.length > 0) {
+      const specificMatches = FEATURED_EVENTS.filter((e) =>
+        searchWords.some(
+          (w) =>
+            e.title.toLowerCase().includes(w) ||
+            e.summary.toLowerCase().includes(w) ||
+            e.speakerOrPartner.toLowerCase().includes(w)
+        )
+      ).slice(0, 3);
+
+      if (specificMatches.length > 0) {
+        return {
+          topic: "events",
+          text:
+            `Here's what I found in our event archive:\n\n` +
+            specificMatches
+              .map((e) => `• ${e.title} (${e.date} · ${e.venue})\n  ${e.summary}`)
+              .join("\n\n"),
+          links: [{ label: "Browse All Events", href: "/events" }],
+          followUps: ["Upcoming 2026–27 Roadmap", "Tell me more"],
+        };
+      }
+
+      const calMatches = PROGRAMS_2026_CALENDAR.filter((p) =>
+        searchWords.some(
+          (w) =>
+            p.title.toLowerCase().includes(w) ||
+            p.facilitator.toLowerCase().includes(w) ||
+            p.pillar.toLowerCase().includes(w)
+        )
+      ).slice(0, 3);
+
+      if (calMatches.length > 0) {
+        return {
+          topic: "events",
+          text:
+            `Found in our 2026 Activity Log:\n\n` +
+            calMatches.map((p) => `• ${p.title} (${p.timeline}) — ${p.facilitator}`).join("\n"),
+          links: [{ label: "Open 2026 Activity Log", href: "/events" }],
+          followUps: ["Upcoming 2026–27 Roadmap", "Browse all events"],
+        };
+      }
     }
 
     const latestFour = FEATURED_EVENTS.slice(0, 4)
       .map((e) => `• ${e.title} (${e.date})`)
       .join("\n");
     return {
-      text: `GSTU Career Club has delivered 500+ total programs (including ${PROGRAMS_2026_CALENDAR.length} documented 2026 events!). Recent flagship events include:\n\n${latestFour}`,
+      topic: "events",
+      text:
+        `Since 2017, GSTU Career Club has hosted 500+ programs—including ${PROGRAMS_2026_CALENDAR.length} documented programs in 2026 alone. Recent highlights include:\n\n` +
+        `${latestFour}\n\n` +
+        "You can search by keyword or filter by category on our Events page.",
       links: [
-        { label: "Browse All Events & Archive", href: "/events" },
+        { label: "Browse All Events", href: "/events" },
         { label: "Upcoming 2026–27 Roadmap", href: "/initiatives" },
       ],
+      followUps: ["Tell me more", "Upcoming Job Fair", "Latest Notices"],
     };
   }
 
-  // 10. Stats / Impact Numbers
-  if (/(stat|how many|member count|alumni|impact|number|5000|3000|500)/.test(q)) {
+  // 12. Stats / Impact Numbers
+  if (/(stat|how many|member count|alumni|impact|number|5000|3000|500|কতজন)/.test(q)) {
     return {
-      text: `Verified GSTU Career Club Impact Footprint (Since ${CLUB_IDENTITY.foundedDate}):\n\n${MANDATORY_STATS.map((s) => `• ${s.value} ${s.label} — ${s.caption}`).join("\n")}`,
-      links: [{ label: "About GSTU Career Club", href: "/about" }],
+      topic: "stats",
+      text:
+        `Since our founding on ${CLUB_IDENTITY.foundedDate}, GSTU Career Club has grown to:\n\n` +
+        MANDATORY_STATS.map((s) => `• ${s.value} ${s.label} — ${s.caption}`).join("\n"),
+      links: [{ label: "Read Our Story", href: "/about" }],
+      followUps: ["What are the 6 wings?", "How do I join?"],
     };
   }
 
-  // 11. Constitution / Rules / Principles / Mission / Vision
-  if (/(constitution|rule|policy|article|principle|mission|vision|tagline|motto)/.test(q)) {
+  // 13. Constitution / Rules / Principles / Mission / Vision
+  if (/(constitution|rule|policy|article|principle|mission|vision|tagline|motto|সংবিধান|নিয়ম)/.test(q)) {
     return {
-      text: `${CLUB_IDENTITY.name} (${CLUB_IDENTITY.shortName}) operates under its formal Constitution (${CONSTITUTION_ARTICLES.length} Core Articles) as a non-profit, non-political student organization.\n\n• Tagline: "${CLUB_IDENTITY.tagline}"\n• Eight Principles: ${CLUB_PRINCIPLES.join(", ")}\n• Core Mission Highlights: ${CLUB_MISSION_POINTS.slice(0, 3).join(" ")}`,
+      topic: "constitution",
+      text:
+        `${CLUB_IDENTITY.name} is a non-profit, non-political student organization guided by its official Constitution (${CONSTITUTION_ARTICLES.length} article sections covering membership, wings, elections, finances, and conduct).\n\n` +
+        `• Tagline: "${CLUB_IDENTITY.tagline}"\n` +
+        `• Core Principles: ${CLUB_PRINCIPLES.join(", ")}\n` +
+        `• Key Focus: ${CLUB_MISSION_POINTS.slice(0, 2).join(" ")}`,
       links: [{ label: "Read Club Constitution", href: "/constitution" }],
+      followUps: ["How do I join?", "Who is on the Executive Board?"],
     };
   }
 
-  // 12. About Club / History / About GSTU
-  if (/(about|history|when founded|established|origin|story|gstu|university|gopalganj)/.test(q)) {
+  // 14. About GSTU / About Club / History
+  if (/(about|history|when founded|established|origin|story|gstu|university|gopalganj|campus|acre|faculty|department|কবে প্রতিষ্ঠিত)/.test(q)) {
     if (/(gstu|university|gopalganj|campus|acre|faculty|department)/.test(q) && !q.includes("career club")) {
       return {
-        text: `${ABOUT_GSTU_INFO.title} (Est. ${ABOUT_GSTU_INFO.established}, ${ABOUT_GSTU_INFO.campusArea}, ${ABOUT_GSTU_INFO.location}):\n\n${ABOUT_GSTU_INFO.paragraphs[0]}\n${ABOUT_GSTU_INFO.paragraphs[1]}`,
+        topic: "about_gstu",
+        text:
+          `${ABOUT_GSTU_INFO.title} (Est. ${ABOUT_GSTU_INFO.established}, ${ABOUT_GSTU_INFO.campusArea}, ${ABOUT_GSTU_INFO.location}):\n\n` +
+          `${ABOUT_GSTU_INFO.paragraphs[0]}\n\n${ABOUT_GSTU_INFO.paragraphs[1]}`,
         links: [{ label: "About Club & About GSTU", href: "/about" }],
+        followUps: ["About GSTU Career Club", "How do I join?"],
       };
     }
     return {
-      text: `${CLUB_IDENTITY.aboutText}\n\nFounded: ${CLUB_IDENTITY.foundedDate} (${CLUB_HISTORY_MILESTONES[0].title})\nCommunity: 5,000+ Members · 3,000+ Alumni · 500+ Programs · 50+ Collaborations.`,
-      links: [{ label: "Explore Full Club Story", href: "/about" }],
+      topic: "about_club",
+      text:
+        `${CLUB_IDENTITY.aboutText}\n\n` +
+        `Founded on ${CLUB_IDENTITY.foundedDate} (${CLUB_HISTORY_MILESTONES[0].title}), the club now brings together 5,000+ members, 3,000+ alumni, 500+ programs, and 50+ collaborations.`,
+      links: [{ label: "Read Full Club Story", href: "/about" }],
+      followUps: ["What are the 6 wings?", "Executive Committee 2025–26"],
     };
   }
 
-  // 13. Direct Contact Details
-  if (/(contact|email|gmail|phone|call|mobile|facebook|youtube|address|location|office|desk)/.test(q)) {
-    return buildContactFallback("Here are the verified official contact channels for GSTU Career Club:");
+  // 15. Direct Contact Details
+  if (/(contact|email|gmail|phone|call|mobile|facebook|fb|youtube|address|location|office|desk|যোগাযোগ|নম্বর|ইমেইল)/.test(q)) {
+    return buildContactReply("You can reach GSTU Career Club directly through any of these official channels:", "contact");
   }
 
-  // 14. Strict Fallback — Info not in database -> share official contacts
-  return buildContactFallback();
+  // 16. Honest Fallback — never invent unsupported information
+  return buildHonestUnavailableReply(q);
 }

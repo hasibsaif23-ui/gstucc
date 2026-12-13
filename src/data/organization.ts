@@ -32,7 +32,7 @@ export const CLUB_IDENTITY = {
   tagline: "Join and Grow with Us",
   foundedDate: "April 19, 2017",
   aboutText:
-    "GSTU Career Club is a student-led, non-profit organization dedicated to empowering students with essential skills, knowledge, and opportunities for their future careers. Through both online and offline initiatives, the club provides career-related guidance, mentorship, and resources—strengthening professional competence by connecting students with corporate realities, research, entrepreneurship, and leadership.",
+    "GSTU Career Club is a student-led, non-profit community helping university students build real-world skills, confidence, and career direction. Through workshops, competitions, mentoring, and industry sessions both on campus and online, we connect students with alumni, recruiters, researchers, and entrepreneurs.",
   contacts: {
     primaryEmail: "gstuccofficial@gmail.com",
     universityEmail: "careerclub@gstu.edu.bd",
@@ -59,9 +59,9 @@ export const ABOUT_GSTU_INFO = {
   sealImage: "/images/brand/gstu_university_seal.webp",
   campusImage: "/images/campus/gstu_campus_about.webp",
   paragraphs: [
-    "Gopalganj Science & Technology University (GSTU) is one of the promising public universities of Bangladesh, with a strong emphasis on modern education, research, and innovation in diverse fields of science, technology, and beyond.",
-    "Established in 2011 on a picturesque 55-acre campus in Gobra, Gopalganj, the university was officially renamed Gopalganj Science & Technology University (GSTU) in January 2025. It offers undergraduate and postgraduate education (including M.Sc., M.Phil., and Ph.D. programs) across 8 faculties and 33 departments.",
-    "Equipped with facilities including the Ekushee February Library Center, modern laboratories, classrooms, and residential halls—guided by the motto “Learn, Think, Innovate”—GSTU advances national and global sustainable development.",
+    "Gopalganj Science & Technology University (GSTU) is a growing public university in Bangladesh focused on modern education, applied research, and innovation across science, engineering, business, humanities, and social sciences.",
+    "Founded in 2011 on a green 55-acre campus in Gobra, Gopalganj, the university was officially renamed Gopalganj Science & Technology University (GSTU) in January 2025. Today it offers undergraduate and postgraduate degrees (including M.Sc., M.Phil., and Ph.D. programs) across 8 faculties and 33 departments.",
+    "Home to the Ekushee February Library Center, modern labs, academic buildings, and residential halls, GSTU lives by its motto “Learn, Think, Innovate” to prepare graduates who contribute meaningfully at home and abroad.",
   ],
 };
 
@@ -69,39 +69,39 @@ export const ABOUT_GSTU_INFO = {
 export const MANDATORY_STATS: StatMetric[] = [
   {
     id: "members",
-    code: "KPI.01",
+    code: "01 · COMMUNITY",
     label: "Total Members",
     value: "5,000+",
     numericTarget: 5000,
     suffix: "+",
-    caption: "Active student members empowered through skill clinics, bootcamps & peer mentoring.",
+    caption: "Students across departments growing through skill clinics, bootcamps, and peer mentoring.",
   },
   {
     id: "alumni",
-    code: "KPI.02",
+    code: "02 · NETWORK",
     label: "Total Alumni",
     value: "3,000+",
     numericTarget: 3000,
     suffix: "+",
-    caption: "Club alumni excelling in corporate firms, banking, civil service, and global academia.",
+    caption: "Former club members working in leading companies, banks, civil service, and universities worldwide.",
   },
   {
     id: "events",
-    code: "KPI.03",
+    code: "03 · PROGRAMS",
     label: "Total Events",
     value: "500+",
     numericTarget: 500,
     suffix: "+",
-    caption: "Workshops, competitions, corporate talks, career fairs & flagship summits.",
+    caption: "Workshops, competitions, corporate talks, career fairs, and student summits since 2017.",
   },
   {
     id: "collaborations",
-    code: "KPI.04",
+    code: "04 · ALLIANCES",
     label: "Collaborations",
     value: "50+",
     numericTarget: 50,
     suffix: "+",
-    caption: "National corporations, EdTech innovators & inter-university club alliances.",
+    caption: "Companies, training institutes, and university clubs partnering on student opportunities.",
   },
 ];
 
@@ -117,40 +117,40 @@ export const CLUB_PRINCIPLES = [
 ];
 
 export const CLUB_MISSION_POINTS = [
-  "Create structured career awareness and job-market readiness for aspiring students.",
-  "Develop professional, technical, analytical, and interpersonal competencies.",
-  "Connect students directly with corporate executives, partner organizations, alumni, and scholars.",
-  "Promote leadership, entrepreneurship, creativity, and workplace innovation.",
-  "Build high-value networking bridges through career expos and industry-academia dialogues.",
-  "Deliver seminars, workshops, national competitions, and hands-on employability clinics.",
-  "Foster undergraduate research culture, academic publishing, debating, and public speaking.",
-  "Support students securing competitive internships, graduate placements, and global scholarships.",
-  "Uphold ethical, non-political, inclusive, and responsible student leadership.",
+  "Build practical career awareness and job readiness from the first year onward.",
+  "Sharpen professional, technical, analytical, and interpersonal skills students actually use at work.",
+  "Connect students directly with corporate leaders, partner organizations, alumni, and researchers.",
+  "Encourage student leadership, entrepreneurship, creative problem-solving, and initiative.",
+  "Host career fairs and industry dialogues that turn classroom learning into real opportunities.",
+  "Run hands-on seminars, workshops, competitions, and CV/interview clinics throughout the year.",
+  "Nurture undergraduate research, academic writing, parliamentary debate, and confident public speaking.",
+  "Guide students toward internships, graduate roles, and international scholarships.",
+  "Maintain an ethical, non-political, inclusive, and accountable student community.",
 ];
 
 export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.01",
     name: "School of Entrepreneurship Development",
-    sourceLabel: "Constitution Art. 4.04A & Flagship School",
+    sourceLabel: "Constitution Art. 4.04A · Flagship School",
     status: "Active Wing",
-    focus: "Venture ideation, startup pitching, business case solving, and flagship entrepreneurship showcases.",
+    focus: "Startup ideas, pitch coaching, business case solving, and campus entrepreneurship fairs.",
     highlights: ["GSTU Entrepreneurship Fair 2026", "Future Founder Challenge", "Reformer 1.0 Business Case"],
   },
   {
     code: "W.02",
     name: "School of Spoken English & Communication",
-    sourceLabel: "Constitution Art. 4.04B & Flagship School",
+    sourceLabel: "Constitution Art. 4.04B · Flagship School",
     status: "Active Weekly",
-    focus: "Interactive offline labs and weekly online vocal articulation, formal introductions, and IELTS bootcamps.",
+    focus: "Outdoor campus practice circles, weekly online speaking sessions, and IELTS preparation.",
     highlights: ["Weekly Spoken English Sessions", "Communication Dev Programme 3.0", "FT IELTS Lab Partner"],
   },
   {
     code: "W.03",
     name: "School of Research & Publications",
-    sourceLabel: "Flagship School & R&D Portfolio",
+    sourceLabel: "Flagship School · R&D Wing",
     status: "Academic Focus",
-    focus: "Guiding students through research methodology, thesis writing, international journal publishing, and PhD tracks.",
+    focus: "Helping students learn research methods, write strong papers, publish in journals, and plan PhD paths.",
     highlights: ["Write to Publish with Swinburne PhD Scholar", "The Road to UK Academia", "Methodology Roundtables"],
   },
   {
@@ -158,7 +158,7 @@ export const CLUB_WINGS: WingInfo[] = [
     name: "Debating & Public Speaking Wing",
     sourceLabel: "Constitution Art. 4.04C",
     status: "Active Wing",
-    focus: "Parliamentary debate workshops, logical argumentation, podium presence, and presentation competitions.",
+    focus: "Parliamentary debate training, structured argumentation, stage confidence, and presentation contests.",
     highlights: ["Parliamentary Debate Series (Dec 2026)", "Freshers’ Presentation Competition 2.0 & 3.0", "Mother Language Speech Contest"],
   },
   {
@@ -166,15 +166,15 @@ export const CLUB_WINGS: WingInfo[] = [
     name: "Cultural, Mental Wellbeing & Creative Wing",
     sourceLabel: "Constitution Art. 4.04D",
     status: "Student Life",
-    focus: "Student mental resilience, psychological counseling sessions, cultural recitations, and transition support.",
+    focus: "Supporting student mental health, campus adjustment, creative expression, and peer community.",
     highlights: ["Mindscape w/ Asshash Health (Dec 2026)", "Adapting & Wellbeing Sessions", "Cultural Poetry Gatherings"],
   },
   {
     code: "W.06",
     name: "Foreign Affairs & Corporate Relations",
-    sourceLabel: "Constitution Art. 4.04E & PR Portfolio",
+    sourceLabel: "Constitution Art. 4.04E · External Relations",
     status: "External Reach",
-    focus: "Cross-club alliances, global higher-study fairs, corporate recruitment drives, and alumni mentorship.",
+    focus: "Building inter-university club ties, study-abroad fairs, hiring sessions, and alumni mentoring.",
     highlights: ["Industry-Academia Conference 2026", "World Study Opportunities Fair", "PRAN-RFL, Dabur & Urmi Sessions"],
   },
 ];
@@ -184,40 +184,40 @@ export const CLUB_HISTORY_MILESTONES: MilestoneItem[] = [
     id: "hist-2017",
     date: "April 19, 2017",
     tag: "Founding Day",
-    title: "Originated as Entrepreneurship Club",
+    title: "Started as the Entrepreneurship Club",
     description:
-      "Initiated by student pioneers alongside Founding Adviser Md. Imran Hossain. Its inaugural Entrepreneurial Talk gathered 160+ participants.",
+      "Launched by student founders with Founding Adviser Md. Imran Hossain. Its very first Entrepreneurial Talk drew more than 160 students.",
   },
   {
     id: "hist-2017-ysse",
     date: "September 23, 2017",
-    tag: "First Alliance",
-    title: "Strategic Training Partnership with YSSE",
+    tag: "First Partnership",
+    title: "First Training Partnership with YSSE",
     description:
-      "Signed its earliest external collaboration agreement with Youth School for Social Entrepreneurs (YSSE) to run training and entrepreneurship courses.",
+      "Signed our first external collaboration with Youth School for Social Entrepreneurs (YSSE) to bring hands-on entrepreneurship courses to campus.",
   },
   {
     id: "hist-2021",
     date: "2021 — 2024",
-    tag: "Expansion",
-    title: "Reorganized as Career Club Across Disciplines",
+    tag: "Growth Era",
+    title: "Expanded into a Campus-Wide Career Club",
     description:
-      "Expanded into a multidisciplinary Career Club—launching Reformer 1.0 Business Case Competition, Multi-Destination Education Fair 2023, and corporate sessions.",
+      "Grew beyond entrepreneurship to serve students of every department, hosting Reformer 1.0 Business Case Competition, Multi-Destination Education Fair 2023, and regular corporate talks.",
   },
   {
     id: "hist-2025",
     date: "2025 — 2026",
     tag: "GSTU Career Club",
-    title: "Unified as GSTU Career Club & Delivered 31+ Programs",
+    title: "United as GSTU Career Club with 31+ Programs",
     description:
-      "Unified branding under GSTU Career Club and executed 31+ flagship workshops, Entrepreneur Fair 2026, Presentation Competitions, and Industry-Academia dialogues.",
+      "Adopted the GSTU Career Club name and delivered 31+ documented workshops and events, including Entrepreneurship Fair 2026, Presentation Competitions, and Industry-Academia dialogues.",
   },
   {
     id: "hist-2027",
     date: "Dec 2026 — Dec 2027",
-    tag: "Future Roadmap",
-    title: "6-Pillar Strategic Pipeline & Career Expo",
+    tag: "Looking Ahead",
+    title: "13-Month Career Roadmap & Annual Expo",
     description:
-      "Executing a 13-program calendar spanning Annual Career Expo, Applied AI Literacy, National Case Competition, IELTS & BCS Prep, and Research Clinics.",
+      "Rolling out 13 monthly initiatives covering the Annual Campus Job Fair, Applied AI workshops, National Business Case Competition, IELTS & BCS prep, and departmental research clinics.",
   },
 ];
