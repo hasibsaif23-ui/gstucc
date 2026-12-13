@@ -6,7 +6,6 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
-  Bot,
   ExternalLink,
   MessageCircle,
   RotateCcw,
@@ -194,19 +193,23 @@ export function ChatbotProvider({ children }: { children: React.ReactNode }) {
     <ChatbotContext.Provider value={{ isOpen, openChat, closeChat, openChatWithPrompt }}>
       {children}
 
-      {/* Floating Bottom-Right GSTUCC AI Assistant Widget */}
-      <div className="fixed right-3 bottom-3 sm:right-5 sm:bottom-5 z-50 flex flex-col items-end">
+      {/* Floating Bottom-Right Minimalist Circular GSTUCC AI Assistant */}
+      <div className="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end">
         <AnimatePresence>
           {isOpen && (
             <motion.div
               key="gstucc-chatbot-dialog"
-              initial={prefersReduced ? false : { opacity: 0, y: 14, scale: 0.96 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 20, scale: 0.84 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: 12, scale: 0.96 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: 16, scale: 0.86 }}
+              transition={
+                prefersReduced
+                  ? { duration: 0.12 }
+                  : { type: "spring", stiffness: 380, damping: 28, mass: 0.8 }
+              }
               role="dialog"
               aria-label="GSTU Career Club AI Assistant"
-              className="mb-3 flex h-[520px] max-h-[78dvh] w-[calc(100vw-1.5rem)] sm:w-[400px] flex-col overflow-hidden rounded-3xl border border-[#17595D]/40 bg-white shadow-2xl shadow-[#063F38]/25"
+              className="origin-bottom-right mb-3.5 flex h-[520px] max-h-[78dvh] w-[calc(100vw-2rem)] sm:w-[400px] flex-col overflow-hidden rounded-3xl border border-[#17595D]/40 bg-white shadow-2xl shadow-[#063F38]/25"
             >
               {/* Header */}
               <div className="flex items-center justify-between bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-4 py-3 text-white">
@@ -393,24 +396,72 @@ export function ChatbotProvider({ children }: { children: React.ReactNode }) {
           )}
         </AnimatePresence>
 
-        {/* Corner Floating Launcher Pill */}
-        <button
-          type="button"
-          onClick={() => (isOpen ? closeChat() : openChat())}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? "Close GSTUCC AI Chat" : "Open GSTUCC AI Chat"}
-          className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border border-[#1ECAD3]/50 bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-4 py-2.5 text-sm font-semibold text-white shadow-xl shadow-[#063F38]/30 transition-all duration-200 hover:scale-[1.03] hover:border-[#1ECAD3] cursor-pointer"
-        >
-          {isOpen ? (
-            <X className="h-5 w-5 text-[#1ECAD3]" />
-          ) : (
-            <Bot className="h-5 w-5 text-[#1ECAD3]" />
+        {/* Minimalist Circular Floating Message Launcher */}
+        <div className="group relative flex items-center">
+          {/* Subtle Hover Label (Desktop only, when closed) */}
+          {!isOpen && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none mr-3 hidden sm:inline-flex items-center rounded-full border border-[#CDE0DD] bg-white/95 px-3.5 py-1.5 font-[family-name:var(--font-lexend)] text-xs font-semibold text-[#232935] shadow-md backdrop-blur-sm opacity-0 translate-x-1.5 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0"
+            >
+              Ask GSTUCC AI
+            </span>
           )}
-          <span className="hidden sm:inline font-[family-name:var(--font-lexend)] text-xs sm:text-sm">
-            {isOpen ? "Close Chat" : "Ask GSTUCC AI"}
-          </span>
-          {!isOpen && <MessageCircle className="h-4 w-4 sm:hidden text-[#1ECAD3]" />}
-        </button>
+
+          <motion.button
+            type="button"
+            onClick={() => (isOpen ? closeChat() : openChat())}
+            whileHover={prefersReduced ? undefined : { scale: 1.07, y: -2 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.93 }}
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close GSTUCC AI Chat" : "Ask GSTUCC AI"}
+            title={isOpen ? "Close Chat" : "Ask GSTUCC AI"}
+            className="relative inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#1ECAD3]/55 bg-gradient-to-br from-[#063F38] via-[#17595D] to-[#232935] text-white shadow-[0_12px_30px_-6px_rgba(6,63,56,0.55)] transition-colors duration-200 hover:border-[#1ECAD3] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1ECAD3] focus-visible:ring-offset-2 cursor-pointer"
+          >
+            {/* Subtle Ambient Pulse Halo when closed */}
+            {!isOpen && !prefersReduced && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-full border border-[#1ECAD3]/45 animate-ping [animation-duration:2.8s] opacity-40"
+              />
+            )}
+
+            {/* Minimalist Online Status Dot */}
+            {!isOpen && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0.5 right-0.5 h-3 w-3 rounded-full bg-[#1ECAD3] ring-2 ring-white shadow-xs"
+              />
+            )}
+
+            <AnimatePresence mode="wait" initial={false}>
+              {isOpen ? (
+                <motion.span
+                  key="icon-close"
+                  initial={prefersReduced ? false : { rotate: -90, scale: 0.6, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={prefersReduced ? undefined : { rotate: 90, scale: 0.6, opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <X className="h-6 w-6 text-[#5EEAD4]" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="icon-message"
+                  initial={prefersReduced ? false : { rotate: 45, scale: 0.6, opacity: 0 }}
+                  animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                  exit={prefersReduced ? undefined : { rotate: -45, scale: 0.6, opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  className="inline-flex items-center justify-center"
+                >
+                  <MessageCircle className="h-6 w-6 text-white transition-colors duration-200 group-hover:text-[#5EEAD4]" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
       </div>
     </ChatbotContext.Provider>
   );
