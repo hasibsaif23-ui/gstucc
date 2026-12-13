@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  /* Official GSTU Career Club Brand Palette (Branding Materials PDF, Page 3) */
+  --teal-primary: #17595D;
+  --navy-deep: #232935;
+  --teal-forest: #063F38;
+  --mint-pale: #E7F1EF;
+  --surface-white: #FFFFFF;
+
+  /* Supporting Interactive & Contrast Tokens */
+  --teal-aqua: #1ECAD3;
+  --teal-glow: #2DD4BF;
+  --navy-ink: #121822;
+  --text-main: #18212C;
+  --text-muted: #4A5A6A;
+  --border-light: #CDE0DD;
+}
+
+@theme inline {
+  --color-background: var(--surface-white);
+  --color-foreground: var(--text-main);
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-eb-garamond), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--mint-pale);
+  color: var(--text-main);
+  font-family: var(--font-source-sans), sans-serif;
+  overflow-x: clip;
+}
+
+/* Signature letterhead diagonal silver-white stripes (Branding PDF pp. 1–2) */
+.bg-brand-stripes {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    #d6dde0 0px,
+    #d6dde0 6px,
+    #ffffff 6px,
+    #ffffff 12px
+  );
+}
+
+.bg-brand-stripes-dark {
+  background-image: repeating-linear-gradient(
+    -58deg,
+    rgba(255, 255, 255, 0.22) 0px,
+    rgba(255, 255, 255, 0.22) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+}
+
+/* Dotted geometric poster accent grid (Branding PDF pp. 4 & 7) */
+.bg-brand-dots {
+  background-image: radial-gradient(rgba(23, 89, 93, 0.14) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+}
+
+.bg-brand-dots-dark {
+  background-image: radial-gradient(rgba(30, 202, 211, 0.16) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Subtle institutional grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 89, 93, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 89, 93, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(30, 202, 211, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 202, 211, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Dual-direction marquee keyframes for gallery & partner logos */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 52s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    overflow-x: auto;
+  }
+}
