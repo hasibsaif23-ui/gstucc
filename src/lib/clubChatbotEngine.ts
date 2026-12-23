@@ -104,7 +104,7 @@ function buildContactReply(intro: string, topic: ChatTopic = "contact"): Chatbot
       `• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
       `• University Email: ${CLUB_IDENTITY.contacts.universityEmail}\n` +
       `• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}\n` +
-      `• Facebook: facebook.com/bsmrstucc.org (${CLUB_IDENTITY.contacts.facebookFollowers})\n` +
+      `• Facebook: facebook.com/gstucc.org (${CLUB_IDENTITY.contacts.facebookFollowers})\n` +
       `• Campus: ${CLUB_IDENTITY.contacts.location}`,
     links: [
       { label: "Contact & Collaborate", href: "/contact" },

@@ -199,7 +199,7 @@ export default function ContactPage() {
                             Contact through Facebook Page
                           </p>
                           <p className="mt-0.5 text-xs text-[#4A5A6A] truncate">
-                            facebook.com/bsmrstucc.org · {CLUB_IDENTITY.contacts.facebookFollowers}
+                            facebook.com/gstucc.org · {CLUB_IDENTITY.contacts.facebookFollowers}
                           </p>
                         </div>
                       </div>
