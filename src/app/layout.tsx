@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ChatbotProvider } from "@/components/ChatbotContext";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
+import { LogoIntroSplash } from "@/components/LogoIntroSplash";
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -58,6 +59,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <ChatbotProvider>
+          <LogoIntroSplash />
           <ScrollProgressBar />
           <Navbar />
           <main id="main-content" className="flex-1">

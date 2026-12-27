@@ -125,7 +125,15 @@ export function Navbar() {
             className="flex shrink-0 items-center py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17595D] rounded-lg"
             aria-label="GSTU Career Club Home"
           >
-            <div className="relative h-10 w-[144px] sm:h-12 sm:w-[172px] shrink-0">
+            <div
+              id="gstucc-navbar-logo-wrap"
+              className="relative h-10 w-[144px] sm:h-12 sm:w-[172px] shrink-0"
+            >
+              <span
+                id="gstucc-navbar-logo-anchor"
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 h-full aspect-square"
+              />
               <Image
                 src="/images/brand/gstucc_logo_horizontal.webp"
                 alt="GSTU Career Club — Join and Grow With Us"
