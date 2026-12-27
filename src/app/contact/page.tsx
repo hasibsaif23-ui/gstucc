@@ -56,21 +56,12 @@ export default function ContactPage() {
                       <Mail className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-mono text-xs text-slate-500">PRIMARY OFFICIAL GMAIL</p>
+                      <p className="font-mono text-xs text-slate-500">OFFICIAL EMAIL</p>
                       <a
-                        href={gmailComposeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
                         className="font-semibold text-[#232935] hover:text-[#17595D] cursor-pointer break-all"
                       >
                         {CLUB_IDENTITY.contacts.primaryEmail}
-                      </a>
-                      <p className="mt-1.5 font-mono text-xs text-slate-500">UNIVERSITY EMAIL</p>
-                      <a
-                        href={`mailto:${CLUB_IDENTITY.contacts.universityEmail}`}
-                        className="font-semibold text-[#232935] hover:text-[#17595D] cursor-pointer break-all"
-                      >
-                        {CLUB_IDENTITY.contacts.universityEmail}
                       </a>
                     </div>
                   </div>
@@ -80,24 +71,14 @@ export default function ContactPage() {
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="font-mono text-xs text-slate-500">CONTACT NUMBERS</p>
+                      <p className="font-mono text-xs text-slate-500">CONTACT NUMBER</p>
                       <p className="font-semibold text-[#232935]">
                         <a
-                          href={`tel:${CLUB_IDENTITY.contacts.officialPhone.replace(/[^+\d]/g, "")}`}
+                          href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
                           className="hover:text-[#17595D] transition-colors"
                         >
                           {CLUB_IDENTITY.contacts.officialPhone}
-                        </a>{" "}
-                        <span className="text-xs font-normal text-slate-500">(Executive Desk)</span>
-                      </p>
-                      <p className="font-semibold text-[#232935]">
-                        <a
-                          href={`tel:+88${CLUB_IDENTITY.contacts.pagePhone.replace(/[^\d]/g, "")}`}
-                          className="hover:text-[#17595D] transition-colors"
-                        >
-                          {CLUB_IDENTITY.contacts.pagePhone}
-                        </a>{" "}
-                        <span className="text-xs font-normal text-slate-500">(Facebook Desk)</span>
+                        </a>
                       </p>
                     </div>
                   </div>
@@ -124,7 +105,16 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#232935] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17595D] transition-colors cursor-pointer"
                     >
-                      <span>Facebook Page ({CLUB_IDENTITY.contacts.facebookFollowers})</span>
+                      <span>Facebook</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={CLUB_IDENTITY.contacts.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#CDE0DD] bg-white px-4 py-2 text-xs font-semibold text-[#232935] hover:border-[#17595D] hover:text-[#17595D] transition-colors cursor-pointer"
+                    >
+                      <span>LinkedIn</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                     <a
@@ -133,7 +123,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#CDE0DD] bg-white px-4 py-2 text-xs font-semibold text-[#232935] hover:border-[#17595D] hover:text-[#17595D] transition-colors cursor-pointer"
                     >
-                      <span>YouTube Channel</span>
+                      <span>YouTube</span>
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   </div>
@@ -199,7 +189,7 @@ export default function ContactPage() {
                             Contact through Facebook Page
                           </p>
                           <p className="mt-0.5 text-xs text-[#4A5A6A] truncate">
-                            facebook.com/gstucc.org · {CLUB_IDENTITY.contacts.facebookFollowers}
+                            facebook.com/gstucc.org · Official Page
                           </p>
                         </div>
                       </div>

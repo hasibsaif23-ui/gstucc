@@ -34,16 +34,13 @@ export const CLUB_IDENTITY = {
   aboutText:
     "GSTU Career Club is a student-led, non-profit community helping university students build real-world skills, confidence, and career direction. Through workshops, competitions, mentoring, and industry sessions both on campus and online, we connect students with alumni, recruiters, researchers, and entrepreneurs.",
   contacts: {
-    primaryEmail: "gstuccofficial@gmail.com",
-    universityEmail: "careerclub@gstu.edu.bd",
-    officialPhone: "+8801760-984065",
-    pagePhone: "01776-523864",
-    location: "Gobra, Gopalganj-8100, Bangladesh",
+    primaryEmail: "careerclub@gstu.edu.bd",
+    officialPhone: "01776-523864",
+    location: "Gopalganj Science and Technology University, Gopalganj, Bangladesh, 8105",
     facebookUrl: "https://www.facebook.com/gstucc.org",
-    facebookFollowers: "7.3K+ followers",
-    facebookGroupName: "গোবিপ্রবি ক্যারিয়ার ক্লাব ।। GSTU Career Club",
-    facebookGroupMembers: "5.8K+ members",
+    linkedinUrl: "https://www.linkedin.com/company/gstu-career-club-gstucc/posts/",
     youtubeUrl: "https://www.youtube.com/@gstucareerclub",
+    facebookGroupName: "গোবিপ্রবি ক্যারিয়ার ক্লাব ।। GSTU Career Club",
   },
 };
 

@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Award, Landmark, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Landmark, Mail, Phone, Users } from "lucide-react";
+import {
+  FacebookBrandIcon,
+  LinkedInBrandIcon,
+  YouTubeBrandIcon,
+} from "@/components/SocialBrandIcons";
 import { HeroBannerMarquee } from "@/components/HeroBannerMarquee";
 import { HERO_GROUP_PHOTOS } from "@/data/events";
 import { AnimatedCounters } from "@/components/AnimatedCounters";
@@ -411,7 +416,7 @@ export default function HomePage() {
           <p className="mx-auto mt-4 max-w-2xl text-base text-[#E7F1EF]/90">
             Whether you are a student eager to grow your skills, a company planning a campus session, or a fellow university club, our team would love to hear from you.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/join"
               className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#232935] shadow-xl hover:bg-[#E7F1EF] transition-colors cursor-pointer"
@@ -426,15 +431,60 @@ export default function HomePage() {
               <span>Collaborate with GSTUCC</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
-            <a
-              href={CLUB_IDENTITY.contacts.facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
-            >
-              <span>Official Facebook Page (7.3K+)</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+
+            {/* Quick Pop-Up Social & Direct Contact Icon Cluster */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:pl-1">
+              {[
+                {
+                  label: "Facebook",
+                  href: CLUB_IDENTITY.contacts.facebookUrl,
+                  external: true,
+                  icon: <FacebookBrandIcon className="h-5 w-5" />,
+                },
+                {
+                  label: "LinkedIn",
+                  href: CLUB_IDENTITY.contacts.linkedinUrl,
+                  external: true,
+                  icon: <LinkedInBrandIcon className="h-5 w-5" />,
+                },
+                {
+                  label: "YouTube",
+                  href: CLUB_IDENTITY.contacts.youtubeUrl,
+                  external: true,
+                  icon: <YouTubeBrandIcon className="h-5 w-5" />,
+                },
+                {
+                  label: CLUB_IDENTITY.contacts.primaryEmail,
+                  href: `mailto:${CLUB_IDENTITY.contacts.primaryEmail}`,
+                  external: false,
+                  icon: <Mail className="h-5 w-5" />,
+                },
+                {
+                  label: CLUB_IDENTITY.contacts.officialPhone,
+                  href: `tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`,
+                  external: false,
+                  icon: <Phone className="h-5 w-5" />,
+                },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.label}
+                  title={item.label}
+                  className="group relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1ECAD3] text-[#18212C] shadow-lg transition-all duration-200 hover:-translate-y-1.5 hover:scale-110 hover:bg-white hover:text-[#063F38] hover:shadow-[0_12px_26px_-6px_rgba(30,202,211,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d3d3c] cursor-pointer"
+                >
+                  {item.icon}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#18212C]/95 px-2.5 py-1 text-[11px] font-medium text-white shadow-md opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0"
+                  >
+                    {item.label}
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </ScrollReveal>
       </section>

@@ -101,10 +101,11 @@ function buildContactReply(intro: string, topic: ChatTopic = "contact"): Chatbot
     topic,
     text:
       `${intro}\n\n` +
-      `• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
-      `• University Email: ${CLUB_IDENTITY.contacts.universityEmail}\n` +
-      `• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}\n` +
-      `• Facebook: facebook.com/gstucc.org (${CLUB_IDENTITY.contacts.facebookFollowers})\n` +
+      `• Email: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
+      `• Phone: ${CLUB_IDENTITY.contacts.officialPhone}\n` +
+      `• Facebook: facebook.com/gstucc.org\n` +
+      `• LinkedIn: linkedin.com/company/gstu-career-club-gstucc\n` +
+      `• YouTube: youtube.com/@gstucareerclub\n` +
       `• Campus: ${CLUB_IDENTITY.contacts.location}`,
     links: [
       { label: "Contact & Collaborate", href: "/contact" },
@@ -134,8 +135,8 @@ function buildHonestUnavailableReply(q: string): ChatbotReply {
       topic: "fallback",
       text:
         "I don't have access to live participant lists, personal certificate status, or unpublished viva schedules here. Our organizing team handles those directly on Facebook and email—reach out with your name, department, and event title and they'll help you quickly:\n\n" +
-        `• Gmail: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
-        `• Phone: ${CLUB_IDENTITY.contacts.officialPhone} / ${CLUB_IDENTITY.contacts.pagePhone}`,
+        `• Email: ${CLUB_IDENTITY.contacts.primaryEmail}\n` +
+        `• Phone: ${CLUB_IDENTITY.contacts.officialPhone}`,
       links: [
         { label: "Notice Board", href: "/#notices" },
         { label: "Official Facebook Page", href: CLUB_IDENTITY.contacts.facebookUrl, external: true },

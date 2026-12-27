@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ExternalLink } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  FacebookBrandIcon,
+  LinkedInBrandIcon,
+  YouTubeBrandIcon,
+} from "@/components/SocialBrandIcons";
 import { CLUB_IDENTITY } from "@/data/organization";
 import {
   BrandDiagonalRibbon,
@@ -99,67 +104,62 @@ export function Footer() {
           </div>
 
           {/* Verified Contact Column */}
-          <div className="space-y-3 text-sm">
+          <div className="space-y-3.5 text-sm">
             <h3 className="font-[family-name:var(--font-lexend)] text-xs font-semibold uppercase tracking-[0.2em] text-[#1ECAD3] mb-4">
               Get in Touch
             </h3>
             <div className="flex items-start gap-2.5 text-slate-300">
               <MapPin className="h-4 w-4 text-[#1ECAD3] mt-0.5 shrink-0" />
-              <span>{CLUB_IDENTITY.contacts.location}</span>
+              <span className="leading-relaxed">{CLUB_IDENTITY.contacts.location}</span>
             </div>
-            <div className="flex items-start gap-2.5 text-slate-300">
-              <Mail className="h-4 w-4 text-[#1ECAD3] mt-0.5 shrink-0" />
-              <div className="space-y-0.5">
-                <a
-                  href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
-                  className="block hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
-                >
-                  {CLUB_IDENTITY.contacts.primaryEmail}
-                </a>
-                <a
-                  href={`mailto:${CLUB_IDENTITY.contacts.universityEmail}`}
-                  className="block text-xs text-slate-400 hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
-                >
-                  {CLUB_IDENTITY.contacts.universityEmail}
-                </a>
-              </div>
+            <div className="flex items-center gap-2.5 text-slate-300">
+              <Mail className="h-4 w-4 text-[#1ECAD3] shrink-0" />
+              <a
+                href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
+                className="hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
+              >
+                {CLUB_IDENTITY.contacts.primaryEmail}
+              </a>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <Phone className="h-4 w-4 text-[#1ECAD3] shrink-0" />
-              <span className="flex flex-wrap gap-x-1.5">
-                <a
-                  href={`tel:${CLUB_IDENTITY.contacts.officialPhone.replace(/[^+\d]/g, "")}`}
-                  className="hover:text-[#1ECAD3] transition-colors"
-                >
-                  {CLUB_IDENTITY.contacts.officialPhone}
-                </a>
-                <span aria-hidden="true">/</span>
-                <a
-                  href={`tel:+88${CLUB_IDENTITY.contacts.pagePhone.replace(/[^\d]/g, "")}`}
-                  className="hover:text-[#1ECAD3] transition-colors"
-                >
-                  {CLUB_IDENTITY.contacts.pagePhone}
-                </a>
-              </span>
+              <a
+                href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
+                className="hover:text-[#1ECAD3] transition-colors cursor-pointer"
+              >
+                {CLUB_IDENTITY.contacts.officialPhone}
+              </a>
             </div>
-            <div className="pt-2 flex flex-wrap gap-2">
+            <div className="pt-2 flex items-center gap-3">
               <a
                 href={CLUB_IDENTITY.contacts.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3.5 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
+                aria-label="GSTU Career Club Facebook"
+                title="Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1ECAD3] text-[#18212C] shadow-md transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:bg-white hover:text-[#063F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1ECAD3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#232935] cursor-pointer"
               >
-                <span>Facebook ({CLUB_IDENTITY.contacts.facebookFollowers})</span>
-                <ExternalLink className="h-3 w-3" />
+                <FacebookBrandIcon className="h-5 w-5" />
+              </a>
+              <a
+                href={CLUB_IDENTITY.contacts.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GSTU Career Club LinkedIn"
+                title="LinkedIn"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1ECAD3] text-[#18212C] shadow-md transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:bg-white hover:text-[#063F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1ECAD3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#232935] cursor-pointer"
+              >
+                <LinkedInBrandIcon className="h-5 w-5" />
               </a>
               <a
                 href={CLUB_IDENTITY.contacts.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#17595D]/70 bg-[#063F38]/70 px-3.5 py-1.5 text-xs font-medium text-slate-100 hover:border-[#1ECAD3] hover:text-[#1ECAD3] transition-colors cursor-pointer"
+                aria-label="GSTU Career Club YouTube"
+                title="YouTube"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1ECAD3] text-[#18212C] shadow-md transition-all duration-200 hover:-translate-y-1 hover:scale-110 hover:bg-white hover:text-[#063F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1ECAD3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#232935] cursor-pointer"
               >
-                <span>YouTube</span>
-                <ExternalLink className="h-3 w-3" />
+                <YouTubeBrandIcon className="h-5 w-5" />
               </a>
             </div>
           </div>

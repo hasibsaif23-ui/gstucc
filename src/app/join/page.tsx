@@ -87,21 +87,12 @@ export default function JoinClubPage() {
                     <div className="rounded-xl bg-[#E7F1EF] p-2 text-[#17595D]">
                       <Phone className="h-4 w-4" />
                     </div>
-                    <span className="font-medium text-[#232935]">
-                      <a
-                        href={`tel:${CLUB_IDENTITY.contacts.officialPhone.replace(/[^+\d]/g, "")}`}
-                        className="hover:text-[#17595D] transition-colors"
-                      >
-                        {CLUB_IDENTITY.contacts.officialPhone}
-                      </a>{" "}
-                      /{" "}
-                      <a
-                        href={`tel:+88${CLUB_IDENTITY.contacts.pagePhone.replace(/[^\d]/g, "")}`}
-                        className="hover:text-[#17595D] transition-colors"
-                      >
-                        {CLUB_IDENTITY.contacts.pagePhone}
-                      </a>
-                    </span>
+                    <a
+                      href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
+                      className="font-medium text-[#232935] hover:text-[#17595D] transition-colors"
+                    >
+                      {CLUB_IDENTITY.contacts.officialPhone}
+                    </a>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="rounded-xl bg-[#E7F1EF] p-2 text-[#17595D]">
@@ -171,7 +162,7 @@ export default function JoinClubPage() {
                             Contact Through Our Facebook Page
                           </p>
                           <p className="mt-0.5 text-xs text-[#4A5A6A] truncate">
-                            facebook.com/gstucc.org · {CLUB_IDENTITY.contacts.facebookFollowers}
+                            facebook.com/gstucc.org · Official Page
                           </p>
                         </div>
                       </div>
