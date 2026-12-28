@@ -3,14 +3,20 @@
 import React from "react";
 import Image from "next/image";
 import { COMPANY_PARTNERS, CLUB_PARTNERS } from "@/data/partners";
+import { useCms } from "@/components/CmsProvider";
 
 export function PartnerMarquee() {
-  const companies = [...COMPANY_PARTNERS, ...COMPANY_PARTNERS];
-  const clubs = [...CLUB_PARTNERS, ...CLUB_PARTNERS];
+  const { settings } = useCms();
+  const baseCompanies =
+    settings.partners.companies.length > 0 ? settings.partners.companies : COMPANY_PARTNERS;
+  const baseClubs =
+    settings.partners.clubs.length > 0 ? settings.partners.clubs : CLUB_PARTNERS;
+
+  const companies = [...baseCompanies, ...baseCompanies];
+  const clubs = [...baseClubs, ...baseClubs];
 
   return (
     <div className="marquee-pause space-y-6 overflow-hidden">
-      {/* Row 1: Corporate & Training Partners */}
       <div>
         <p className="mb-3 px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-[#0f5c61]">
           Corporate, Industry &amp; Training Collaborations
@@ -23,14 +29,20 @@ export function PartnerMarquee() {
               title={`${partner.name} — ${partner.verifiedContext}`}
             >
               <div className="relative h-12 w-32">
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  fill
-                  loading="eager"
-                  sizes="128px"
-                  className="object-contain transition-transform duration-200 group-hover:scale-105"
-                />
+                {partner.logo ? (
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    fill
+                    loading="eager"
+                    sizes="128px"
+                    className="object-contain transition-transform duration-200 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center font-bold text-xs text-[#17595D]">
+                    {partner.name}
+                  </div>
+                )}
               </div>
               <span className="mt-1.5 text-[10px] font-medium text-slate-600 line-clamp-1">
                 {partner.name}
@@ -40,7 +52,6 @@ export function PartnerMarquee() {
         </div>
       </div>
 
-      {/* Row 2: Inter-University & Campus Clubs */}
       <div>
         <p className="mb-3 px-4 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-slate-600">
           University Career Alliances &amp; Campus Collaborators
@@ -53,14 +64,20 @@ export function PartnerMarquee() {
               title={`${club.name} — ${club.verifiedContext}`}
             >
               <div className="relative h-12 w-28">
-                <Image
-                  src={club.logo}
-                  alt={club.name}
-                  fill
-                  loading="eager"
-                  sizes="112px"
-                  className="object-contain transition-transform duration-200 group-hover:scale-105"
-                />
+                {club.logo ? (
+                  <Image
+                    src={club.logo}
+                    alt={club.name}
+                    fill
+                    loading="eager"
+                    sizes="112px"
+                    className="object-contain transition-transform duration-200 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center font-bold text-xs text-[#17595D]">
+                    {club.name}
+                  </div>
+                )}
               </div>
               <span className="mt-1.5 text-[10px] font-medium text-slate-600 line-clamp-1">
                 {club.name}

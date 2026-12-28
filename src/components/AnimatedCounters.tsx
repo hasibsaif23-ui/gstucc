@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { MANDATORY_STATS, StatMetric } from "@/data/organization";
+import { useCms } from "@/components/CmsProvider";
 
 function AnimatedNumber({ target, suffix }: { target: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -50,6 +51,10 @@ import {
 } from "@/components/MotionPrimitives";
 
 export function AnimatedCounters() {
+  const { settings } = useCms();
+  const stats = settings.stats.length > 0 ? settings.stats : MANDATORY_STATS;
+  const header = settings.statsHeader;
+
   return (
     <section
       aria-label="GSTU Career Club Impact Metrics"
@@ -65,20 +70,20 @@ export function AnimatedCounters() {
         <ScrollReveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#1ECAD3]">
-              Our Reach · Since 2017
+              {header.eyebrow}
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Measured Impact Across <span className="text-[#1ECAD3]">Campus &amp; Industry</span>
+              {header.title} <span className="text-[#1ECAD3]">{header.titleAccent}</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-200/90">
-            Nine years of student-led workshops, competitions, alumni mentoring, and industry connections built by and for GSTU students.
+            {header.subtitle}
           </p>
         </ScrollReveal>
 
         {/* Hairline 4-Column Dark Impact Band styled in GSTUCC Deep Navy & Primary Teal */}
         <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[#17595D]/60 bg-[#17595D]/40 sm:grid-cols-2 lg:grid-cols-4 shadow-2xl">
-          {MANDATORY_STATS.map((stat: StatMetric) => (
+          {stats.map((stat: StatMetric) => (
             <SpotlightCard
               key={stat.id}
               dark

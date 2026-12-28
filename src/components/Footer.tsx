@@ -1,24 +1,27 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, ShieldCheck } from "lucide-react";
 import {
   FacebookBrandIcon,
   LinkedInBrandIcon,
   YouTubeBrandIcon,
 } from "@/components/SocialBrandIcons";
-import { CLUB_IDENTITY } from "@/data/organization";
 import {
   BrandDiagonalRibbon,
   BrandDotGrid4x4,
   BrandFlowingWaveFooter,
   BrandWaveCorner,
 } from "@/components/BrandMotifs";
+import { useCms } from "@/components/CmsProvider";
 
 export function Footer() {
+  const { settings } = useCms();
+
   return (
     <footer className="relative overflow-hidden bg-[#232935] text-slate-200">
-      {/* Official Flowing Wave Footer Transition (Graphic Library 09) */}
       <BrandFlowingWaveFooter topBg="#0d3d3c" />
       <BrandWaveCorner position="top-right" variant="dark" />
       <BrandDotGrid4x4 className="bottom-12 left-6 h-12 w-12 opacity-65" variant="dark" />
@@ -42,11 +45,10 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-sm leading-relaxed text-slate-300/90">
-              Student-led, non-profit career community helping GSTU students build practical skills, leadership, and industry connections since{" "}
-              <span className="text-white font-medium">{CLUB_IDENTITY.foundedDate}</span>.
+              {settings.footer.description}
             </p>
             <p className="font-mono text-[11px] tracking-wider text-[#5EEAD4]">
-              More Skills · Better Connections · Greater Opportunities
+              {settings.footer.mottoLine}
             </p>
           </div>
 
@@ -58,8 +60,9 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: "/about", label: "About Club & GSTU" },
-                { href: "/committee", label: "Executive Committee 2025–26" },
+                { href: "/committee", label: "Committee & Find Membership" },
                 { href: "/events", label: "Events & Photo Archive" },
+                { href: "/blog", label: "Club Blog & Insights" },
                 { href: "/initiatives", label: "2026–27 Strategic Roadmap" },
               ].map((l) => (
                 <li key={l.href}>
@@ -110,29 +113,29 @@ export function Footer() {
             </h3>
             <div className="flex items-start gap-2.5 text-slate-300">
               <MapPin className="h-4 w-4 text-[#1ECAD3] mt-0.5 shrink-0" />
-              <span className="leading-relaxed">{CLUB_IDENTITY.contacts.location}</span>
+              <span className="leading-relaxed">{settings.contact.location}</span>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <Mail className="h-4 w-4 text-[#1ECAD3] shrink-0" />
               <a
-                href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
+                href={`mailto:${settings.contact.primaryEmail}`}
                 className="hover:text-[#1ECAD3] transition-colors cursor-pointer break-all"
               >
-                {CLUB_IDENTITY.contacts.primaryEmail}
+                {settings.contact.primaryEmail}
               </a>
             </div>
             <div className="flex items-center gap-2.5 text-slate-300">
               <Phone className="h-4 w-4 text-[#1ECAD3] shrink-0" />
               <a
-                href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
+                href={`tel:+88${settings.contact.officialPhone.replace(/[^\d]/g, "")}`}
                 className="hover:text-[#1ECAD3] transition-colors cursor-pointer"
               >
-                {CLUB_IDENTITY.contacts.officialPhone}
+                {settings.contact.officialPhone}
               </a>
             </div>
             <div className="pt-2 flex items-center gap-3">
               <a
-                href={CLUB_IDENTITY.contacts.facebookUrl}
+                href={settings.contact.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GSTU Career Club Facebook"
@@ -142,7 +145,7 @@ export function Footer() {
                 <FacebookBrandIcon className="h-5 w-5" />
               </a>
               <a
-                href={CLUB_IDENTITY.contacts.linkedinUrl}
+                href={settings.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GSTU Career Club LinkedIn"
@@ -152,7 +155,7 @@ export function Footer() {
                 <LinkedInBrandIcon className="h-5 w-5" />
               </a>
               <a
-                href={CLUB_IDENTITY.contacts.youtubeUrl}
+                href={settings.contact.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GSTU Career Club YouTube"
@@ -167,16 +170,24 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {CLUB_IDENTITY.name} ({CLUB_IDENTITY.shortName}).{" "}
-            {CLUB_IDENTITY.tagline}.
+            © {new Date().getFullYear()} {settings.about.clubName} ({settings.about.shortName}).{" "}
+            {settings.about.tagline}.
           </p>
-          <p className="font-mono text-slate-400">
-            Student-Led Career Development Organization · Est. 2017
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <span className="font-mono text-slate-400">
+              {settings.footer.bottomTagline}
+            </span>
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-400 hover:text-[#1ECAD3] transition-colors"
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>Admin Portal</span>
+            </Link>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Letterhead Signature Bar matching Pages 1–2 Footer Geometry */}
       <BrandDiagonalRibbon />
     </footer>
   );

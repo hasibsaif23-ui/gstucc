@@ -2,19 +2,21 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import { Calendar, Filter, MapPin, Search, UserCheck, X } from "lucide-react";
+import { Calendar, Filter, Search, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { BentoEventGallery } from "@/components/BentoEventGallery";
+import { EventDetailModal, EventPopupItem } from "@/components/EventDetailModal";
 import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
+import { useCms } from "@/components/CmsProvider";
 import {
-  EventCategory,
-  FEATURED_EVENTS,
   HISTORICAL_EVENTS_2017_2026,
   PROGRAMS_2026_CALENDAR,
 } from "@/data/events";
+import type { CmsEventCategory } from "@/lib/cmsTypes";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: EventCategory[] = [
+const CATEGORIES: CmsEventCategory[] = [
+  "Recent",
   "All",
   "Competitions",
   "Career & Corporate",
@@ -24,26 +26,32 @@ const CATEGORIES: EventCategory[] = [
 ];
 
 export default function EventsPage() {
-  const [category, setCategory] = useState<EventCategory>("All");
+  const { events, galleryItems } = useCms();
+  const [category, setCategory] = useState<CmsEventCategory>("Recent");
   const [query, setQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"featured" | "calendar2026" | "archive">("featured");
+  const [activePopup, setActivePopup] = useState<EventPopupItem | null>(null);
 
   const filteredFeatured = useMemo(() => {
-    return FEATURED_EVENTS.filter((e) => {
-      const catOk = category === "All" || e.category === category;
-      const q = query.trim().toLowerCase();
+    const q = query.trim().toLowerCase();
+    if (category === "Recent" && !q) {
+      return events.slice(0, 6);
+    }
+    return events.filter((e) => {
+      const catOk = category === "Recent" || category === "All" || e.category === category;
       const qOk =
         !q ||
         e.title.toLowerCase().includes(q) ||
+        e.date.toLowerCase().includes(q) ||
         e.speakerOrPartner.toLowerCase().includes(q) ||
         e.summary.toLowerCase().includes(q);
       return catOk && qOk;
     });
-  }, [category, query]);
+  }, [events, category, query]);
 
   const filtered2026 = useMemo(() => {
     return PROGRAMS_2026_CALENDAR.filter((p) => {
-      const catOk = category === "All" || p.category === category;
+      const catOk = category === "Recent" || category === "All" || p.category === category;
       const q = query.trim().toLowerCase();
       const qOk =
         !q ||
@@ -71,7 +79,7 @@ export default function EventsPage() {
         eyebrow="500+ Programs · 2017–2026 Archive"
         title="Events, Competitions &"
         accent="Club Gallery"
-        description="Browse GSTU Career Club workshops and competitions, our 31-program 2026 activity log, nine years of campus milestones, and captioned event photos."
+        description="Browse GSTU Career Club workshops and competitions, our 31-program 2026 activity log, nine years of campus milestones, and verified event photography."
         breadcrumb="Events & Gallery"
       />
 
@@ -81,7 +89,7 @@ export default function EventsPage() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {[
-                { id: "featured", label: `Flagship Highlights (${FEATURED_EVENTS.length})` },
+                { id: "featured", label: `Events Showcase (${events.length})` },
                 { id: "calendar2026", label: "2026 Activity Log (31)" },
                 { id: "archive", label: `Club Milestones (${HISTORICAL_EVENTS_2017_2026.length})` },
               ].map((t) => (
@@ -142,7 +150,7 @@ export default function EventsPage() {
                       : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
                   )}
                 >
-                  {c}
+                  {c === "Recent" ? "Recent Events" : c}
                 </button>
               ))}
             </div>
@@ -153,48 +161,52 @@ export default function EventsPage() {
       {/* Main Archive Content */}
       <section className="bg-[#E7F1EF]/45 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {activeTab === "featured" && (
-            filteredFeatured.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {activeTab === "featured" &&
+            (filteredFeatured.length > 0 ? (
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredFeatured.map((event) => (
-                  <SpotlightCard
+                  <button
                     key={event.id}
-                    className="group flex flex-col rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl"
+                    type="button"
+                    onClick={() =>
+                      setActivePopup({
+                        title: event.title,
+                        date: event.date,
+                        image: event.image,
+                        description: event.summary,
+                        venue: event.venue,
+                        speakerOrPartner: event.speakerOrPartner,
+                      })
+                    }
+                    className="group text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17595D] cursor-pointer"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
-                      <Image
-                        src={event.image}
-                        alt={event.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <span className="absolute top-3 left-3 rounded-full bg-[#063F38]/95 border border-[#1ECAD3]/30 px-3 py-1 text-[11px] font-mono text-white">
-                        {event.category}
-                      </span>
-                    </div>
+                    <SpotlightCard className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl">
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
+                        <Image
+                          src={event.image}
+                          alt={event.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
 
-                    <div className="relative z-10 flex flex-1 flex-col justify-between p-5">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#17595D]">
-                          <span className="inline-flex items-center gap-1">
-                            <Calendar className="h-3.5 w-3.5" /> {event.date}
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-[#4A5A6A]">
-                            <MapPin className="h-3.5 w-3.5" /> {event.venue}
-                          </span>
+                      <div className="relative z-10 flex flex-1 flex-col justify-between p-5">
+                        <div>
+                          <p className="inline-flex items-center gap-1.5 text-xs font-mono text-[#17595D]">
+                            <Calendar className="h-3.5 w-3.5" />
+                            <span>{event.date}</span>
+                          </p>
+                          <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-lg font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors">
+                            {event.title}
+                          </h2>
                         </div>
-                        <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-lg font-bold text-[#232935]">
-                          {event.title}
-                        </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-[#4A5A6A]">{event.summary}</p>
+                        <p className="mt-4 text-xs font-medium text-[#4A5A6A] group-hover:text-[#17595D] transition-colors">
+                          Click to view event details →
+                        </p>
                       </div>
-                      <div className="mt-4 border-t border-[#E7F1EF] pt-3 text-xs text-[#4A5A6A] flex items-center gap-1.5">
-                        <UserCheck className="h-3.5 w-3.5 text-[#17595D] shrink-0" />
-                        <span>{event.speakerOrPartner}</span>
-                      </div>
-                    </div>
-                  </SpotlightCard>
+                    </SpotlightCard>
+                  </button>
                 ))}
               </div>
             ) : (
@@ -203,11 +215,10 @@ export default function EventsPage() {
                   No featured events matched your filter.
                 </p>
                 <p className="mt-1 text-sm text-[#4A5A6A]">
-                  Try clearing the search box or switching to All categories.
+                  Try clearing the search box or switching to All.
                 </p>
               </div>
-            )
-          )}
+            ))}
 
           {activeTab === "calendar2026" && (
             <div className="overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white shadow-sm">
@@ -235,15 +246,12 @@ export default function EventsPage() {
                       <div className="sm:col-span-1 font-mono text-xs font-bold text-[#17595D]">
                         #{row.sl}
                       </div>
-                      <div className="sm:col-span-4">
+                      <div className="sm:col-span-5">
                         <p className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935]">
                           {row.title}
                         </p>
-                        <span className="mt-1 inline-block rounded bg-[#E7F1EF] px-2 py-0.5 text-[11px] font-medium text-[#17595D]">
-                          {row.pillar}
-                        </span>
                       </div>
-                      <div className="sm:col-span-5 text-sm text-[#4A5A6A]">{row.facilitator}</div>
+                      <div className="sm:col-span-4 text-sm text-[#4A5A6A]">{row.facilitator}</div>
                       <div className="sm:col-span-2 sm:text-right font-mono text-xs font-semibold text-[#17595D]">
                         {row.timeline}
                       </div>
@@ -258,8 +266,8 @@ export default function EventsPage() {
             </div>
           )}
 
-          {activeTab === "archive" && (
-            filteredHistorical.length > 0 ? (
+          {activeTab === "archive" &&
+            (filteredHistorical.length > 0 ? (
               <div className="grid gap-3 md:grid-cols-2">
                 {filteredHistorical.map((item) => (
                   <div
@@ -282,8 +290,7 @@ export default function EventsPage() {
               <div className="rounded-2xl border border-[#CDE0DD] bg-white p-10 text-center text-sm text-[#4A5A6A]">
                 No milestones matched &ldquo;{query}&rdquo;.
               </div>
-            )
-          )}
+            ))}
         </div>
       </section>
 
@@ -297,14 +304,16 @@ export default function EventsPage() {
             Club &amp; Event Photography Gallery
           </h2>
           <p className="mt-2 text-sm text-[#4A5A6A]">
-            Select any photo to open it full-size with event details and keyboard navigation.
+            Click any photo to open it full-size with event details and keyboard navigation.
           </p>
         </ScrollReveal>
 
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6">
-          <BentoEventGallery showMarquee={false} />
+          <BentoEventGallery items={galleryItems} showMarquee={false} />
         </div>
       </section>
+
+      <EventDetailModal event={activePopup} onClose={() => setActivePopup(null)} />
     </div>
   );
 }

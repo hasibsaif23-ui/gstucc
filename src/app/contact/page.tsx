@@ -11,7 +11,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { BrandDotGrid4x4 } from "@/components/BrandMotifs";
 import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
-import { CLUB_IDENTITY } from "@/data/organization";
+import { getLiveCmsData } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Collaborate & Contact",
@@ -19,9 +19,11 @@ export const metadata: Metadata = {
     "Collaborate with GSTU Career Club directly through Gmail or our official Facebook page.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { settings } = await getLiveCmsData();
+  const contacts = settings.contact;
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-    CLUB_IDENTITY.contacts.primaryEmail
+    contacts.primaryEmail
   )}&su=${encodeURIComponent("Collaboration with GSTU Career Club")}`;
 
   return (
@@ -58,10 +60,10 @@ export default function ContactPage() {
                     <div className="min-w-0">
                       <p className="font-mono text-xs text-slate-500">OFFICIAL EMAIL</p>
                       <a
-                        href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
+                        href={`mailto:${contacts.primaryEmail}`}
                         className="font-semibold text-[#232935] hover:text-[#17595D] cursor-pointer break-all"
                       >
-                        {CLUB_IDENTITY.contacts.primaryEmail}
+                        {contacts.primaryEmail}
                       </a>
                     </div>
                   </div>
@@ -74,10 +76,10 @@ export default function ContactPage() {
                       <p className="font-mono text-xs text-slate-500">CONTACT NUMBER</p>
                       <p className="font-semibold text-[#232935]">
                         <a
-                          href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
+                          href={`tel:+88${contacts.officialPhone.replace(/[^\d]/g, "")}`}
                           className="hover:text-[#17595D] transition-colors"
                         >
-                          {CLUB_IDENTITY.contacts.officialPhone}
+                          {contacts.officialPhone}
                         </a>
                       </p>
                     </div>
@@ -89,7 +91,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="font-mono text-xs text-slate-500">CAMPUS ADDRESS</p>
-                      <p className="font-medium text-[#232935]">{CLUB_IDENTITY.contacts.location}</p>
+                      <p className="font-medium text-[#232935]">{contacts.location}</p>
                     </div>
                   </div>
                 </div>
@@ -100,7 +102,7 @@ export default function ContactPage() {
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <a
-                      href={CLUB_IDENTITY.contacts.facebookUrl}
+                      href={contacts.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#232935] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17595D] transition-colors cursor-pointer"
@@ -109,7 +111,7 @@ export default function ContactPage() {
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                     <a
-                      href={CLUB_IDENTITY.contacts.linkedinUrl}
+                      href={contacts.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#CDE0DD] bg-white px-4 py-2 text-xs font-semibold text-[#232935] hover:border-[#17595D] hover:text-[#17595D] transition-colors cursor-pointer"
@@ -118,7 +120,7 @@ export default function ContactPage() {
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                     <a
-                      href={CLUB_IDENTITY.contacts.youtubeUrl}
+                      href={contacts.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#CDE0DD] bg-white px-4 py-2 text-xs font-semibold text-[#232935] hover:border-[#17595D] hover:text-[#17595D] transition-colors cursor-pointer"
@@ -163,7 +165,7 @@ export default function ContactPage() {
                             Contact through Gmail
                           </p>
                           <p className="mt-0.5 text-xs text-[#4A5A6A] truncate">
-                            {CLUB_IDENTITY.contacts.primaryEmail} · Partnership Desk
+                            {contacts.primaryEmail} · Partnership Desk
                           </p>
                         </div>
                       </div>
@@ -175,7 +177,7 @@ export default function ContactPage() {
 
                     {/* Action 2: Contact through Facebook Page */}
                     <a
-                      href={CLUB_IDENTITY.contacts.facebookUrl}
+                      href={contacts.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#CDE0DD] bg-[#f7fbfa] p-5 transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:bg-[#E7F1EF]/55 hover:shadow-md cursor-pointer"

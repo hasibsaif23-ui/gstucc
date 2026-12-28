@@ -6,6 +6,10 @@ import { Footer } from "@/components/Footer";
 import { ChatbotProvider } from "@/components/ChatbotContext";
 import { ScrollProgressBar } from "@/components/MotionPrimitives";
 import { LogoIntroSplash } from "@/components/LogoIntroSplash";
+import { CmsProvider } from "@/components/CmsProvider";
+import { getLiveCmsData } from "@/lib/cms";
+
+export const revalidate = 15;
 
 const lexend = Lexend({
   variable: "--font-lexend",
@@ -41,11 +45,13 @@ export const metadata: Metadata = {
     "Official website of GSTU Career Club (GSTUCC). Empowering 5,000+ members and 3,000+ alumni through 500+ workshops, competitions, corporate networking, research, and career leadership since 2017.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cmsData = await getLiveCmsData();
+
   return (
     <html
       lang="en"
@@ -58,15 +64,17 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <ChatbotProvider>
-          <LogoIntroSplash />
-          <ScrollProgressBar />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </ChatbotProvider>
+        <CmsProvider initialData={cmsData}>
+          <ChatbotProvider>
+            <LogoIntroSplash />
+            <ScrollProgressBar />
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </ChatbotProvider>
+        </CmsProvider>
       </body>
     </html>
   );

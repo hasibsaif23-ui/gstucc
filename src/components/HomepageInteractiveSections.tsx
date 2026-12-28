@@ -3,29 +3,24 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, MapPin, Search, UserCheck, X } from "lucide-react";
-import { FEATURED_EVENTS, EventCategory } from "@/data/events";
+import { ArrowRight, Calendar, Search, X } from "lucide-react";
+import { FEATURED_EVENTS, FeaturedEvent } from "@/data/events";
 import { CLUB_WINGS } from "@/data/organization";
 import { BrandWaveCorner } from "@/components/BrandMotifs";
+import { EventDetailModal, EventPopupItem } from "@/components/EventDetailModal";
 import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
+import type { CmsEventCategory } from "@/lib/cmsTypes";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: EventCategory[] = [
+// Task #4: "Recent" FIRST before "All", followed by category filters
+const CATEGORIES: CmsEventCategory[] = [
+  "Recent",
   "All",
   "Competitions",
   "Career & Corporate",
   "Workshops & Skills",
   "Higher Studies",
   "Wellbeing & Campus",
-];
-
-// Latest 5 dated club events chronologically (Dec 2026 -> Oct-Nov 2026 -> Sep 15 -> Sep -> Jun 2026)
-const LATEST_FIVE_EVENT_IDS = [
-  "mindscape-2026",
-  "fpc-3",
-  "freshers-reception-2026",
-  "freshers-skill-dev-2026",
-  "spoken-english-lab-2026",
 ];
 
 export function WingsShowcaseGrid() {
@@ -51,7 +46,6 @@ export function WingsShowcaseGrid() {
           </Link>
         </div>
 
-        {/* Indexed taxonomy grid aligned to GSTUCC Brand Palette */}
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {CLUB_WINGS.map((wing) => (
             <article
@@ -91,24 +85,25 @@ export function WingsShowcaseGrid() {
   );
 }
 
-export function FeaturedEventsInteractive() {
-  const [selectedCategory, setSelectedCategory] = useState<EventCategory>("All");
+export function FeaturedEventsInteractive({
+  events = FEATURED_EVENTS,
+}: {
+  events?: FeaturedEvent[];
+}) {
+  const [selectedCategory, setSelectedCategory] = useState<CmsEventCategory>("Recent");
   const [searchQuery, setSearchQuery] = useState("");
-
-  const latestFive = useMemo(() => {
-    const picked = LATEST_FIVE_EVENT_IDS.map((id) =>
-      FEATURED_EVENTS.find((e) => e.id === id)
-    ).filter((e): e is NonNullable<typeof e> => Boolean(e));
-    return picked.length === 5 ? picked : FEATURED_EVENTS.slice(0, 5);
-  }, []);
+  const [activePopup, setActivePopup] = useState<EventPopupItem | null>(null);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (selectedCategory === "All" && !q) {
-      return latestFive;
+    if (selectedCategory === "Recent" && !q) {
+      return events.slice(0, 5);
     }
-    return FEATURED_EVENTS.filter((e) => {
-      const catOk = selectedCategory === "All" || e.category === selectedCategory;
+    return events.filter((e) => {
+      const catOk =
+        selectedCategory === "Recent" ||
+        selectedCategory === "All" ||
+        e.category === selectedCategory;
       const qOk =
         !q ||
         e.title.toLowerCase().includes(q) ||
@@ -118,22 +113,31 @@ export function FeaturedEventsInteractive() {
         e.summary.toLowerCase().includes(q);
       return catOk && qOk;
     });
-  }, [latestFive, searchQuery, selectedCategory]);
+  }, [events, searchQuery, selectedCategory]);
+
+  const isFiveColRecent = selectedCategory === "Recent" && !searchQuery.trim();
 
   return (
-    <section id="previous-events" className="scroll-mt-28 bg-white py-20 lg:py-24 border-t border-[#CDE0DD]">
+    <section
+      id="previous-events"
+      className="scroll-mt-28 bg-white py-20 lg:py-24 border-t border-[#CDE0DD]"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-            500+ Total Programs · Recent Highlights
+            500+ Total Programs · Club Archive
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
             Previous Events &amp; Flagship Programs
           </h2>
         </ScrollReveal>
 
-        {/* Category Filter Pills + Inline Event Name Search Box beside Wellbeing & Campus */}
-        <div className="mt-8 flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Event Categories">
+        {/* Tabs: Recent -> All -> Category Filters + Inline Event Search */}
+        <div
+          className="mt-8 flex flex-wrap items-center gap-2.5"
+          role="tablist"
+          aria-label="Event Categories"
+        >
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat;
             return (
@@ -150,20 +154,19 @@ export function FeaturedEventsInteractive() {
                     : "border border-[#CDE0DD] bg-[#E7F1EF]/70 text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
                 )}
               >
-                {cat}
+                {cat === "Recent" ? "Recent Events" : cat}
               </button>
             );
           })}
 
-          {/* Inline Event Name Search Box right after Wellbeing & Campus */}
-          <div className="relative flex-1 min-w-[220px] sm:max-w-[280px] sm:ml-auto">
+          <div className="relative flex-1 min-w-[220px] sm:max-w-[260px] sm:ml-auto">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#17595D]" />
             <input
               type="text"
               inputMode="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search events by name..."
+              placeholder="Search events..."
               aria-label="Search events by name"
               className="w-full min-h-[40px] rounded-full border border-[#CDE0DD] bg-[#f7fbfa] py-2 pl-9 pr-9 text-sm text-[#232935] placeholder:text-slate-400 focus:border-[#17595D] focus:bg-white focus:outline-none"
             />
@@ -180,63 +183,68 @@ export function FeaturedEventsInteractive() {
           </div>
         </div>
 
-        {/* Latest 5 Events Grid (single balanced 5-column row on wide desktop) */}
+        {/* Clean Event Cards: ONLY Photo + Date + Event Name (No AI tags or cluttered descriptions; click card to open full popup!) */}
         {filtered.length > 0 ? (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div
+            className={cn(
+              "mt-8 grid gap-5",
+              isFiveColRecent
+                ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+                : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            )}
+          >
             {filtered.map((event) => (
-              <SpotlightCard
+              <button
                 key={event.id}
-                className="group flex flex-col rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl"
+                type="button"
+                onClick={() =>
+                  setActivePopup({
+                    title: event.title,
+                    date: event.date,
+                    image: event.image,
+                    description: event.summary,
+                    venue: event.venue,
+                    speakerOrPartner: event.speakerOrPartner,
+                  })
+                }
+                aria-label={`View event details for ${event.title}`}
+                className="group text-left rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17595D] cursor-pointer"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
-                  <Image
-                    src={event.image}
-                    alt={event.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 20vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#232935]/75 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 rounded-full bg-[#063F38]/90 border border-[#1ECAD3]/30 px-2.5 py-0.5 text-[10px] font-mono font-medium text-white backdrop-blur-sm">
-                    {event.category}
-                  </span>
-                </div>
+                <SpotlightCard className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white shadow-xs transition-all duration-200 hover:-translate-y-1 hover:border-[#17595D] hover:shadow-xl">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
+                    <Image
+                      src={event.image}
+                      alt={event.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 33vw, 22vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
-                <div className="relative z-10 flex flex-1 flex-col justify-between p-4">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-[#17595D]">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3 w-3" />
-                        {event.date}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[#4A5A6A] truncate">
-                        <MapPin className="h-3 w-3 shrink-0" />
-                        <span className="truncate">{event.venue}</span>
-                      </span>
+                  <div className="relative z-10 flex flex-1 flex-col justify-between p-4">
+                    <div>
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-mono font-medium text-[#17595D]">
+                        <Calendar className="h-3 w-3 shrink-0" />
+                        <span>{event.date}</span>
+                      </p>
+
+                      <h3 className="mt-1.5 font-[family-name:var(--font-lexend)] text-[15px] font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors line-clamp-2">
+                        {event.title}
+                      </h3>
                     </div>
 
-                    <h3 className="mt-2 font-[family-name:var(--font-lexend)] text-base font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors">
-                      {event.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#4A5A6A] line-clamp-3">
-                      {event.summary}
+                    <p className="mt-3 text-[11px] font-medium text-[#4A5A6A] group-hover:text-[#17595D] transition-colors">
+                      Click to view details →
                     </p>
                   </div>
-
-                  <div className="mt-3.5 flex items-center justify-between border-t border-[#E7F1EF] pt-2.5 text-[11px] text-[#4A5A6A]">
-                    <span className="inline-flex items-center gap-1.5 line-clamp-1">
-                      <UserCheck className="h-3.5 w-3.5 text-[#17595D] shrink-0" />
-                      <span className="truncate">{event.speakerOrPartner}</span>
-                    </span>
-                  </div>
-                </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </button>
             ))}
           </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/45 p-8 text-center">
             <p className="font-[family-name:var(--font-lexend)] text-base font-semibold text-[#232935]">
-              No matching homepage events found for &ldquo;{searchQuery}&rdquo;.
+              No matching events found for &ldquo;{searchQuery}&rdquo;.
             </p>
             <p className="mt-1 text-sm text-[#4A5A6A]">
               Try a different keyword or browse our full 2017–2026 event archive.
@@ -244,7 +252,6 @@ export function FeaturedEventsInteractive() {
           </div>
         )}
 
-        {/* Prominent Centered View All Events / Explore More CTA */}
         <div className="mt-12 flex justify-center">
           <Link
             href="/events"
@@ -255,6 +262,8 @@ export function FeaturedEventsInteractive() {
           </Link>
         </div>
       </div>
+
+      <EventDetailModal event={activePopup} onClose={() => setActivePopup(null)} />
     </section>
   );
 }

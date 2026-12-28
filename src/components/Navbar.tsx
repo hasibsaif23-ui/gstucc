@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { useCms } from "@/components/CmsProvider";
 import { cn } from "@/lib/utils";
 
 const MAIN_LINKS = [
@@ -23,10 +24,11 @@ const MAIN_LINKS = [
       { href: "/constitution", label: "Club Constitution" },
     ],
   },
-  { href: "/#upcoming-events", sectionId: "upcoming-events", matchPath: "/initiatives", label: "Upcoming Events" },
+  { href: "/#upcoming-events", sectionId: "upcoming-events", matchPath: "/initiatives", label: "Upcoming" },
   { href: "/#notices", sectionId: "notices", matchPath: "#notices", label: "Notices" },
   { href: "/#team", sectionId: "team", matchPath: "/committee", label: "Team" },
   { href: "/#wings", sectionId: "wings", matchPath: "#wings", label: "Wings" },
+  { href: "/#blog", sectionId: "blog", matchPath: "/blog", label: "Blog" },
   { href: "/#collaborations", sectionId: "collaborations", matchPath: "/partnerships", label: "Collaborations" },
   { href: "/#contact", sectionId: "contact", matchPath: "/contact", label: "Contact" },
 ];
@@ -38,11 +40,13 @@ const SCROLL_SPY_SECTIONS = [
   "notices",
   "team",
   "wings",
+  "blog",
   "collaborations",
   "contact",
 ] as const;
 
 export function Navbar() {
+  const { settings } = useCms();
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
@@ -266,10 +270,10 @@ export function Navbar() {
               style={{ clipPath: "polygon(24px 0, 100% 0, 100% 100%, 0 100%)" }}
             >
               <Link
-                href="/join"
+                href={settings.navbar.joinBtnHref || "/join"}
                 className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/60 bg-[#063F38]/65 px-5 py-2 text-xs 2xl:text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:border-[#1ECAD3] hover:bg-[#17595D] cursor-pointer"
               >
-                <span>Join the Club</span>
+                <span>{settings.navbar.joinBtnLabel || "Join the Club"}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>
@@ -343,9 +347,9 @@ export function Navbar() {
                 <div className="grid grid-cols-2 gap-2">
                   {[
                     { href: "/events", label: "All Events" },
+                    { href: "/blog", label: "Club Blog" },
+                    { href: "/committee", label: "Committee & Find Member" },
                     { href: "/initiatives", label: "13-Month Roadmap" },
-                    { href: "/committee", label: "Full Committee" },
-                    { href: "/constitution", label: "Constitution" },
                   ].map((sub) => {
                     const subActive = pathname === sub.href;
                     return (

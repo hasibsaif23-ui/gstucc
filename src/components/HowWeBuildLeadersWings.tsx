@@ -16,6 +16,7 @@ import {
 import { CLUB_WINGS, WingInfo } from "@/data/organization";
 import { BrandOrbitalArc, BrandWaveCorner } from "@/components/BrandMotifs";
 import { ScrollReveal } from "@/components/MotionPrimitives";
+import { useCms } from "@/components/CmsProvider";
 import { cn } from "@/lib/utils";
 
 interface WingVisualConfig {
@@ -65,6 +66,9 @@ const WING_MEDIA: Record<string, WingVisualConfig> = {
 };
 
 export function HowWeBuildLeadersWings() {
+  const { settings } = useCms();
+  const wingsList =
+    settings.wingsSection.wings.length > 0 ? settings.wingsSection.wings : CLUB_WINGS;
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -75,14 +79,20 @@ export function HowWeBuildLeadersWings() {
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
     const idx = Math.min(
-      CLUB_WINGS.length - 1,
-      Math.max(0, Math.floor(latest * CLUB_WINGS.length))
+      wingsList.length - 1,
+      Math.max(0, Math.floor(latest * wingsList.length))
     );
     setActiveIndex(idx);
   });
 
-  const activeWing: WingInfo = CLUB_WINGS[activeIndex] ?? CLUB_WINGS[0];
-  const activeMedia = WING_MEDIA[activeWing.code] ?? WING_MEDIA["W.01"];
+  const activeWing: WingInfo & { image?: string; captionBadge?: string } =
+    wingsList[activeIndex] ?? wingsList[0];
+  const baseMedia = WING_MEDIA[activeWing.code] ?? WING_MEDIA["W.01"];
+  const activeMedia = {
+    ...baseMedia,
+    image: activeWing.image || baseMedia.image,
+    captionBadge: activeWing.captionBadge || baseMedia.captionBadge,
+  };
 
   return (
     <section
@@ -121,7 +131,7 @@ export function HowWeBuildLeadersWings() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Interactive Six-Wing Narrative Cards */}
           <div className="min-w-0 space-y-3.5 lg:col-span-5">
-            {CLUB_WINGS.map((wing, i) => {
+            {wingsList.map((wing, i) => {
               const visual = WING_MEDIA[wing.code] ?? WING_MEDIA["W.01"];
               const Icon = visual.icon;
               const isActive = i === activeIndex;
@@ -178,8 +188,16 @@ export function HowWeBuildLeadersWings() {
           <div className="min-w-0 lg:col-span-7 lg:sticky lg:top-24">
             <div className="overflow-hidden rounded-3xl border border-[#CDE0DD] bg-[#063F38] shadow-2xl">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#232935]">
-                {CLUB_WINGS.map((wing, i) => {
-                  const visual = WING_MEDIA[wing.code] ?? WING_MEDIA["W.01"];
+                {wingsList.map((wing, i) => {
+                  const baseVis = WING_MEDIA[wing.code] ?? WING_MEDIA["W.01"];
+                  const customImg =
+                    "image" in wing && typeof wing.image === "string" && wing.image.trim()
+                      ? wing.image
+                      : baseVis.image;
+                  const visual = {
+                    ...baseVis,
+                    image: customImg,
+                  };
                   return (
                     <motion.div
                       key={wing.code}
@@ -223,7 +241,7 @@ export function HowWeBuildLeadersWings() {
                     </p>
                   </div>
                   <div className="flex items-center gap-0.5">
-                    {CLUB_WINGS.map((w, idx) => (
+                    {wingsList.map((w, idx) => (
                       <button
                         key={`wing-dot-${w.code}`}
                         type="button"

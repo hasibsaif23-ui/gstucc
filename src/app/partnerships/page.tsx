@@ -6,11 +6,7 @@ import { ArrowUpRight, Building2, Handshake, Users } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { BrandDotGrid4x4, BrandWaveCorner } from "@/components/BrandMotifs";
 import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
-import {
-  CLUB_PARTNERS,
-  COMPANY_PARTNERS,
-  NOTABLE_SESSION_PARTNERS,
-} from "@/data/partners";
+import { getLiveCmsData } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Collaborations & Partnerships",
@@ -18,7 +14,11 @@ export const metadata: Metadata = {
     "Explore 50+ corporate, training, educational, and inter-university club collaborations supporting GSTU Career Club programs.",
 };
 
-export default function PartnershipsPage() {
+export default async function PartnershipsPage() {
+  const { settings } = await getLiveCmsData();
+  const companies = settings.partners.companies;
+  const clubs = settings.partners.clubs;
+  const notableSessionPartners = settings.partners.notableSessionPartners;
   return (
     <div>
       <PageHeader
@@ -36,7 +36,7 @@ export default function PartnershipsPage() {
             <Building2 className="h-6 w-6 text-[#17595D]" />
             <div>
               <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
-                Company &amp; Training Collaborations ({COMPANY_PARTNERS.length} Featured)
+                Company &amp; Training Collaborations ({companies.length} Featured)
               </h2>
               <p className="text-sm text-[#4A5A6A]">
                 Companies and skill platforms partnering with GSTU Career Club on workshops, fairs, and career talks.
@@ -45,7 +45,7 @@ export default function PartnershipsPage() {
           </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-            {COMPANY_PARTNERS.map((p) => (
+            {companies.map((p) => (
               <SpotlightCard
                 key={p.id}
                 className="flex flex-col items-center justify-between rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/35 p-5 text-center transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:bg-white hover:shadow-md"
@@ -80,7 +80,7 @@ export default function PartnershipsPage() {
             <Users className="h-6 w-6 text-[#17595D]" />
             <div>
               <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
-                University &amp; Campus Club Collaborations ({CLUB_PARTNERS.length} Featured)
+                University &amp; Campus Club Collaborations ({clubs.length} Featured)
               </h2>
               <p className="text-sm text-[#4A5A6A]">
                 Inter-university career clubs and GSTU sister societies collaborating on joint summits and workshops.
@@ -89,7 +89,7 @@ export default function PartnershipsPage() {
           </ScrollReveal>
 
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {CLUB_PARTNERS.map((c) => (
+            {clubs.map((c) => (
               <div
                 key={c.id}
                 className="flex items-center gap-4 rounded-2xl border border-[#CDE0DD] bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:shadow-md"
@@ -131,7 +131,7 @@ export default function PartnershipsPage() {
                   Industry Speakers, E-Learning &amp; National Organizations
                 </h2>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {NOTABLE_SESSION_PARTNERS.map((item) => (
+                  {notableSessionPartners.map((item) => (
                     <span
                       key={item}
                       className="rounded-lg border border-white/15 bg-white/8 px-3 py-1.5 text-xs text-slate-200"

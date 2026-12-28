@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ScrollTimeline } from "@/components/ScrollTimeline";
 import { BrandDiamondDivider, BrandOrbitalArc } from "@/components/BrandMotifs";
 import { ScrollReveal, SpotlightCard, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
-import { ROADMAP_TIMELINE, STRATEGIC_PILLARS } from "@/data/roadmap";
+import { getLiveCmsData } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Strategic Initiatives & Roadmap (2026–2027)",
@@ -14,8 +14,9 @@ export const metadata: Metadata = {
     "Explore GSTU Career Club’s six focus pillars and 13-month program calendar running from December 2026 through December 2027.",
 };
 
-export default function InitiativesPage() {
-  const roadmapEntries = ROADMAP_TIMELINE.map((r) => ({
+export default async function InitiativesPage() {
+  const { settings } = await getLiveCmsData();
+  const roadmapEntries = settings.roadmap.timeline.map((r) => ({
     id: r.id,
     date: r.date,
     badge: r.pillar,
@@ -46,7 +47,7 @@ export default function InitiativesPage() {
           </ScrollReveal>
 
           <StaggerGrid className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {STRATEGIC_PILLARS.map((pillar) => (
+            {settings.roadmap.pillars.map((pillar) => (
               <StaggerItem key={pillar.code}>
                 <SpotlightCard className="flex h-full flex-col justify-between rounded-2xl border border-[#CDE0DD] bg-white p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:shadow-md">
                   <div className="relative z-10">

@@ -13,8 +13,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { BrandDotGrid4x4 } from "@/components/BrandMotifs";
 import { ScrollReveal, SpotlightCard } from "@/components/MotionPrimitives";
-import { CLUB_IDENTITY, CLUB_WINGS } from "@/data/organization";
-import { JOIN_CLUB_GOOGLE_FORM_URL } from "@/lib/clubChatbotEngine";
+import { getLiveCmsData } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Join the Club",
@@ -22,7 +21,10 @@ export const metadata: Metadata = {
     "Apply to become a General Member of GSTU Career Club via our official Google Form or message us on Facebook.",
 };
 
-export default function JoinClubPage() {
+export default async function JoinClubPage() {
+  const { settings } = await getLiveCmsData();
+  const contacts = settings.contact;
+  const wings = settings.wingsSection.wings;
   return (
     <div>
       <PageHeader
@@ -51,16 +53,16 @@ export default function JoinClubPage() {
                     A student-led, non-profit community helping{" "}
                     <strong className="text-[#232935]">5,000+ members</strong> and{" "}
                     <strong className="text-[#232935]">3,000+ alumni</strong> build skills and career opportunities since{" "}
-                    {CLUB_IDENTITY.foundedDate}.
+                    {settings.about.foundedDate}.
                   </p>
                 </div>
 
                 <div className="space-y-2.5 border-t border-[#E7F1EF] pt-5">
                   <p className="font-mono text-xs uppercase tracking-wider text-[#17595D]">
-                    Access All 6 Specialized Wings
+                    Access All {wings.length} Specialized Wings
                   </p>
                   <ul className="space-y-2 text-xs sm:text-sm text-[#232935]">
-                    {CLUB_WINGS.map((w) => (
+                    {wings.map((w) => (
                       <li key={w.code} className="flex items-start gap-2">
                         <CheckCircle2 className="h-4 w-4 text-[#17595D] shrink-0 mt-0.5" />
                         <span>
@@ -77,10 +79,10 @@ export default function JoinClubPage() {
                       <Mail className="h-4 w-4" />
                     </div>
                     <a
-                      href={`mailto:${CLUB_IDENTITY.contacts.primaryEmail}`}
+                      href={`mailto:${contacts.primaryEmail}`}
                       className="font-medium text-[#232935] hover:text-[#17595D] transition-colors break-all"
                     >
-                      {CLUB_IDENTITY.contacts.primaryEmail}
+                      {contacts.primaryEmail}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
@@ -88,17 +90,17 @@ export default function JoinClubPage() {
                       <Phone className="h-4 w-4" />
                     </div>
                     <a
-                      href={`tel:+88${CLUB_IDENTITY.contacts.officialPhone.replace(/[^\d]/g, "")}`}
+                      href={`tel:+88${contacts.officialPhone.replace(/[^\d]/g, "")}`}
                       className="font-medium text-[#232935] hover:text-[#17595D] transition-colors"
                     >
-                      {CLUB_IDENTITY.contacts.officialPhone}
+                      {contacts.officialPhone}
                     </a>
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="rounded-xl bg-[#E7F1EF] p-2 text-[#17595D]">
                       <MapPin className="h-4 w-4" />
                     </div>
-                    <span className="text-[#4A5A6A]">{CLUB_IDENTITY.contacts.location}</span>
+                    <span className="text-[#4A5A6A]">{contacts.location}</span>
                   </div>
                 </div>
               </div>
@@ -122,7 +124,7 @@ export default function JoinClubPage() {
                   <div className="mt-6 space-y-4">
                     {/* Action 1: Official Google Membership Form */}
                     <a
-                      href={JOIN_CLUB_GOOGLE_FORM_URL}
+                      href={contacts.joinFormUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#17595D]/35 bg-[#E7F1EF]/65 p-5 transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:bg-[#E7F1EF] hover:shadow-md cursor-pointer"
@@ -148,7 +150,7 @@ export default function JoinClubPage() {
 
                     {/* Action 2: Contact Through Our Facebook Page */}
                     <a
-                      href={CLUB_IDENTITY.contacts.facebookUrl}
+                      href={contacts.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-[#CDE0DD] bg-[#f7fbfa] p-5 transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:bg-[#E7F1EF]/55 hover:shadow-md cursor-pointer"

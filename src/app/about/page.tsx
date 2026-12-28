@@ -6,14 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { ScrollTimeline } from "@/components/ScrollTimeline";
 import { BrandDiamondDivider, BrandDotGrid4x4, BrandWaveCorner } from "@/components/BrandMotifs";
 import { ScrollReveal, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
-import {
-  ABOUT_GSTU_INFO,
-  CLUB_HISTORY_MILESTONES,
-  CLUB_IDENTITY,
-  CLUB_MISSION_POINTS,
-  CLUB_PRINCIPLES,
-} from "@/data/organization";
-import { FOUNDING_BODY } from "@/data/committee";
+import { getLiveCmsData } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About GSTUCC & GSTU",
@@ -21,8 +14,9 @@ export const metadata: Metadata = {
     "Explore GSTU Career Club’s story since April 19, 2017, our vision and mission, our founding members, and an overview of Gopalganj Science & Technology University (GSTU).",
 };
 
-export default function AboutPage() {
-  const timelineEntries = CLUB_HISTORY_MILESTONES.map((m) => ({
+export default async function AboutPage() {
+  const { settings, founders } = await getLiveCmsData();
+  const timelineEntries = settings.about.milestones.map((m) => ({
     id: m.id,
     date: m.date,
     badge: m.tag,
@@ -54,7 +48,7 @@ export default function AboutPage() {
                 Helping Students Build Career-Ready Futures
               </h2>
               <p className="text-base leading-relaxed text-[#4A5A6A]">
-                {CLUB_IDENTITY.aboutText}
+                {settings.about.aboutText}
               </p>
 
               <div className="rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/55 p-6">
@@ -62,7 +56,7 @@ export default function AboutPage() {
                   Our Vision (Constitution Art. 2.02)
                 </h3>
                 <p className="mt-2 font-[family-name:var(--font-eb-garamond)] text-lg italic leading-relaxed text-[#17595D]">
-                  &ldquo;To develop skilled, confident, ethical and career-ready graduates capable of contributing effectively to the professional and socio-economic development of Bangladesh.&rdquo;
+                  &ldquo;{settings.about.visionQuote}&rdquo;
                 </p>
               </div>
 
@@ -71,7 +65,7 @@ export default function AboutPage() {
                   Core Mission Objectives (Constitution Art. 2.03)
                 </h3>
                 <ul className="space-y-2.5">
-                  {CLUB_MISSION_POINTS.map((point) => (
+                  {settings.about.missionPoints.map((point) => (
                     <li key={point} className="flex items-start gap-2.5 text-sm text-[#232935]">
                       <CheckCircle2 className="h-4 w-4 text-[#17595D] mt-0.5 shrink-0" />
                       <span>{point}</span>
@@ -84,7 +78,7 @@ export default function AboutPage() {
             <ScrollReveal delay={0.08} className="min-w-0 lg:col-span-6 space-y-6">
               <div className="relative aspect-[16/11] overflow-hidden rounded-3xl border border-[#CDE0DD] shadow-lg">
                 <Image
-                  src="/images/events/club_banner_group.webp"
+                  src={settings.about.aboutPhoto || "/images/events/club_banner_group.webp"}
                   alt="GSTU Career Club members and leaders together"
                   fill
                   loading="eager"
@@ -102,7 +96,7 @@ export default function AboutPage() {
                   GSTU Career Club runs focused wings including the <strong className="text-[#232935]">School of Entrepreneurship Development</strong>, <strong className="text-[#232935]">School of Research &amp; Publications</strong>, and <strong className="text-[#232935]">School of Spoken English</strong>, alongside our Debating, Public Speaking, and Cultural &amp; Wellbeing teams.
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {CLUB_PRINCIPLES.map((p) => (
+                  {settings.about.principles.map((p) => (
                     <span
                       key={p}
                       className="rounded-lg border border-[#CDE0DD] bg-white px-3 py-1.5 font-mono text-xs font-semibold text-[#17595D]"
@@ -146,7 +140,7 @@ export default function AboutPage() {
           </ScrollReveal>
 
           <StaggerGrid className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {FOUNDING_BODY.map((founder) => (
+            {founders.map((founder) => (
               <StaggerItem key={`${founder.title}-${founder.name}`}>
                 <div className="rounded-xl border border-[#CDE0DD] bg-[#E7F1EF]/40 p-4 transition-colors hover:border-[#17595D] hover:bg-white">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#17595D]">
@@ -176,7 +170,7 @@ export default function AboutPage() {
               <div className="flex items-center gap-4">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-white p-1">
                   <Image
-                    src={ABOUT_GSTU_INFO.sealImage}
+                    src={settings.about.gstuSealImage}
                     alt="Gopalganj Science and Technology University Seal"
                     fill
                     sizes="56px"
@@ -185,16 +179,16 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h2 className="font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-white">
-                    {ABOUT_GSTU_INFO.title}
+                    {settings.about.gstuTitle}
                   </h2>
                   <p className="font-mono text-xs text-[#5EEAD4]">
-                    Established {ABOUT_GSTU_INFO.established} · {ABOUT_GSTU_INFO.campusArea} · {ABOUT_GSTU_INFO.location}
+                    Established {settings.about.gstuEstablished} · {settings.about.gstuCampusArea} · {settings.about.gstuLocation}
                   </p>
                 </div>
               </div>
 
               <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-200/90">
-                {ABOUT_GSTU_INFO.paragraphs.map((para) => (
+                {settings.about.gstuParagraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
@@ -203,7 +197,7 @@ export default function AboutPage() {
             <ScrollReveal delay={0.08} className="min-w-0 lg:col-span-6">
               <div className="relative aspect-[16/12] overflow-hidden rounded-3xl border border-[#1ECAD3]/30 shadow-2xl">
                 <Image
-                  src={ABOUT_GSTU_INFO.campusImage}
+                  src={settings.about.gstuCampusImage}
                   alt="Gopalganj Science and Technology University Campus"
                   fill
                   loading="eager"
