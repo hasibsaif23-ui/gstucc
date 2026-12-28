@@ -24,7 +24,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-[#232935] text-slate-200">
       <BrandFlowingWaveFooter topBg="#0d3d3c" />
       <BrandWaveCorner position="top-right" variant="dark" />
-      <BrandDotGrid4x4 className="bottom-12 left-6 h-12 w-12 opacity-65" variant="dark" />
+      <BrandDotGrid4x4 className="hidden lg:block bottom-14 left-4 h-10 w-10 opacity-35" variant="dark" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
