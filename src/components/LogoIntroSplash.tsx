@@ -224,18 +224,18 @@ export function LogoIntroSplash() {
       }
     };
 
-    // Timing constants tuned for snappy, cinematic web preloader (~2.45s total)
-    const RING_START = 40;
-    const RING_DURATION = 780; // 40ms -> 820ms: Clockwise tapered whip-sweep
-    const ARROW_START = 670;
-    const ARROW_DURATION = 520; // 670ms -> 1190ms: Curved bottom-left teal arrow swoop
-    const GSTU_START = 870;
-    const GSTU_DURATION = 340; // 870ms -> 1210ms: "G S T U" crisp rise
-    const CC_START = 960;
-    const CC_DURATION = 330; // 960ms -> 1290ms: "CAREER CLUB" crisp rise
-    const SHEEN_START = 1140;
-    const SHEEN_DURATION = 340; // 1140ms -> 1480ms: Glossy metallic sheen sweep
-    const STAGE2_START = 1500; // 1500ms -> 2260ms: Option A — 3D Glide & Tilt to top-left corner
+    // Timing constants tuned for instant-start, silky-smooth cinematic preloader (~2.05s total)
+    const RING_START = 0;
+    const RING_DURATION = 640; // 0ms -> 640ms: Instant clockwise tapered whip-sweep
+    const ARROW_START = 500;
+    const ARROW_DURATION = 460; // 500ms -> 960ms: Curved bottom-left teal arrow swoop
+    const GSTU_START = 680;
+    const GSTU_DURATION = 300; // 680ms -> 980ms: "G S T U" crisp rise
+    const CC_START = 760;
+    const CC_DURATION = 290; // 760ms -> 1050ms: "CAREER CLUB" crisp rise
+    const SHEEN_START = 940;
+    const SHEEN_DURATION = 300; // 940ms -> 1240ms: Glossy metallic sheen sweep
+    const STAGE2_START = 1260; // 1260ms -> 1940ms: Option A — Silky 3D Glide & Tilt to top-left corner
 
     const launchStage2Dock = () => {
       if (stage2Triggered) return;
@@ -285,8 +285,8 @@ export function LogoIntroSplash() {
             },
           ],
           {
-            duration: 760,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 680,
+            easing: "cubic-bezier(0.16, 1, 0.3, 1)",
             fill: "forwards",
           }
         );
@@ -297,17 +297,17 @@ export function LogoIntroSplash() {
             { opacity: 1, transform: "scale(1)" },
             { opacity: 0, transform: "scale(0.85)" },
           ],
-          { duration: 500, easing: "ease-out", fill: "forwards" }
+          { duration: 460, easing: "ease-out", fill: "forwards" }
         );
         activeAnims.push(fallbackOut);
       }
 
       // Dissolve pure white stage into the live GSTU Career Club homepage
       const bgFade = backdrop.animate(
-        [{ opacity: 1 }, { opacity: 0.92, offset: 0.28 }, { opacity: 0 }],
+        [{ opacity: 1 }, { opacity: 0.9, offset: 0.25 }, { opacity: 0 }],
         {
-          duration: 660,
-          delay: 110,
+          duration: 580,
+          delay: 90,
           easing: "cubic-bezier(0.4, 0, 0.2, 1)",
           fill: "forwards",
         }
@@ -320,14 +320,14 @@ export function LogoIntroSplash() {
           if (navLogoWrap) {
             navLogoWrap.style.opacity = "1";
           }
-        }, 680)
+        }, 600)
       );
 
       // Stage 3: Seamless pixel-exact crossfade handoff + complete unmount
       timers.push(
         setTimeout(() => {
           const handoff = flyingWrap.animate([{ opacity: 1 }, { opacity: 0 }], {
-            duration: 180,
+            duration: 160,
             easing: "ease-out",
             fill: "forwards",
           });
@@ -337,9 +337,9 @@ export function LogoIntroSplash() {
             setTimeout(() => {
               restoreAll();
               setDone(true);
-            }, 190)
+            }, 170)
           );
-        }, 740)
+        }, 660)
       );
     };
 
@@ -349,15 +349,15 @@ export function LogoIntroSplash() {
     const tick = (now: number) => {
       const elapsed = now - startTime;
 
-      // 1. Clockwise tapered crescent ring whip-sweep (12 o'clock -> full orbit -> resting official ring)
+      // 1. Clockwise tapered crescent ring whip-sweep (starts immediately with visible leading stroke)
       const ringT = clamp01((elapsed - RING_START) / RING_DURATION);
-      if (ringT > 0) {
+      {
         const headEase = easeOutQuart(ringT);
         // Tail lingers briefly at 12 o'clock so the crescent opens gracefully, then pulls to 3 o'clock (357.4 deg)
-        const tailEase = easeInOutCubic(clamp01((ringT - 0.1) / 0.9));
-        const headDeg = 272 + (657.6 - 272) * headEase; // 272 deg -> 297.6 deg (+360)
+        const tailEase = easeInOutCubic(clamp01((ringT - 0.08) / 0.92));
+        const headDeg = 296 + (657.6 - 296) * headEase; // 296 deg -> 297.6 deg (+360)
         const tailDeg = 270 + (357.4 - 270) * tailEase; // 270 deg -> 357.4 deg
-        const morph = smoothstep(0.55, 1.0, ringT);
+        const morph = smoothstep(0.5, 1.0, ringT);
         ringPath.setAttribute("d", buildTaperedRingPath(tailDeg, headDeg, morph));
       }
 
@@ -397,7 +397,7 @@ export function LogoIntroSplash() {
       }
 
       // 5. Soft studio halo & diagonal glossy highlight sweep across completed emblem
-      if (elapsed >= 920) {
+      if (elapsed >= 760) {
         halo.style.opacity = "1";
       }
 
@@ -411,8 +411,8 @@ export function LogoIntroSplash() {
       }
 
       // 6. Seamless handoff from vector construction -> crisp unified official WebP right before 3D flight
-      if (elapsed >= 1310) {
-        const handT = clamp01((elapsed - 1310) / 140);
+      if (elapsed >= 1090) {
+        const handT = clamp01((elapsed - 1090) / 130);
         finalLogoImg.style.opacity = handT.toFixed(3);
         svgLayer.style.opacity = (1 - handT).toFixed(3);
       }
@@ -424,6 +424,8 @@ export function LogoIntroSplash() {
       }
     };
 
+    // Draw frame 0 synchronously before first paint handoff so there is zero blank white gap
+    ringPath.setAttribute("d", buildTaperedRingPath(270, 296, 0));
     rafId = requestAnimationFrame(tick);
 
     // Failsafe cleanup so overlay can never stall even if browser tab is backgrounded

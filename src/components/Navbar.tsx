@@ -110,6 +110,36 @@ export function Navbar() {
     };
   }, []);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    setEventsOpen(false);
+    setMobileOpen(false);
+
+    if (pathname !== "/") return;
+
+    const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
+
+    if (sectionId === "home") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior });
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      setActiveSection("home");
+      return;
+    }
+
+    const target = document.getElementById(sectionId);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior, block: "start" });
+      window.history.replaceState(null, "", `/#${sectionId}`);
+      setActiveSection(sectionId);
+    }
+  };
+
   return (
     <header
       className={cn(
@@ -126,6 +156,7 @@ export function Navbar() {
           {/* Official GSTUCC Horizontal Lockup Logo + Tagline (Branding PDF p. 3 — undistorted) */}
           <Link
             href="/"
+            onClick={(e) => handleNavClick(e, "home")}
             className="flex shrink-0 items-center py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17595D] rounded-lg"
             aria-label="GSTU Career Club Home"
           >
@@ -175,10 +206,7 @@ export function Navbar() {
                       <Link
                         href={item.href}
                         aria-current={active ? "page" : undefined}
-                        onClick={() => {
-                          setActiveSection(item.sectionId);
-                          setEventsOpen(false);
-                        }}
+                        onClick={(e) => handleNavClick(e, item.sectionId)}
                         className={cn(
                           "relative whitespace-nowrap pl-2 2xl:pl-2.5 pr-1 py-2 text-[13px] 2xl:text-sm font-medium transition-colors cursor-pointer",
                           active
@@ -240,7 +268,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  onClick={() => setActiveSection(item.sectionId)}
+                  onClick={(e) => handleNavClick(e, item.sectionId)}
                   className={cn(
                     "relative whitespace-nowrap px-2 2xl:px-2.5 py-2 text-[13px] 2xl:text-sm font-medium transition-colors cursor-pointer",
                     active
@@ -325,10 +353,7 @@ export function Navbar() {
                       key={item.href}
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      onClick={() => {
-                        setActiveSection(item.sectionId);
-                        setMobileOpen(false);
-                      }}
+                      onClick={(e) => handleNavClick(e, item.sectionId)}
                       className={cn(
                         "flex min-h-[42px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
                         active

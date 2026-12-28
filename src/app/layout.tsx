@@ -163,10 +163,16 @@ export default async function RootLayout({
       className={`${lexend.variable} ${sourceSans.variable} ${ebGaramond.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/brand/gstucc_logo_intro.webp"
+          fetchPriority="high"
+        />
         <style
           dangerouslySetInnerHTML={{
             __html:
-              "html.gstucc-splash-pending,html.gstucc-splash-pending body{background:#FFFFFF!important;overflow:hidden!important}html.gstucc-splash-pending body::before{content:'';position:fixed;inset:0;z-index:9997;background:radial-gradient(circle at 50% 48%,#FFFFFF 0%,#FFFFFF 56%,#F4F8F7 100%);pointer-events:auto}html.gstucc-splash-pending body::after{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9997;background:linear-gradient(90deg,#063F38 0%,#17595D 50%,#232935 100%);pointer-events:none}",
+              "@keyframes gstucc-pre-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}html.gstucc-splash-pending,html.gstucc-splash-pending body{background:#FFFFFF!important;overflow:hidden!important}html.gstucc-splash-pending body::before{content:'';position:fixed;inset:0;z-index:9997;background:linear-gradient(90deg,#063F38 0%,#17595D 50%,#232935 100%) 0 0/100% 3px no-repeat,radial-gradient(circle at 50% 48%,#FFFFFF 0%,#FFFFFF 56%,#F4F8F7 100%);pointer-events:auto}html.gstucc-splash-pending body::after{content:'';position:fixed;left:50%;top:50%;width:104px;height:104px;margin-top:-12px;z-index:9997;border-radius:9999px;background:conic-gradient(from 0deg,transparent 0deg,transparent 215deg,#232A35 352deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5.5px));animation:gstucc-pre-spin 0.72s linear infinite;pointer-events:none}@media(min-width:640px){html.gstucc-splash-pending body::after{width:132px;height:132px;margin-top:-16px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 7.5px),#000 calc(100% - 7px))}}",
           }}
         />
         <script
