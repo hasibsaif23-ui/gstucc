@@ -89,9 +89,9 @@ export default function EventsPage() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {[
-                { id: "featured", label: `Events Showcase (${events.length})` },
-                { id: "calendar2026", label: "2026 Activity Log (31)" },
-                { id: "archive", label: `Club Milestones (${HISTORICAL_EVENTS_2017_2026.length})` },
+                { id: "featured", label: "Events Showcase" },
+                { id: "calendar2026", label: "2026 Activity Log" },
+                { id: "archive", label: "Club Milestones" },
               ].map((t) => (
                 <button
                   key={t.id}
@@ -225,15 +225,12 @@ export default function EventsPage() {
               <div className="border-b border-[#CDE0DD] bg-gradient-to-r from-[#232935] via-[#13383b] to-[#063F38] px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="font-[family-name:var(--font-lexend)] text-lg font-bold">
-                    2026 Activity Calendar (31 Documented Programs)
+                    2026 Activity Calendar
                   </h2>
                   <p className="text-xs text-[#5EEAD4]">
                     Workshops, competitions, recruitment drives, and guest talks hosted across May–October 2026.
                   </p>
                 </div>
-                <span className="font-mono text-xs rounded-full bg-white/10 border border-[#1ECAD3]/30 px-3 py-1 text-[#5EEAD4]">
-                  Showing {filtered2026.length} entries
-                </span>
               </div>
 
               <div className="divide-y divide-[#E7F1EF]">

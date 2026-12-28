@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import type { CmsEventRecord } from "@/lib/cmsTypes";
@@ -43,6 +43,31 @@ export function AdminEventsPanel({
 }) {
   const [editing, setEditing] = useState<CmsEventRecord | null>(null);
   const [saving, setSaving] = useState(false);
+  const [reorderingId, setReorderingId] = useState<string | null>(null);
+
+  const handleMove = async (index: number, direction: -1 | 1) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= events.length) return;
+    const reordered = [...events];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIdx, 0, moved);
+
+    setReorderingId(moved.id);
+    try {
+      const supabase = getSupabaseBrowserClient();
+      await Promise.all(
+        reordered.map((ev, i) =>
+          supabase.from("events").update({ sort_order: i + 1 }).eq("id", ev.id)
+        )
+      );
+      await onReload();
+      onStatus(`Moved "${moved.title}" ${direction === -1 ? "up" : "down"}.`);
+    } catch (err) {
+      onStatus(`Error reordering event: ${err instanceof Error ? err.message : "Failed"}`);
+    } finally {
+      setReorderingId(null);
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -289,7 +314,7 @@ export function AdminEventsPanel({
       )}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {events.map((ev) => (
+        {events.map((ev, idx) => (
           <div
             key={ev.id}
             className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white shadow-2xs"
@@ -301,7 +326,7 @@ export function AdminEventsPanel({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-mono text-[10px] text-[#17595D]">
-                  #{ev.sortOrder} · {ev.date}
+                  #{idx + 1} · {ev.date}
                 </p>
                 <p className="mt-0.5 font-[family-name:var(--font-lexend)] text-xs font-bold text-[#232935] line-clamp-2">
                   {ev.title}
@@ -316,23 +341,47 @@ export function AdminEventsPanel({
                 </div>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 border-t border-[#E7F1EF] bg-[#f8fbfa] px-3 py-2">
-              <button
-                type="button"
-                onClick={() => setEditing(ev)}
-                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#17595D] hover:bg-[#E7F1EF] cursor-pointer"
-              >
-                <Edit2 className="h-3 w-3" />
-                <span>Edit</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDelete(ev.id, ev.title)}
-                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
-              >
-                <Trash2 className="h-3 w-3" />
-                <span>Delete</span>
-              </button>
+            <div className="flex items-center justify-between gap-1.5 border-t border-[#E7F1EF] bg-[#f8fbfa] px-3 py-2">
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={idx === 0 || reorderingId !== null}
+                  onClick={() => void handleMove(idx, -1)}
+                  title="Move Up"
+                  aria-label={`Move ${ev.title} up`}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                >
+                  <ArrowUp className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  disabled={idx === events.length - 1 || reorderingId !== null}
+                  onClick={() => void handleMove(idx, 1)}
+                  title="Move Down"
+                  aria-label={`Move ${ev.title} down`}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                >
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setEditing(ev)}
+                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#17595D] hover:bg-[#E7F1EF] cursor-pointer"
+                >
+                  <Edit2 className="h-3 w-3" />
+                  <span>Edit</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleDelete(ev.id, ev.title)}
+                  className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
+                >
+                  <Trash2 className="h-3 w-3" />
+                  <span>Delete</span>
+                </button>
+              </div>
             </div>
           </div>
         ))}

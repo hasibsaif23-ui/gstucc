@@ -13,6 +13,7 @@ import {
   FOUNDING_BODY,
   PAST_LEADERS,
 } from "@/data/committee";
+import { DEFAULT_DIRECTORY_MEMBERS } from "@/data/previousCommittees";
 import { FEATURED_EVENTS, PROGRAMS_2026_CALENDAR } from "@/data/events";
 import { CLUB_NOTICES } from "@/data/notices";
 import { ROADMAP_TIMELINE, STRATEGIC_PILLARS } from "@/data/roadmap";
@@ -301,6 +302,35 @@ export function answerClubQuestion(
     };
   }
 
+  const matchedPastMembers = DEFAULT_DIRECTORY_MEMBERS.filter((m) => {
+    if (m.memberType !== "previous_committee") return false;
+    const fullLower = m.name.toLowerCase();
+    if (q.includes(fullLower)) return true;
+    const tokens = fullLower
+      .split(/\s+/)
+      .filter((t) => t.length >= 4 && !["islam", "rahman", "hasan", "ahmed", "khan", "akter", "khatun", "hossain"].includes(t));
+    return tokens.length > 0 && tokens.some((tok) => queryWords.includes(tok));
+  }).slice(0, 4);
+
+  if (matchedPastMembers.length > 0) {
+    return {
+      topic: "committee",
+      text:
+        `Found in our Previous Executive Committees archive:\n\n` +
+        matchedPastMembers
+          .map(
+            (m) =>
+              `• ${m.name} — ${m.position} (${m.committeeTerm}${m.department ? `, ${m.department}` : ""})`
+          )
+          .join("\n"),
+      links: [
+        { label: "Find Membership on Homepage", href: "/#find-membership" },
+        { label: "View Previous Committees", href: "/committee#previous-committees" },
+      ],
+      followUps: ["Current Executive Board", "Find a club member"],
+    };
+  }
+
   // 5. Join / Membership / Form / Recruitment / Eligibility (English + Banglish + Bangla)
   if (
     /(join|member|membership|apply|registration|form|recruit|\bgm\b|viva|eligibility|freshers can|first year|1st year|kivabe join|সদস্য|ভর্তি|যোগ দিতে|জয়েন)/.test(q) &&
@@ -404,9 +434,9 @@ export function answerClubQuestion(
     return {
       topic: "committee",
       text:
-        "You can look up any current committee member, previous committee member (2017–2025), or faculty advisor using our Find Membership directory on the Committee page.\n\nJust enter a Name, Club ID, Department (like MKT, AIS, FE, IR, CSE), Faculty, Session, or Committee Term.",
+        "You can look up any current committee member, previous committee member (2017–2025), or faculty advisor right on the Homepage (just below the Executive Board section) or on the Committee page.\n\nEnter a Name, Club ID, Department (MKT, AIS, FE, IR, CSE, etc.), Faculty, Session, or Designation—and click any matching card to view their Name, Designation, and Committee Year / Session popup.",
       links: [
-        { label: "Open Find Membership", href: "/committee#find-membership" },
+        { label: "Find Membership on Homepage", href: "/#find-membership" },
         { label: "View Previous Committees", href: "/committee#previous-committees" },
       ],
       followUps: ["Current Executive Board", "How do I join?"],
@@ -568,15 +598,15 @@ export function answerClubQuestion(
       }
     }
 
-    const latestFour = FEATURED_EVENTS.slice(0, 4)
+    const latestFive = FEATURED_EVENTS.slice(0, 5)
       .map((e) => `• ${e.title} (${e.date})`)
       .join("\n");
     return {
       topic: "events",
       text:
-        `Since 2017, GSTU Career Club has hosted 500+ programs—including ${PROGRAMS_2026_CALENDAR.length} documented programs in 2026 alone. Recent highlights include:\n\n` +
-        `${latestFour}\n\n` +
-        "You can search by keyword or filter by category on our Events page.",
+        `Since 2017, GSTU Career Club has hosted 500+ programs—including workshops, corporate talks, job fairs, and competitions. Recent highlights include:\n\n` +
+        `${latestFive}\n\n` +
+        "Click any event photo on the website to open its full details popup, or search by keyword on our Events page.",
       links: [
         { label: "Browse All Events", href: "/events" },
         { label: "Upcoming 2026–27 Roadmap", href: "/initiatives" },

@@ -2,13 +2,17 @@
 
 import React, { useMemo, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
   Edit2,
   FileSpreadsheet,
+  FileText,
   Loader2,
   Plus,
   Save,
   Search,
   Trash2,
+  Upload,
   Users,
   X,
 } from "lucide-react";
@@ -62,11 +66,80 @@ export function AdminCommitteesPanel({
   const [memberCommitteeFilter, setMemberCommitteeFilter] = useState("all");
   const [saving, setSaving] = useState(false);
 
-  // Bulk upload state
+  // Bulk & PDF upload state
   const [bulkCommitteeId, setBulkCommitteeId] = useState<string>(committees[0]?.id || "");
   const [bulkMemberType, setBulkMemberType] =
     useState<DirectoryMember["memberType"]>("previous_committee");
   const [bulkText, setBulkText] = useState("");
+  const [pdfExtracting, setPdfExtracting] = useState(false);
+  const [pdfMessage, setPdfMessage] = useState<string | null>(null);
+  const [reorderingId, setReorderingId] = useState<string | null>(null);
+
+  const handleMoveCommittee = async (index: number, direction: -1 | 1) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= committees.length) return;
+    const reordered = [...committees];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIdx, 0, moved);
+
+    setReorderingId(moved.id);
+    try {
+      const supabase = getSupabaseBrowserClient();
+      await Promise.all(
+        reordered.map((c, i) =>
+          supabase.from("committees").update({ sort_order: i + 1 }).eq("id", c.id)
+        )
+      );
+      await onReload();
+      onStatus(`Moved "${moved.title}" ${direction === -1 ? "up" : "down"}.`);
+    } catch (err) {
+      onStatus(`Error reordering committee: ${err instanceof Error ? err.message : "Failed"}`);
+    } finally {
+      setReorderingId(null);
+    }
+  };
+
+  const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPdfExtracting(true);
+    setPdfMessage(null);
+    try {
+      const supabase = getSupabaseBrowserClient();
+      const { data } = await supabase.auth.getSession();
+      const token = data.session?.access_token;
+      if (!token) throw new Error("Please sign in again.");
+
+      const fd = new FormData();
+      fd.append("file", file);
+
+      const res = await fetch("/api/admin/parse-committee-pdf", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: fd,
+      });
+      const json = (await res.json()) as {
+        count?: number;
+        formattedText?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        throw new Error(json.error || "Could not extract names from PDF.");
+      }
+      if (!json.formattedText) {
+        setPdfMessage("No structured committee rows were detected in this PDF. You can paste names manually below.");
+        return;
+      }
+      setBulkText((prev) => (prev.trim() ? `${prev.trim()}\n${json.formattedText}` : json.formattedText || ""));
+      setPdfMessage(`Extracted ${json.count ?? 0} member rows from "${file.name}". Review below and click "Import All Rows Now".`);
+      onStatus(`Extracted ${json.count ?? 0} names from PDF.`);
+    } catch (err) {
+      setPdfMessage(err instanceof Error ? err.message : "PDF extraction failed.");
+    } finally {
+      setPdfExtracting(false);
+      e.target.value = "";
+    }
+  };
 
   const filteredMembers = useMemo(() => {
     const q = memberFilter.trim().toLowerCase();
@@ -248,7 +321,7 @@ export function AdminCommitteesPanel({
           {[
             { id: "committees", label: `Committees (${committees.length})` },
             { id: "members", label: `All Members (${members.length})` },
-            { id: "bulk", label: "Bulk Upload Roster" },
+            { id: "bulk", label: "PDF / Bulk Import" },
           ].map((t) => (
             <button
               key={t.id}
@@ -405,7 +478,7 @@ export function AdminCommitteesPanel({
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {committees.map((c) => {
+            {committees.map((c, idx) => {
               const count = members.filter((m) => m.committeeId === c.id).length;
               return (
                 <div
@@ -431,23 +504,47 @@ export function AdminCommitteesPanel({
                       {c.padImageUrl ? " · Official Pad Attached" : ""}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-[#E7F1EF] pt-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setEditingCommittee(c)}
-                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#17595D] hover:bg-[#E7F1EF] cursor-pointer"
-                    >
-                      <Edit2 className="h-3 w-3" />
-                      <span>Edit</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleDeleteCommittee(c)}
-                      className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                      <span>Delete</span>
-                    </button>
+                  <div className="mt-3 flex items-center justify-between gap-1.5 border-t border-[#E7F1EF] pt-2.5">
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        disabled={idx === 0 || reorderingId !== null}
+                        onClick={() => void handleMoveCommittee(idx, -1)}
+                        title="Move Up"
+                        aria-label={`Move ${c.title} up`}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === committees.length - 1 || reorderingId !== null}
+                        onClick={() => void handleMoveCommittee(idx, 1)}
+                        title="Move Down"
+                        aria-label={`Move ${c.title} down`}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setEditingCommittee(c)}
+                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-[#17595D] hover:bg-[#E7F1EF] cursor-pointer"
+                      >
+                        <Edit2 className="h-3 w-3" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleDeleteCommittee(c)}
+                        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 cursor-pointer"
+                      >
+                        <Trash2 className="h-3 w-3" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -713,20 +810,61 @@ export function AdminCommitteesPanel({
         </div>
       )}
 
-      {/* SUBTAB 3: BULK ROSTER UPLOAD */}
+      {/* SUBTAB 3: PDF EXTRACTOR + BULK ROSTER UPLOAD */}
       {subTab === "bulk" && (
         <form
           onSubmit={handleBulkUpload}
-          className="rounded-2xl border border-[#CDE0DD] bg-white p-5 space-y-4"
+          className="rounded-2xl border border-[#CDE0DD] bg-white p-5 space-y-5"
         >
+          {/* PDF Auto-Extractor Card */}
+          <div className="rounded-2xl border border-[#17595D]/35 bg-[#E7F1EF]/55 p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <div className="rounded-xl bg-[#17595D] p-2 text-white shrink-0">
+                  <FileText className="h-4 w-4" />
+                </div>
+                <div>
+                  <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935]">
+                    Upload Committee List PDF (Auto-Extract Names &amp; Designations)
+                  </h3>
+                  <p className="text-xs text-[#4A5A6A]">
+                    Upload any text-based committee PDF — we automatically extract every Name, Designation, Department &amp; Session into the editable box below.
+                  </p>
+                </div>
+              </div>
+
+              <label className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#063F38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#17595D] transition-colors cursor-pointer shrink-0">
+                {pdfExtracting ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                <span>{pdfExtracting ? "Extracting PDF..." : "Upload Committee PDF"}</span>
+                <input
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  disabled={pdfExtracting}
+                  onChange={(e) => void handlePdfUpload(e)}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            {pdfMessage && (
+              <p className="rounded-xl border border-[#CDE0DD] bg-white px-3 py-2 text-xs font-medium text-[#063F38]">
+                {pdfMessage}
+              </p>
+            )}
+          </div>
+
           <div className="flex items-center gap-2 text-[#17595D]">
             <FileSpreadsheet className="h-5 w-5" />
             <h3 className="font-[family-name:var(--font-lexend)] text-base font-bold text-[#232935]">
-              Bulk Upload Previous Committee or Member List
+              Review Extracted List or Paste Manually
             </h3>
           </div>
           <p className="text-xs text-[#4A5A6A]">
-            Paste one member per line using <code className="rounded bg-[#E7F1EF] px-1.5 py-0.5">|</code> or commas:
+            One member per line using <code className="rounded bg-[#E7F1EF] px-1.5 py-0.5">|</code> or commas:
             <br />
             <code className="font-mono text-[11px] text-[#17595D]">
               Name | Position | Department | Session | Club ID | Faculty

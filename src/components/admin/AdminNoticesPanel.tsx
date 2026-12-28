@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { ClubNoticeItem, NoticeGroup, NoticeSection } from "@/data/notices";
 
@@ -45,6 +45,31 @@ export function AdminNoticesPanel({
 }) {
   const [editing, setEditing] = useState<ClubNoticeItem | null>(null);
   const [saving, setSaving] = useState(false);
+  const [reorderingId, setReorderingId] = useState<string | null>(null);
+
+  const handleMove = async (index: number, direction: -1 | 1) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= notices.length) return;
+    const reordered = [...notices];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIdx, 0, moved);
+
+    setReorderingId(moved.id);
+    try {
+      const supabase = getSupabaseBrowserClient();
+      await Promise.all(
+        reordered.map((n, i) =>
+          supabase.from("notices").update({ sort_order: i + 1 }).eq("id", n.id)
+        )
+      );
+      await onReload();
+      onStatus(`Moved "${moved.title}" ${direction === -1 ? "up" : "down"}.`);
+    } catch (err) {
+      onStatus(`Error reordering notice: ${err instanceof Error ? err.message : "Failed"}`);
+    } finally {
+      setReorderingId(null);
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -273,7 +298,7 @@ export function AdminNoticesPanel({
       )}
 
       <div className="overflow-hidden rounded-2xl border border-[#CDE0DD] bg-white divide-y divide-[#E7F1EF]">
-        {notices.map((n) => (
+        {notices.map((n, idx) => (
           <div
             key={n.id}
             className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -291,6 +316,26 @@ export function AdminNoticesPanel({
               </p>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={idx === 0 || reorderingId !== null}
+                onClick={() => void handleMove(idx, -1)}
+                title="Move Up"
+                aria-label={`Move ${n.title} up`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={idx === notices.length - 1 || reorderingId !== null}
+                onClick={() => void handleMove(idx, 1)}
+                title="Move Down"
+                aria-label={`Move ${n.title} down`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ArrowDown className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={() => setEditing(n)}

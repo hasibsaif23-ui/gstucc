@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Award, Building2, Calendar, GraduationCap, Hash, Search, User, Users, X } from "lucide-react";
+import { Award, Building2, Calendar, GraduationCap, Hash, RotateCcw, Search, User, Users, X } from "lucide-react";
 import type { CommitteeRecord, DirectoryMember } from "@/lib/cmsTypes";
 import { cn } from "@/lib/utils";
 
@@ -12,9 +12,11 @@ const emptySubscribe = () => () => {};
 export function FindMembershipSection({
   members,
   committees,
+  showTermFilters = true,
 }: {
   members: DirectoryMember[];
   committees: CommitteeRecord[];
+  showTermFilters?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -147,46 +149,48 @@ export function FindMembershipSection({
           </button>
         </form>
 
-        {/* Term Quick-Filter Pills (Current + All Previous Committees) */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedTerm("all");
-              setHasSearched(true);
-            }}
-            className={cn(
-              "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-              selectedTerm === "all" && showResultsGrid
-                ? "bg-[#232935] text-white"
-                : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
-            )}
-          >
-            All Members ({members.length})
-          </button>
-          {termOptions.map((term) => {
-            const count = members.filter((m) => m.committeeTerm === term).length;
-            const active = selectedTerm === term;
-            return (
-              <button
-                key={term}
-                type="button"
-                onClick={() => {
-                  setSelectedTerm(term);
-                  setHasSearched(true);
-                }}
-                className={cn(
-                  "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
-                  active
-                    ? "bg-[#17595D] text-white shadow-xs"
-                    : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
-                )}
-              >
-                {term} ({count})
-              </button>
-            );
-          })}
-        </div>
+        {/* Term Quick-Filter Pills (Shown on /committee; hidden on Homepage for ultra-clean search) */}
+        {showTermFilters && (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedTerm("all");
+                setHasSearched(true);
+              }}
+              className={cn(
+                "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                selectedTerm === "all" && showResultsGrid
+                  ? "bg-[#232935] text-white"
+                  : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
+              )}
+            >
+              All Members ({members.length})
+            </button>
+            {termOptions.map((term) => {
+              const count = members.filter((m) => m.committeeTerm === term).length;
+              const active = selectedTerm === term;
+              return (
+                <button
+                  key={term}
+                  type="button"
+                  onClick={() => {
+                    setSelectedTerm(term);
+                    setHasSearched(true);
+                  }}
+                  className={cn(
+                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                    active
+                      ? "bg-[#17595D] text-white shadow-xs"
+                      : "border border-[#CDE0DD] bg-white text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
+                  )}
+                >
+                  {term} ({count})
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Search Results Panel */}
         {showResultsGrid && (
@@ -197,7 +201,7 @@ export function FindMembershipSection({
                 {results.length === 1 ? "" : "s"}
                 {effectiveQuery ? ` matching "${inputValue || appliedQuery}"` : ""}
               </span>
-              {(effectiveQuery || selectedTerm !== "all") && (
+              {(effectiveQuery || selectedTerm !== "all" || hasSearched) && (
                 <button
                   type="button"
                   onClick={() => {
@@ -206,9 +210,10 @@ export function FindMembershipSection({
                     setSelectedTerm("all");
                     setHasSearched(false);
                   }}
-                  className="font-semibold text-[#17595D] hover:underline cursor-pointer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-[#17595D]/40 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#17595D] shadow-2xs transition-colors hover:bg-[#17595D] hover:text-white cursor-pointer"
                 >
-                  Reset Search
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset Search</span>
                 </button>
               )}
             </div>

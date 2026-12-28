@@ -446,19 +446,16 @@ export function LogoIntroSplash() {
   if (!initialIsHome || done) return null;
 
   return (
-    <div
-      id="gstucc-logo-intro"
-      role="presentation"
-      aria-hidden="true"
-      className={`fixed inset-0 z-[95] select-none ${
-        releasing ? "pointer-events-none" : "pointer-events-auto"
-      }`}
-      style={{ perspective: "1100px", transformStyle: "preserve-3d" }}
-    >
-      {/* Pure White Studio Backdrop matching Reference Video */}
+    <>
+      {/* Plain 2D Fixed Pure-White Studio Backdrop at z-[94] (Paints at frame 0 above Navbar/Chatbot — zero mint/navbar flash) */}
       <div
         ref={backdropRef}
-        className="absolute inset-0 flex items-center justify-center"
+        id="gstucc-logo-intro"
+        role="presentation"
+        aria-hidden="true"
+        className={`fixed inset-0 z-[94] flex items-center justify-center bg-white select-none ${
+          releasing ? "pointer-events-none" : "pointer-events-auto"
+        }`}
         style={{
           background:
             "radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FFFFFF 56%, #F4F8F7 100%)",
@@ -481,12 +478,19 @@ export function LogoIntroSplash() {
         />
       </div>
 
-      {/* 3D Flying Official GSTUCC Logo Stage (Procedural Generation -> 3D Glide & Tilt Corner Dock) */}
+      {/* Dedicated 3D Perspective Flying Stage at z-[96] */}
       <div
-        ref={flyingWrapRef}
-        className="pointer-events-none absolute left-1/2 top-1/2 -ml-[72px] -mt-[72px] h-[144px] w-[144px] sm:-ml-[92px] sm:-mt-[92px] sm:h-[184px] sm:w-[184px] overflow-visible"
-        style={{ transformStyle: "preserve-3d", willChange: "transform, opacity" }}
+        role="presentation"
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-[96] select-none"
+        style={{ perspective: "1100px", transformStyle: "preserve-3d" }}
       >
+        {/* 3D Flying Official GSTUCC Logo Stage (Procedural Generation -> 3D Glide & Tilt Corner Dock) */}
+        <div
+          ref={flyingWrapRef}
+          className="pointer-events-none absolute left-1/2 top-1/2 -ml-[72px] -mt-[72px] h-[144px] w-[144px] sm:-ml-[92px] sm:-mt-[92px] sm:h-[184px] sm:w-[184px] overflow-visible"
+          style={{ transformStyle: "preserve-3d", willChange: "transform, opacity" }}
+        >
         {/* Procedural Vector Generation Layer (Stage 1: Video-Matched Reveal) */}
         <svg
           ref={svgLayerRef}
@@ -597,7 +601,8 @@ export function LogoIntroSplash() {
           className="absolute inset-0 h-full w-full object-contain"
           style={{ opacity: 0 }}
         />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

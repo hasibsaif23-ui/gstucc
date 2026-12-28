@@ -382,7 +382,11 @@ export default async function HomePage() {
       </section>
 
       {/* 6b. FIND MEMBERSHIP — DIRECTLY BELOW EXECUTIVE TEAM SECTION */}
-      <FindMembershipSection members={members} committees={committees} />
+      <FindMembershipSection
+        members={members}
+        committees={committees}
+        showTermFilters={false}
+      />
 
       {/* 7. WINGS — HOW GSTU CAREER CLUB BUILDS LEADERS THROUGH SIX WINGS */}
       <HowWeBuildLeadersWings />

@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   ExternalLink,
+  KeyRound,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -23,6 +24,7 @@ import { AdminBlogsPanel } from "@/components/admin/AdminBlogsPanel";
 import { AdminNoticesPanel } from "@/components/admin/AdminNoticesPanel";
 import { AdminCommitteesPanel } from "@/components/admin/AdminCommitteesPanel";
 import { AdminSiteSectionsPanel } from "@/components/admin/AdminSiteSectionsPanel";
+import { AdminPasswordPanel } from "@/components/admin/AdminPasswordPanel";
 import type {
   BlogPost,
   CmsEventRecord,
@@ -33,7 +35,7 @@ import type {
 import type { ClubNoticeItem } from "@/data/notices";
 import { cn } from "@/lib/utils";
 
-type AdminNav = "overview" | "events" | "blogs" | "notices" | "committees" | "sections";
+type AdminNav = "overview" | "events" | "blogs" | "notices" | "committees" | "sections" | "password";
 
 export default function AdminDashboardPage() {
   const cmsFallback = useCms();
@@ -73,7 +75,7 @@ export default function AdminDashboardPage() {
         const supabase = getSupabaseBrowserClient();
         const [evRes, blRes, noRes, coRes, meRes, seRes, adRes] = await Promise.all([
           supabase.from("events").select("*").order("sort_order", { ascending: true }),
-          supabase.from("blogs").select("*").order("published_at", { ascending: false }),
+          supabase.from("blogs").select("*").order("sort_order", { ascending: true }).order("published_at", { ascending: false }),
           supabase.from("notices").select("*").order("sort_order", { ascending: true }),
           supabase.from("committees").select("*").order("is_current", { ascending: false }).order("sort_order", { ascending: true }),
           supabase.from("members").select("*").order("sort_order", { ascending: true }),
@@ -253,6 +255,7 @@ export default function AdminDashboardPage() {
     { id: "notices", label: "Notice Board", icon: Bell },
     { id: "committees", label: "Committees & Members", icon: Users },
     { id: "sections", label: "All Sections & Settings", icon: Sliders },
+    { id: "password", label: "Change Password", icon: KeyRound },
   ];
 
   return (
@@ -430,6 +433,13 @@ export default function AdminDashboardPage() {
                 initialSettings={settings}
                 adminEmails={adminEmails}
                 onReload={() => loadLiveAdminData(true)}
+                onStatus={showStatus}
+              />
+            )}
+
+            {activeNav === "password" && (
+              <AdminPasswordPanel
+                adminEmail={adminEmail}
                 onStatus={showStatus}
               />
             )}

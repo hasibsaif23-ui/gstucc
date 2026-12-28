@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Edit2, Loader2, Plus, Save, Trash2, X } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { ImageUploadField } from "@/components/admin/ImageUploadField";
 import type { BlogPost } from "@/lib/cmsTypes";
@@ -32,6 +32,31 @@ export function AdminBlogsPanel({
 }) {
   const [editing, setEditing] = useState<BlogPost | null>(null);
   const [saving, setSaving] = useState(false);
+  const [reorderingSlug, setReorderingSlug] = useState<string | null>(null);
+
+  const handleMove = async (index: number, direction: -1 | 1) => {
+    const targetIdx = index + direction;
+    if (targetIdx < 0 || targetIdx >= blogs.length) return;
+    const reordered = [...blogs];
+    const [moved] = reordered.splice(index, 1);
+    reordered.splice(targetIdx, 0, moved);
+
+    setReorderingSlug(moved.slug);
+    try {
+      const supabase = getSupabaseBrowserClient();
+      await Promise.all(
+        reordered.map((b, i) =>
+          supabase.from("blogs").update({ sort_order: i + 1 }).eq("slug", b.slug)
+        )
+      );
+      await onReload();
+      onStatus(`Moved "${moved.title}" ${direction === -1 ? "up" : "down"}.`);
+    } catch (err) {
+      onStatus(`Error reordering blog: ${err instanceof Error ? err.message : "Failed"}`);
+    } finally {
+      setReorderingSlug(null);
+    }
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -250,7 +275,7 @@ export function AdminBlogsPanel({
       )}
 
       <div className="space-y-3">
-        {blogs.map((post) => (
+        {blogs.map((post, idx) => (
           <div
             key={post.slug}
             className="flex flex-col gap-3 rounded-2xl border border-[#CDE0DD] bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
@@ -281,6 +306,26 @@ export function AdminBlogsPanel({
               </div>
             </div>
             <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                disabled={idx === 0 || reorderingSlug !== null}
+                onClick={() => void handleMove(idx, -1)}
+                title="Move Up"
+                aria-label={`Move ${post.title} up`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ArrowUp className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                disabled={idx === blogs.length - 1 || reorderingSlug !== null}
+                onClick={() => void handleMove(idx, 1)}
+                title="Move Down"
+                aria-label={`Move ${post.title} down`}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#CDE0DD] bg-[#f8fbfa] text-[#232935] hover:border-[#17595D] hover:bg-[#E7F1EF] hover:text-[#17595D] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              >
+                <ArrowDown className="h-3.5 w-3.5" />
+              </button>
               <button
                 type="button"
                 onClick={() => setEditing(post)}
