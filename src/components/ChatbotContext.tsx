@@ -40,7 +40,6 @@ const ChatbotContext = createContext<ChatbotContextValue | null>(null);
 
 const QUICK_PROMPTS = [
   "How do I join GSTU Career Club?",
-  "Who is the President & GS?",
   "What are the 6 wings?",
   "Upcoming events & Job Fair?",
   "Official contact info",

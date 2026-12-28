@@ -447,16 +447,20 @@ export function LogoIntroSplash() {
 
   return (
     <>
-      {/* Plain 2D Fixed Pure-White Studio Backdrop at z-[94] (Paints at frame 0 above Navbar/Chatbot — zero mint/navbar flash) */}
+      {/* Plain 2D Fixed Pure-White Studio Backdrop at z-[9998] with inline critical layout so frame 0 is 100% white before CSS/hydration */}
       <div
         ref={backdropRef}
         id="gstucc-logo-intro"
         role="presentation"
         aria-hidden="true"
-        className={`fixed inset-0 z-[94] flex items-center justify-center bg-white select-none ${
+        className={`fixed inset-0 z-[9998] flex items-center justify-center bg-white select-none ${
           releasing ? "pointer-events-none" : "pointer-events-auto"
         }`}
         style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 9998,
+          backgroundColor: "#FFFFFF",
           background:
             "radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FFFFFF 56%, #F4F8F7 100%)",
         }}
@@ -478,12 +482,18 @@ export function LogoIntroSplash() {
         />
       </div>
 
-      {/* Dedicated 3D Perspective Flying Stage at z-[96] */}
+      {/* Dedicated 3D Perspective Flying Stage at z-[9999] */}
       <div
         role="presentation"
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[96] select-none"
-        style={{ perspective: "1100px", transformStyle: "preserve-3d" }}
+        className="pointer-events-none fixed inset-0 z-[9999] select-none"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 9999,
+          perspective: "1100px",
+          transformStyle: "preserve-3d",
+        }}
       >
         {/* 3D Flying Official GSTUCC Logo Stage (Procedural Generation -> 3D Glide & Tilt Corner Dock) */}
         <div

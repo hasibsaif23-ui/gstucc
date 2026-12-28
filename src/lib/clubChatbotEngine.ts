@@ -204,7 +204,7 @@ export function answerClubQuestion(
         { label: "Join the Club", href: "/join" },
         { label: "Explore Events", href: "/events" },
       ],
-      followUps: ["How do I join?", "Who is the President & GS?", "What are the 6 wings?"],
+      followUps: ["How do I join?", "What are the 6 wings?", "Upcoming Job Fair"],
     };
   }
 
@@ -283,7 +283,7 @@ export function answerClubQuestion(
           ? `Here's what we have in the 2025–26 Executive Committee roster:\n\n${lines[0]}`
           : `I found ${matchedEC.length} matching members in our 2025–26 Executive Committee:\n\n${lines.join("\n")}`,
       links: [{ label: "View Full Committee Roster", href: "/committee" }],
-      followUps: ["Who is the President & GS?", "Who are the Advisors?"],
+      followUps: ["Who are the Advisors?", "Find a club member"],
     };
   }
 
@@ -412,7 +412,7 @@ export function answerClubQuestion(
               )
               .join("\n"),
           links: [{ label: "Browse Full 38-Member Roster", href: "/committee" }],
-          followUps: ["Who is the President & GS?", "Tell me more"],
+          followUps: ["Tell me more", "Find a club member"],
         };
       }
     }

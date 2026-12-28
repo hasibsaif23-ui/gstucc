@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getSupabaseServerPublicClient } from "@/lib/supabase/server";
 import type {
   BlogPost,
@@ -141,7 +142,7 @@ export function getDefaultCmsEvents(): CmsEventRecord[] {
   }));
 }
 
-export async function getLiveCmsData(): Promise<CmsBundle> {
+export const getLiveCmsData = cache(async (): Promise<CmsBundle> => {
   const defaultSettings = getDefaultSiteSettings();
   const defaultEvents = getDefaultCmsEvents();
 
@@ -350,4 +351,4 @@ export async function getLiveCmsData(): Promise<CmsBundle> {
       founders: FOUNDING_BODY,
     };
   }
-}
+});
