@@ -156,7 +156,14 @@ export function LogoIntroSplash() {
   const finalLogoImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    if (!initialIsHome) return;
+    const clearPrePaintCurtain = () => {
+      document.documentElement.classList.remove("gstucc-splash-pending");
+    };
+
+    if (!initialIsHome) {
+      clearPrePaintCurtain();
+      return;
+    }
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -189,11 +196,15 @@ export function LogoIntroSplash() {
       !finalLogoImg ||
       typeof flyingWrap.animate !== "function"
     ) {
+      clearPrePaintCurtain();
       if (backdrop) backdrop.style.display = "none";
       if (flyingWrap) flyingWrap.style.display = "none";
       const immediateTimer = setTimeout(() => setDone(true), 0);
       return () => clearTimeout(immediateTimer);
     }
+
+    // #gstucc-logo-intro (z-[9998]) is now mounted and painted on top; hand off seamlessly from pre-paint curtain (z-[9997])
+    clearPrePaintCurtain();
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -205,6 +216,7 @@ export function LogoIntroSplash() {
     let stage2Triggered = false;
 
     const restoreAll = () => {
+      clearPrePaintCurtain();
       document.body.style.overflow = previousOverflow;
       if (navLogoWrap) {
         navLogoWrap.style.opacity = "";

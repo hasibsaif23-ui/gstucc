@@ -159,8 +159,23 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${lexend.variable} ${sourceSans.variable} ${ebGaramond.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              "html.gstucc-splash-pending,html.gstucc-splash-pending body{background:#FFFFFF!important;overflow:hidden!important}html.gstucc-splash-pending body::before{content:'';position:fixed;inset:0;z-index:9997;background:radial-gradient(circle at 50% 48%,#FFFFFF 0%,#FFFFFF 56%,#F4F8F7 100%);pointer-events:auto}html.gstucc-splash-pending body::after{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9997;background:linear-gradient(90deg,#063F38 0%,#17595D 50%,#232935 100%);pointer-events:none}",
+          }}
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{if(window.location.pathname==='/'&&!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('gstucc-splash-pending');window.setTimeout(function(){document.documentElement.classList.remove('gstucc-splash-pending');},3800);}}catch(e){}})();",
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-[#f6f9f9] text-[#09121a] selection:bg-[#0f5c61] selection:text-white">
         <script
           type="application/ld+json"
