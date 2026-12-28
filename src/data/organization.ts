@@ -128,7 +128,7 @@ export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.01",
     name: "School of Entrepreneurship Development",
-    sourceLabel: "Constitution Art. 4.04A · Flagship School",
+    sourceLabel: "Flagship School · Venture & Pitch",
     status: "Active Wing",
     focus: "Startup ideas, pitch coaching, business case solving, and campus entrepreneurship fairs.",
     highlights: ["GSTU Entrepreneurship Fair 2026", "Future Founder Challenge", "Reformer 1.0 Business Case"],
@@ -136,7 +136,7 @@ export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.02",
     name: "School of Spoken English & Communication",
-    sourceLabel: "Constitution Art. 4.04B · Flagship School",
+    sourceLabel: "Flagship School · Fluency & IELTS",
     status: "Active Weekly",
     focus: "Outdoor campus practice circles, weekly online speaking sessions, and IELTS preparation.",
     highlights: ["Weekly Spoken English Sessions", "Communication Dev Programme 3.0", "FT IELTS Lab Partner"],
@@ -152,7 +152,7 @@ export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.04",
     name: "Debating & Public Speaking Wing",
-    sourceLabel: "Constitution Art. 4.04C",
+    sourceLabel: "Public Speaking & Debate",
     status: "Active Wing",
     focus: "Parliamentary debate training, structured argumentation, stage confidence, and presentation contests.",
     highlights: ["Parliamentary Debate Series (Dec 2026)", "Freshers’ Presentation Competition 2.0 & 3.0", "Mother Language Speech Contest"],
@@ -160,7 +160,7 @@ export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.05",
     name: "Cultural, Mental Wellbeing & Creative Wing",
-    sourceLabel: "Constitution Art. 4.04D",
+    sourceLabel: "Student Life & Wellbeing",
     status: "Student Life",
     focus: "Supporting student mental health, campus adjustment, creative expression, and peer community.",
     highlights: ["Mindscape w/ Asshash Health (Dec 2026)", "Adapting & Wellbeing Sessions", "Cultural Poetry Gatherings"],
@@ -168,7 +168,7 @@ export const CLUB_WINGS: WingInfo[] = [
   {
     code: "W.06",
     name: "Foreign Affairs & Corporate Relations",
-    sourceLabel: "Constitution Art. 4.04E · External Relations",
+    sourceLabel: "External Relations & Global Reach",
     status: "External Reach",
     focus: "Building inter-university club ties, study-abroad fairs, hiring sessions, and alumni mentoring.",
     highlights: ["Industry-Academia Conference 2026", "World Study Opportunities Fair", "PRAN-RFL, Dabur & Urmi Sessions"],

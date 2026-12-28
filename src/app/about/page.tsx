@@ -53,7 +53,7 @@ export default async function AboutPage() {
 
               <div className="rounded-2xl border border-[#CDE0DD] bg-[#E7F1EF]/55 p-6">
                 <h3 className="font-[family-name:var(--font-lexend)] text-lg font-bold text-[#232935]">
-                  Our Vision (Constitution Art. 2.02)
+                  Our Vision
                 </h3>
                 <p className="mt-2 font-[family-name:var(--font-eb-garamond)] text-lg italic leading-relaxed text-[#17595D]">
                   &ldquo;{settings.about.visionQuote}&rdquo;
@@ -62,7 +62,7 @@ export default async function AboutPage() {
 
               <div>
                 <h3 className="font-[family-name:var(--font-lexend)] text-lg font-bold text-[#232935] mb-3">
-                  Core Mission Objectives (Constitution Art. 2.03)
+                  Core Mission Objectives
                 </h3>
                 <ul className="space-y-2.5">
                   {settings.about.missionPoints.map((point) => (
@@ -132,7 +132,7 @@ export default async function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="mb-8">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-              Constitution Article 2.01 · Founded April 19, 2017
+              Founding Heritage · Founded April 19, 2017
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-2xl sm:text-3xl font-bold text-[#232935]">
               Founding Adviser &amp; Founding Body

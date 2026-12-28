@@ -309,7 +309,7 @@ export function answerClubQuestion(
     return {
       topic: "join",
       text:
-        `Students from any department and academic year at GSTU are welcome to join ${CLUB_IDENTITY.name} (under Constitution Article 3 — Equal Opportunity).\n\n` +
+        `Students from any department and academic year at GSTU are welcome to join ${CLUB_IDENTITY.name}.\n\n` +
         "Here's how it works:\n" +
         "1. Submit our official Membership Google Form.\n" +
         "2. Attend the General Member viva and orientation when the intake opens.\n" +

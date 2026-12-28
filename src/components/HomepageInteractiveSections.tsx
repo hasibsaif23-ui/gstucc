@@ -31,7 +31,7 @@ export function WingsShowcaseGrid() {
         <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-              Constitutional Structure · Art. 4.04 &amp; Schools
+              Specialized Structure · Six Wings &amp; Schools
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
               Six Specialized Wings &amp; Schools

@@ -12,6 +12,7 @@ import { AnimatedCounters } from "@/components/AnimatedCounters";
 import { HowWeBuildLeadersWings } from "@/components/HowWeBuildLeadersWings";
 import { BentoEventGallery } from "@/components/BentoEventGallery";
 import { NoticeBoardSection } from "@/components/NoticeBoardSection";
+import { FindMembershipSection } from "@/components/FindMembershipSection";
 import { BlogSection } from "@/components/BlogSection";
 import { PartnerMarquee } from "@/components/PartnerMarquee";
 import {
@@ -41,6 +42,8 @@ export default async function HomePage() {
     galleryItems,
     blogs,
     notices,
+    committees,
+    members,
     currentCommitteeMembers,
     advisors,
   } = await getLiveCmsData();
@@ -109,7 +112,7 @@ export default async function HomePage() {
 
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[#17595D] mb-2.5">
-                  Eight Core Values (Constitution Art. 1.03)
+                  Eight Core Values
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {settings.about.principles.map((principle) => (
@@ -357,12 +360,12 @@ export default async function HomePage() {
                   Club Advisory Council ({advisors.length} Advisors)
                 </span>
               </div>
-              <Link
-                href="/committee#find-membership"
+              <a
+                href="#find-membership"
                 className="font-mono text-xs text-[#5EEAD4] hover:underline"
               >
                 Search Find Membership Directory →
-              </Link>
+              </a>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {advisors.map((adv) => (
@@ -377,6 +380,9 @@ export default async function HomePage() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* 6b. FIND MEMBERSHIP — DIRECTLY BELOW EXECUTIVE TEAM SECTION */}
+      <FindMembershipSection members={members} committees={committees} />
 
       {/* 7. WINGS — HOW GSTU CAREER CLUB BUILDS LEADERS THROUGH SIX WINGS */}
       <HowWeBuildLeadersWings />

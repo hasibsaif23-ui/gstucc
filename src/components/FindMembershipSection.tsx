@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Award, Building2, GraduationCap, Hash, Search, User, Users, X } from "lucide-react";
+import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Award, Building2, Calendar, GraduationCap, Hash, Search, User, Users, X } from "lucide-react";
 import type { CommitteeRecord, DirectoryMember } from "@/lib/cmsTypes";
 import { cn } from "@/lib/utils";
+
+const emptySubscribe = () => () => {};
 
 export function FindMembershipSection({
   members,
@@ -12,10 +16,27 @@ export function FindMembershipSection({
   members: DirectoryMember[];
   committees: CommitteeRecord[];
 }) {
+  const prefersReduced = useReducedMotion();
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const [inputValue, setInputValue] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [selectedTerm, setSelectedTerm] = useState<string>("all");
   const [hasSearched, setHasSearched] = useState(false);
+  const [selectedMember, setSelectedMember] = useState<DirectoryMember | null>(null);
+
+  useEffect(() => {
+    if (!selectedMember) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedMember(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedMember]);
 
   const termOptions = useMemo(() => {
     const set = new Set<string>();
@@ -195,13 +216,16 @@ export function FindMembershipSection({
             {results.length > 0 ? (
               <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                 {results.slice(0, 60).map((m) => (
-                  <article
+                  <button
                     key={m.id}
-                    className="rounded-2xl border border-[#CDE0DD] bg-white p-4 shadow-2xs transition-all hover:border-[#17595D] hover:shadow-md"
+                    type="button"
+                    onClick={() => setSelectedMember(m)}
+                    aria-label={`View membership details for ${m.name}`}
+                    className="group text-left rounded-2xl border border-[#CDE0DD] bg-white p-4 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-[#17595D] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17595D] cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold leading-snug text-[#232935]">
+                        <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors">
                           {m.name}
                         </h3>
                         <p className="mt-0.5 text-xs font-semibold leading-snug text-[#17595D] break-words">
@@ -249,7 +273,7 @@ export function FindMembershipSection({
                         </p>
                       )}
                     </div>
-                  </article>
+                  </button>
                 ))}
               </div>
             ) : (
@@ -272,6 +296,133 @@ export function FindMembershipSection({
           </div>
         )}
       </div>
+      {/* Portaled Member Detail Popup Modal (Name, Designation, Committee Year / Session) */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {selectedMember && (
+              <motion.div
+                key="member-detail-modal"
+                initial={prefersReduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReduced ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${selectedMember.name} membership details`}
+                onClick={() => setSelectedMember(null)}
+                className="fixed inset-0 z-[120] flex items-center justify-center bg-[#081319]/88 p-4 sm:p-6 backdrop-blur-md"
+              >
+                <motion.div
+                  initial={prefersReduced ? false : { scale: 0.95, y: 12 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={prefersReduced ? undefined : { scale: 0.96, y: 10 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#CDE0DD]/30 bg-white text-[#232935] shadow-2xl"
+                >
+                  <div className="flex items-start justify-between gap-3 bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-6 py-5 text-white">
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+                        Verified Membership Record
+                      </p>
+                      <h3 className="mt-1 font-[family-name:var(--font-lexend)] text-xl font-bold leading-snug">
+                        {selectedMember.name}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMember(null)}
+                      aria-label="Close member details"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="p-6 space-y-4">
+                    <div className="rounded-2xl border border-[#CDE0DD] bg-[#f4f9f8] p-4 space-y-3">
+                      <div className="flex items-start justify-between gap-3 border-b border-[#CDE0DD]/70 pb-3">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#4A5A6A]">
+                          Name
+                        </span>
+                        <span className="text-right font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935]">
+                          {selectedMember.name}
+                        </span>
+                      </div>
+
+                      <div className="flex items-start justify-between gap-3 border-b border-[#CDE0DD]/70 pb-3">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-[#4A5A6A]">
+                          Designation
+                        </span>
+                        <span className="text-right text-sm font-semibold text-[#17595D]">
+                          {selectedMember.position}
+                        </span>
+                      </div>
+
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#4A5A6A]">
+                          <Calendar className="h-3.5 w-3.5 text-[#17595D]" />
+                          Committee Year / Session
+                        </span>
+                        <span className="text-right font-mono text-sm font-semibold text-[#232935]">
+                          {selectedMember.committeeTerm || selectedMember.session || "GSTU Career Club"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {(selectedMember.clubId ||
+                      selectedMember.department ||
+                      selectedMember.faculty ||
+                      selectedMember.session ||
+                      selectedMember.note) && (
+                      <div className="space-y-2 text-xs text-[#4A5A6A] px-1">
+                        {selectedMember.clubId && (
+                          <p className="flex items-center justify-between gap-2">
+                            <span className="font-mono uppercase text-[10px]">Club ID</span>
+                            <span className="font-mono font-semibold text-[#232935]">
+                              {selectedMember.clubId}
+                            </span>
+                          </p>
+                        )}
+                        {selectedMember.department && (
+                          <p className="flex items-center justify-between gap-2">
+                            <span className="font-mono uppercase text-[10px]">Department</span>
+                            <span className="font-semibold text-[#232935]">
+                              {selectedMember.department}
+                            </span>
+                          </p>
+                        )}
+                        {selectedMember.session && (
+                          <p className="flex items-center justify-between gap-2">
+                            <span className="font-mono uppercase text-[10px]">Academic Session</span>
+                            <span className="font-mono font-semibold text-[#232935]">
+                              {selectedMember.session}
+                            </span>
+                          </p>
+                        )}
+                        {selectedMember.faculty && (
+                          <p className="flex items-center justify-between gap-2">
+                            <span className="font-mono uppercase text-[10px]">Faculty</span>
+                            <span className="font-semibold text-[#232935]">
+                              {selectedMember.faculty}
+                            </span>
+                          </p>
+                        )}
+                        {selectedMember.note && (
+                          <p className="pt-1 text-xs leading-relaxed text-[#4A5A6A] border-t border-[#E7F1EF]">
+                            {selectedMember.note}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   );
 }
