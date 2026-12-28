@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Calendar, ChevronRight, FileImage, History, Users, X } from "lucide-react";
 import { BrandWaveCorner } from "@/components/BrandMotifs";
 import { ScrollReveal } from "@/components/MotionPrimitives";
 import type { CommitteeRecord, DirectoryMember } from "@/lib/cmsTypes";
+
+const emptySubscribe = () => () => {};
 
 export function PreviousCommitteesSection({
   committees,
@@ -18,6 +21,7 @@ export function PreviousCommitteesSection({
   const prefersReduced = useReducedMotion();
   const [selectedCommittee, setSelectedCommittee] = useState<CommitteeRecord | null>(null);
   const [padExpanded, setPadExpanded] = useState(false);
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   const previousCommittees = committees.filter((c) => !c.isCurrent);
 
@@ -130,134 +134,150 @@ export function PreviousCommitteesSection({
         </div>
       </div>
 
-      {/* Formal Full Committee Roster Modal (Names & Designations + Optional Official Pad Photo) */}
-      <AnimatePresence>
-        {selectedCommittee && (
-          <motion.div
-            key="prev-committee-modal"
-            initial={prefersReduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={prefersReduced ? undefined : { opacity: 0 }}
-            transition={{ duration: 0.18 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedCommittee.title}
-            onClick={() => {
-              setPadExpanded(false);
-              setSelectedCommittee(null);
-            }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#081319]/85 p-4 sm:p-6 backdrop-blur-md"
-          >
-            <motion.div
-              initial={prefersReduced ? false : { scale: 0.96, y: 12 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { scale: 0.96, y: 10 }}
-              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#CDE0DD]/30 bg-white text-[#232935] shadow-2xl"
-            >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-[#E7F1EF] bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-6 py-5 text-white">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-widest text-[#5EEAD4]">
-                    {selectedCommittee.term}
-                    {selectedCommittee.announcedDate ? ` · ${selectedCommittee.announcedDate}` : ""}
-                  </p>
-                  <h3 className="mt-1 font-[family-name:var(--font-lexend)] text-xl sm:text-2xl font-bold">
-                    {selectedCommittee.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPadExpanded(false);
-                    setSelectedCommittee(null);
-                  }}
-                  aria-label="Close committee roster"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
+      {/* Formal Full Committee Roster Modal Portaled to document.body (Zero Stacking-Context Bleed) */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {selectedCommittee && (
+              <motion.div
+                key="prev-committee-modal"
+                initial={prefersReduced ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReduced ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.16 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedCommittee.title}
+                onClick={() => {
+                  setPadExpanded(false);
+                  setSelectedCommittee(null);
+                }}
+                className="fixed inset-0 z-[120] flex items-center justify-center bg-[#081319]/90 p-4 sm:p-6 backdrop-blur-md"
+              >
+                <motion.div
+                  initial={prefersReduced ? false : { scale: 0.96, y: 12 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={prefersReduced ? undefined : { scale: 0.96, y: 10 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-[#CDE0DD]/30 bg-white text-[#232935] shadow-2xl"
                 >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-
-              {/* Scrollable Formal Roster Body */}
-              <div className="overflow-y-auto p-6 space-y-6">
-                {selectedCommittee.description && (
-                  <p className="text-sm leading-relaxed text-[#4A5A6A]">
-                    {selectedCommittee.description}
-                  </p>
-                )}
-
-                {selectedCommittee.padImageUrl && (
-                  <div className="rounded-2xl border border-[#CDE0DD] bg-[#f8fbfa] p-3">
-                    <div className="mb-2 flex items-center justify-between text-xs">
-                      <span className="font-mono font-semibold text-[#17595D]">
-                        Official Club Letterhead / Pad Record
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setPadExpanded((p) => !p)}
-                        className="font-semibold text-[#17595D] hover:underline cursor-pointer"
-                      >
-                        {padExpanded ? "Collapse" : "Expand Full View"}
-                      </button>
+                  {/* Modal Header */}
+                  <div className="flex items-start justify-between gap-4 border-b border-[#E7F1EF] bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-6 py-5 text-white">
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-[#5EEAD4]">
+                        {selectedCommittee.term}
+                        {selectedCommittee.announcedDate ? ` · ${selectedCommittee.announcedDate}` : ""}
+                      </p>
+                      <h3 className="mt-1 font-[family-name:var(--font-lexend)] text-xl sm:text-2xl font-bold">
+                        {selectedCommittee.title}
+                      </h3>
                     </div>
-                    <div
-                      className={`relative w-full overflow-hidden rounded-xl bg-white ${
-                        padExpanded ? "aspect-[3/4]" : "aspect-[16/9]"
-                      }`}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPadExpanded(false);
+                        setSelectedCommittee(null);
+                      }}
+                      aria-label="Close committee roster"
+                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors cursor-pointer"
                     >
-                      <Image
-                        src={selectedCommittee.padImageUrl}
-                        alt={`${selectedCommittee.title} Official Pad`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 720px"
-                        className="object-contain"
-                      />
-                    </div>
+                      <X className="h-5 w-5" />
+                    </button>
                   </div>
-                )}
 
-                {selectedMembers.length > 0 ? (
-                  <div className="overflow-hidden rounded-2xl border border-[#CDE0DD]">
-                    <div className="grid grid-cols-12 border-b border-[#CDE0DD] bg-[#E7F1EF]/70 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#17595D]">
-                      <div className="col-span-2 sm:col-span-1">#</div>
-                      <div className="col-span-5 sm:col-span-5">Name</div>
-                      <div className="col-span-5 sm:col-span-4">Designation</div>
-                      <div className="hidden sm:block sm:col-span-2 text-right">Dept / Session</div>
-                    </div>
-                    <div className="divide-y divide-[#E7F1EF] bg-white">
-                      {selectedMembers.map((member, idx) => (
-                        <div
-                          key={member.id}
-                          className="grid grid-cols-12 items-center px-4 py-3 text-xs sm:text-sm hover:bg-[#f8fbfa]"
-                        >
-                          <div className="col-span-2 sm:col-span-1 font-mono text-xs text-[#4A5A6A]">
-                            {String(idx + 1).padStart(2, "0")}
-                          </div>
-                          <div className="col-span-5 sm:col-span-5 font-semibold text-[#232935] pr-2">
-                            {member.name}
-                          </div>
-                          <div className="col-span-5 sm:col-span-4 text-[#17595D] font-medium pr-2">
-                            {member.position}
-                          </div>
-                          <div className="hidden sm:block sm:col-span-2 text-right font-mono text-xs text-[#4A5A6A]">
-                            {[member.department, member.session].filter(Boolean).join(" · ") || "—"}
-                          </div>
+                  {/* Scrollable Formal Roster Body */}
+                  <div className="overflow-y-auto bg-white p-6 space-y-6">
+                    {selectedCommittee.description && (
+                      <p className="text-sm leading-relaxed text-[#4A5A6A]">
+                        {selectedCommittee.description}
+                      </p>
+                    )}
+
+                    {selectedCommittee.padImageUrl && (
+                      <div className="rounded-2xl border border-[#CDE0DD] bg-[#f8fbfa] p-3">
+                        <div className="mb-2 flex items-center justify-between text-xs">
+                          <span className="font-mono font-semibold text-[#17595D]">
+                            Official Club Letterhead / Pad Record
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setPadExpanded((p) => !p)}
+                            className="font-semibold text-[#17595D] hover:underline cursor-pointer"
+                          >
+                            {padExpanded ? "Collapse" : "Expand Full View"}
+                          </button>
                         </div>
-                      ))}
-                    </div>
+                        <div
+                          className={`relative w-full overflow-hidden rounded-xl bg-white ${
+                            padExpanded ? "aspect-[3/4]" : "aspect-[16/9]"
+                          }`}
+                        >
+                          <Image
+                            src={selectedCommittee.padImageUrl}
+                            alt={`${selectedCommittee.title} Official Pad`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 720px"
+                            className="object-contain"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {selectedMembers.length > 0 ? (
+                      <div className="overflow-hidden rounded-2xl border border-[#CDE0DD]">
+                        <div className="grid grid-cols-12 border-b border-[#CDE0DD] bg-[#E7F1EF]/70 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#17595D]">
+                          <div className="col-span-2 sm:col-span-1">#</div>
+                          <div className="col-span-5 sm:col-span-4">Name</div>
+                          <div className="col-span-5 sm:col-span-4">Designation</div>
+                          <div className="hidden sm:block sm:col-span-3 text-right">Dept / Session</div>
+                        </div>
+                        <div className="divide-y divide-[#E7F1EF] bg-white">
+                          {selectedMembers.map((member, idx) => (
+                            <div
+                              key={member.id}
+                              className="grid grid-cols-12 items-center px-4 py-3 text-xs sm:text-sm hover:bg-[#f8fbfa]"
+                            >
+                              <div className="col-span-2 sm:col-span-1 font-mono text-xs text-[#4A5A6A]">
+                                {String(idx + 1).padStart(2, "0")}
+                              </div>
+                              <div className="col-span-5 sm:col-span-4 font-semibold text-[#232935] pr-2">
+                                <span>{member.name}</span>
+                                {(member.department || member.session) && (
+                                  <span className="mt-0.5 block font-mono text-[10px] font-normal text-[#4A5A6A] sm:hidden">
+                                    {[member.department, member.session].filter(Boolean).join(" · ")}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="col-span-5 sm:col-span-4 text-[#17595D] font-medium pr-2">
+                                {member.position}
+                              </div>
+                              <div className="hidden sm:flex sm:col-span-3 flex-wrap items-center justify-end gap-x-1.5 gap-y-0.5 text-right font-mono text-xs text-[#4A5A6A]">
+                                {member.department && <span>{member.department}</span>}
+                                {member.department && member.session && (
+                                  <span className="text-slate-300">·</span>
+                                )}
+                                {member.session && (
+                                  <span className="whitespace-nowrap">{member.session}</span>
+                                )}
+                                {!member.department && !member.session && <span>—</span>}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="rounded-2xl border border-[#CDE0DD] bg-[#f8fbfa] p-6 text-center text-sm text-[#4A5A6A]">
+                        Full roster entries for this term can be uploaded directly from the Admin Control Panel.
+                      </div>
+                    )}
                   </div>
-                ) : (
-                  <div className="rounded-2xl border border-[#CDE0DD] bg-[#f8fbfa] p-6 text-center text-sm text-[#4A5A6A]">
-                    Full roster entries for this term can be uploaded directly from the Admin Control Panel.
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   );
 }

@@ -154,6 +154,7 @@ export default async function HomePage() {
                         src={settings.about.gstuSealImage}
                         alt="Gopalganj Science and Technology University Emblem"
                         fill
+                        loading="eager"
                         sizes="48px"
                         className="object-contain"
                       />
@@ -279,7 +280,7 @@ export default async function HomePage() {
           <ScrollReveal className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#1ECAD3]">
-                Club Leadership · 2025–26 Charter Roster
+                Club Leadership · 2025–26 / 2026–27 Executive Committee
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight">
                 Executive Board &amp; Advisory Panel
@@ -448,7 +449,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href={settings.ctaBanner.primaryBtnHref || "/join"}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#232935] shadow-xl hover:bg-[#E7F1EF] transition-colors cursor-pointer"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#063F38] shadow-xl ring-2 ring-white/40 hover:bg-[#E7F1EF] hover:-translate-y-0.5 transition-all cursor-pointer"
             >
               <span>{settings.ctaBanner.primaryBtnLabel}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />

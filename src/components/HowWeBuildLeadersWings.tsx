@@ -108,14 +108,14 @@ export function HowWeBuildLeadersWings() {
         <ScrollReveal className="mb-12 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
             <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#17595D]">
-              What We Do · Six Specialized Wings &amp; Schools
+              {settings.wingsSection.eyebrow}
             </p>
             <h2 className="mt-2 font-[family-name:var(--font-lexend)] text-3xl sm:text-4xl font-bold tracking-tight text-[#232935]">
-              How GSTU Career Club{" "}
+              {settings.wingsSection.headingPrefix}{" "}
               <span className="font-[family-name:var(--font-eb-garamond)] italic font-normal text-[#17595D]">
-                Builds Leaders
+                {settings.wingsSection.headingItalic}
               </span>{" "}
-              Through Six Specialized Wings
+              {settings.wingsSection.headingSuffix}
             </h2>
           </div>
 

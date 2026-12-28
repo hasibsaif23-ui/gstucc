@@ -247,8 +247,10 @@ export function NoticeBoardSection({
                   type="text"
                   inputMode="search"
                   value={searchQuery}
-                  onFocus={() => setSearchMenuOpen(true)}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSearchMenuOpen(false);
+                  }}
                   placeholder="Search notices..."
                   aria-label="Search club notices"
                   className="w-full min-h-[38px] bg-transparent px-2 text-xs sm:text-sm text-[#232935] placeholder:text-slate-400 focus:outline-none"

@@ -228,7 +228,7 @@ export function FeaturedEventsInteractive({
                         <span>{event.date}</span>
                       </p>
 
-                      <h3 className="mt-1.5 font-[family-name:var(--font-lexend)] text-[15px] font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors line-clamp-2">
+                      <h3 className="mt-1.5 font-[family-name:var(--font-lexend)] text-[15px] font-bold leading-snug text-[#232935] group-hover:text-[#17595D] transition-colors line-clamp-3">
                         {event.title}
                       </h3>
                     </div>

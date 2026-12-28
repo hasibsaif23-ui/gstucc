@@ -1,11 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Calendar, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { GALLERY_ITEMS, GalleryItem } from "@/data/events";
 import { cn } from "@/lib/utils";
+
+const emptySubscribe = () => () => {};
 
 export function BentoEventGallery({
   items = GALLERY_ITEMS,
@@ -17,6 +20,7 @@ export function BentoEventGallery({
   showGrid?: boolean;
 }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   const safeItems = items.length > 0 ? items : GALLERY_ITEMS;
   const selectedItem: GalleryItem | null =
@@ -143,19 +147,21 @@ export function BentoEventGallery({
         </div>
       )}
 
-      {/* Event Detail Modal Lightbox */}
-      <AnimatePresence>
-        {selectedItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selectedItem.title}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#060d13]/90 p-4 backdrop-blur-md"
-            onClick={() => setSelectedIndex(null)}
-          >
+      {/* Event Detail Modal Lightbox Portaled to document.body */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {selectedItem && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={selectedItem.title}
+                className="fixed inset-0 z-[120] flex items-center justify-center bg-[#060d13]/92 p-4 backdrop-blur-md"
+                onClick={() => setSelectedIndex(null)}
+              >
             <motion.div
               initial={{ scale: 0.94, y: 16 }}
               animate={{ scale: 1, y: 0 }}
@@ -227,7 +233,9 @@ export function BentoEventGallery({
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </div>
   );
 }

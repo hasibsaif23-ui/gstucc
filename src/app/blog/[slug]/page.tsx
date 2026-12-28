@@ -13,6 +13,7 @@ function formatDate(iso: string) {
       month: "long",
       day: "numeric",
       year: "numeric",
+      timeZone: "UTC",
     });
   } catch {
     return iso;

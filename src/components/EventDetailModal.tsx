@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Calendar, MapPin, UserCheck, X } from "lucide-react";
@@ -14,6 +15,8 @@ export interface EventPopupItem {
   speakerOrPartner?: string;
 }
 
+const emptySubscribe = () => () => {};
+
 export function EventDetailModal({
   event,
   onClose,
@@ -22,6 +25,7 @@ export function EventDetailModal({
   onClose: () => void;
 }) {
   const prefersReduced = useReducedMotion();
+  const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   useEffect(() => {
     if (!event) return;
@@ -37,7 +41,9 @@ export function EventDetailModal({
     };
   }, [event, onClose]);
 
-  return (
+  if (!isClient) return null;
+
+  return createPortal(
     <AnimatePresence>
       {event && (
         <motion.div
@@ -45,12 +51,12 @@ export function EventDetailModal({
           initial={prefersReduced ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={prefersReduced ? undefined : { opacity: 0 }}
-          transition={{ duration: 0.18 }}
+          transition={{ duration: 0.16 }}
           role="dialog"
           aria-modal="true"
           aria-label={event.title}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0c171e]/85 p-4 sm:p-6 backdrop-blur-md"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0c171e]/88 p-4 sm:p-6 backdrop-blur-md"
         >
           <motion.div
             initial={prefersReduced ? false : { scale: 0.95, y: 14 }}
@@ -111,6 +117,7 @@ export function EventDetailModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

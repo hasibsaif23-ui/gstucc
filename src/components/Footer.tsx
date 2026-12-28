@@ -168,9 +168,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 pb-2 sm:pr-20 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {settings.about.clubName} ({settings.about.shortName}).{" "}
+            © <span suppressHydrationWarning>{new Date().getUTCFullYear()}</span> {settings.about.clubName} ({settings.about.shortName}).{" "}
             {settings.about.tagline}.
           </p>
           <div className="flex flex-wrap items-center gap-4">
@@ -179,7 +179,7 @@ export function Footer() {
             </span>
             <Link
               href="/admin"
-              className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-400 hover:text-[#1ECAD3] transition-colors"
+              className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-300 hover:text-[#1ECAD3] transition-colors"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Admin Portal</span>

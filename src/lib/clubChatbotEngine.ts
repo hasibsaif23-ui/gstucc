@@ -29,6 +29,7 @@ export type ChatTopic =
   | "advisors"
   | "founders"
   | "wings"
+  | "blog"
   | "roadmap"
   | "notices"
   | "events"
@@ -194,8 +195,8 @@ export function answerClubQuestion(
       text:
         `${opener}\n\n` +
         "• How to join as a General Member & the Google Form link\n" +
-        "• Our 2025–26 Executive Committee, Advisors, and Past Leaders\n" +
-        "• Six specialized wings and weekly skill sessions\n" +
+        "• Current 2025–26 Committee, Previous Committees (2017–2025), and Find Membership search\n" +
+        "• Six specialized wings, Blog articles, and weekly skill sessions\n" +
         "• Upcoming 2026–27 roadmap, past events, and official notices\n" +
         "• Corporate collaborations and contact channels",
       links: [
@@ -335,18 +336,18 @@ export function answerClubQuestion(
         followUps: ["Who is on the Executive Board?", "Founding history"],
       };
     }
-    if (/(founder|founded by|past|previous|former|alumni leader|প্রতিষ্ঠাতা)/.test(q)) {
+    if (/(founder|founded by|past|previous|former|alumni leader|প্রতিষ্ঠাতা|আগের কমিটি)/.test(q)) {
       return {
         topic: "founders",
         text:
-          `GSTU Career Club was started on ${CLUB_IDENTITY.foundedDate} by our Founding Body:\n` +
-          FOUNDING_BODY.slice(0, 6)
-            .map((f) => `• ${f.name} — ${f.title}`)
-            .join("\n") +
-          ` (and ${FOUNDING_BODY.length - 6} more Co-Founders).\n\nFormer Presidents & General Secretaries (2021–2025):\n` +
-          PAST_LEADERS.map((p) => `• ${p.name} — ${p.role} (${p.term})`).join("\n"),
-        links: [{ label: "See Full Heritage & Roster", href: "/committee" }],
-        followUps: ["Current Executive Board", "Read Club Story"],
+          `You can view our complete Previous Executive Committees archive (2024–25, 2023–24, 2022–23, 2021–22, and the 2017–21 Founding Body) directly on the Committee page.\n\nFormer Presidents & General Secretaries (2021–2025):\n` +
+          PAST_LEADERS.map((p) => `• ${p.name} — ${p.role} (${p.term})`).join("\n") +
+          `\n\nClub Founders (April 19, 2017 · ${FOUNDING_BODY.length} founding members): ${FOUNDING_BODY.slice(0, 3).map((f) => `${f.name} (${f.title})`).join(", ")}, and ${FOUNDING_BODY.length - 3} Co-Founders.`,
+        links: [
+          { label: "View Previous Committees", href: "/committee#previous-committees" },
+          { label: "Find Membership Directory", href: "/committee#find-membership" },
+        ],
+        followUps: ["Current Executive Board", "Find a club member"],
       };
     }
 
@@ -395,6 +396,34 @@ export function answerClubQuestion(
         "\n\nYou can also ask me about any specific secretary, wing director, or member by name.",
       links: [{ label: "View Full Committee Roster", href: "/committee" }],
       followUps: ["Tell me more", "Who are the Advisors?", "Past Presidents & GS"],
+    };
+  }
+
+  // 6b. Find Membership Directory / Member Search
+  if (/(find member|membership detail|search member|member list|club id|directory|verify member|মেম্বার খুঁজ|সদস্য তালিকা)/.test(q)) {
+    return {
+      topic: "committee",
+      text:
+        "You can look up any current committee member, previous committee member (2017–2025), or faculty advisor using our Find Membership directory on the Committee page.\n\nJust enter a Name, Club ID, Department (like MKT, AIS, FE, IR, CSE), Faculty, Session, or Committee Term.",
+      links: [
+        { label: "Open Find Membership", href: "/committee#find-membership" },
+        { label: "View Previous Committees", href: "/committee#previous-committees" },
+      ],
+      followUps: ["Current Executive Board", "How do I join?"],
+    };
+  }
+
+  // 6c. Blog & Career Articles
+  if (/(blog|article|story|stories|guide|cv tips|read|ব্লগ)/.test(q)) {
+    return {
+      topic: "blog",
+      text:
+        "Our GSTU Career Club Blog publishes practical career guides, workshop takeaways, presentation tips, and undergraduate research advice written by our wings and mentors.\n\nYou'll find the featured articles right between our Wings and Collaborations sections on the homepage, or browse the complete archive on the Blog page.",
+      links: [
+        { label: "Browse Club Blog", href: "/blog" },
+        { label: "Homepage Blog Section", href: "/#blog" },
+      ],
+      followUps: ["What are the 6 wings?", "Upcoming 2026–27 Roadmap"],
     };
   }
 

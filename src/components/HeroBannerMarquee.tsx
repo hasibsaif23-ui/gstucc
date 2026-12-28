@@ -264,14 +264,14 @@ export function HeroBannerMarquee({ items, heroCopy }: HeroBannerMarqueeProps) {
         </div>
       </div>
 
-      {/* Bottom Interactive Dock */}
-      <div className="relative order-3 lg:order-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 z-30 flex items-center justify-center gap-3 pb-4 pt-2 lg:pb-0 lg:pt-0">
-        <div className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#0e1b23]/88 px-2.5 py-1 backdrop-blur-md shadow-xl">
+      {/* Bottom Interactive Dock (Left-aligned clear of floating AI button on 390px mobile; centered on sm+) */}
+      <div className="relative order-3 lg:order-none lg:absolute lg:bottom-5 lg:left-0 lg:right-0 z-30 flex items-center justify-start pl-3 pr-20 sm:justify-center sm:px-0 gap-3 pb-4 pt-2 lg:pb-0 lg:pt-0">
+        <div className="inline-flex items-center gap-0.5 sm:gap-1 rounded-full border border-white/15 bg-[#0e1b23]/88 px-2 sm:px-2.5 py-1 backdrop-blur-md shadow-xl">
           <button
             type="button"
             onClick={() => jumpSlides(-1)}
             aria-label="Scroll previous club event photos"
-            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -280,12 +280,12 @@ export function HeroBannerMarquee({ items, heroCopy }: HeroBannerMarqueeProps) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? "Resume automatic photo marquee" : "Pause automatic photo marquee"}
-            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-teal-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-teal-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
           </button>
 
-          <div className="flex items-center gap-0.5 px-1" role="tablist" aria-label="Hero showcase highlights">
+          <div className="flex items-center gap-0 sm:gap-0.5 px-0.5 sm:px-1" role="tablist" aria-label="Hero showcase highlights">
             {dotIndices.map((idx) => {
               const isActive = idx === activeDotIdx;
               return (
@@ -296,13 +296,13 @@ export function HeroBannerMarquee({ items, heroCopy }: HeroBannerMarqueeProps) {
                   aria-selected={isActive}
                   aria-label={`Jump to showcase photo ${idx + 1}`}
                   onClick={() => jumpToIndex(idx)}
-                  className="inline-flex h-9 min-w-[20px] items-center justify-center px-1 cursor-pointer"
+                  className="inline-flex h-8 min-w-[16px] sm:min-w-[20px] items-center justify-center px-0.5 sm:px-1 cursor-pointer"
                 >
                   <span
                     className={cn(
                       "block h-2 rounded-full transition-all duration-300",
                       isActive
-                        ? "w-6 bg-[#1ECAD3] shadow-[0_0_8px_rgba(30,202,211,0.75)]"
+                        ? "w-5 sm:w-6 bg-[#1ECAD3] shadow-[0_0_8px_rgba(30,202,211,0.75)]"
                         : "w-2 bg-white/40 hover:bg-white/75"
                     )}
                   />
@@ -315,7 +315,7 @@ export function HeroBannerMarquee({ items, heroCopy }: HeroBannerMarqueeProps) {
             type="button"
             onClick={() => jumpSlides(1)}
             aria-label="Scroll next club event photos"
-            className="inline-flex h-9 w-9 sm:h-8 sm:w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-200 hover:bg-white/10 hover:text-[#1ECAD3] transition-colors cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>

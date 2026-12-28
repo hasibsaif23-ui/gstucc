@@ -171,7 +171,7 @@ export function AdminAuthGate({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="hasibsaif23@gmail.com"
+                placeholder="admin@gstucc.org"
                 className="w-full min-h-[42px] rounded-xl border border-[#CDE0DD] bg-[#f8fbfa] pl-10 pr-3.5 text-sm text-[#232935] focus:border-[#17595D] focus:bg-white focus:outline-none"
               />
             </div>

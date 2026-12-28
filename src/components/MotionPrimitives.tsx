@@ -24,12 +24,10 @@ export function ScrollProgressBar() {
     restDelta: 0.001,
   });
 
-  if (prefersReduced) return null;
-
   return (
     <motion.div
       aria-hidden="true"
-      style={{ scaleX }}
+      style={prefersReduced ? { scaleX: 0 } : { scaleX }}
       className="pointer-events-none fixed top-0 left-0 right-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#1ECAD3] via-[#2DD4BF] to-[#17595D]"
     />
   );
@@ -51,16 +49,12 @@ export function ScrollReveal({
 }) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={prefersReduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.44, delay, ease: SMOOTH_EASE }}
+      transition={{ duration: prefersReduced ? 0 : 0.44, delay: prefersReduced ? 0 : delay, ease: SMOOTH_EASE }}
       className={className}
     >
       {children}
@@ -82,20 +76,16 @@ export function StaggerGrid({
 }) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
-      initial="hidden"
+      initial={prefersReduced ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: stagger,
+            staggerChildren: prefersReduced ? 0 : stagger,
           },
         },
       }}
@@ -115,20 +105,20 @@ export function StaggerItem({
 }) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
-      variants={{
-        hidden: { opacity: 0, y: 16 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.38, ease: SMOOTH_EASE },
-        },
-      }}
+      variants={
+        prefersReduced
+          ? undefined
+          : {
+              hidden: { opacity: 0, y: 16 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.38, ease: SMOOTH_EASE },
+              },
+            }
+      }
       className={className}
     >
       {children}
@@ -193,12 +183,8 @@ export function ParallaxBrandLayer({
   });
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <motion.div ref={ref} style={{ y }} className={className}>
+    <motion.div ref={ref} style={prefersReduced ? undefined : { y }} className={className}>
       {children}
     </motion.div>
   );

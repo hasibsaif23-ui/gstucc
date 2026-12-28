@@ -173,6 +173,7 @@ export default async function AboutPage() {
                     src={settings.about.gstuSealImage}
                     alt="Gopalganj Science and Technology University Seal"
                     fill
+                    loading="eager"
                     sizes="56px"
                     className="object-contain"
                   />

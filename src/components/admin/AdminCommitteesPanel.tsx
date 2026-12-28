@@ -33,7 +33,7 @@ const EMPTY_MEMBER: DirectoryMember = {
   name: "",
   position: "Executive Member",
   committeeId: null,
-  committeeTerm: "2025-26",
+  committeeTerm: "",
   tier: "executive-members",
   department: "",
   faculty: "",
@@ -567,12 +567,15 @@ export function AdminCommitteesPanel({
                   <label className="text-xs font-semibold text-[#232935]">Committee</label>
                   <select
                     value={editingMember.committeeId || ""}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const nextId = e.target.value || null;
+                      const matched = committees.find((c) => c.id === nextId);
                       setEditingMember({
                         ...editingMember,
-                        committeeId: e.target.value || null,
-                      })
-                    }
+                        committeeId: nextId,
+                        committeeTerm: matched?.term || "",
+                      });
+                    }}
                     className="w-full rounded-xl border border-[#CDE0DD] bg-white px-3 py-2 text-xs"
                   >
                     <option value="">None / General Directory</option>

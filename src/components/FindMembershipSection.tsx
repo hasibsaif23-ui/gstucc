@@ -201,10 +201,10 @@ export function FindMembershipSection({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold text-[#232935] truncate">
+                        <h3 className="font-[family-name:var(--font-lexend)] text-sm font-bold leading-snug text-[#232935]">
                           {m.name}
                         </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#17595D]">
+                        <p className="mt-0.5 text-xs font-semibold leading-snug text-[#17595D] break-words">
                           {m.position}
                         </p>
                       </div>

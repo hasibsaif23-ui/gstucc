@@ -159,7 +159,8 @@ export function Navbar() {
               const active =
                 pathname === "/"
                   ? activeSection === item.sectionId
-                  : pathname === item.matchPath;
+                  : pathname === item.matchPath ||
+                    (item.matchPath === "/blog" && pathname.startsWith("/blog"));
 
               if (isEvents && item.children) {
                 return (
@@ -282,10 +283,10 @@ export function Navbar() {
           {/* Mobile & Tablet Compact CTA + Menu Button (below 1280px) */}
           <div className="flex xl:hidden items-center gap-2.5 pr-1">
             <Link
-              href="/join"
+              href={settings.navbar.joinBtnHref || "/join"}
               className="hidden sm:inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#17595D] px-4.5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#063F38] transition-colors cursor-pointer"
             >
-              <span>Join the Club</span>
+              <span>{settings.navbar.joinBtnLabel || "Join the Club"}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <button
@@ -311,37 +312,40 @@ export function Navbar() {
             transition={{ duration: 0.2 }}
             className="xl:hidden overflow-hidden border-t border-[#CDE0DD] bg-white shadow-lg"
           >
-            <div className="px-4 pb-5 pt-3 space-y-1 max-h-[80dvh] overflow-y-auto">
-              {MAIN_LINKS.map((item) => {
-                const active =
-                  pathname === "/"
-                    ? activeSection === item.sectionId
-                    : pathname === item.matchPath;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => {
-                      setActiveSection(item.sectionId);
-                      setMobileOpen(false);
-                    }}
-                    className={cn(
-                      "flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer",
-                      active
-                        ? "bg-[#17595D] text-white font-semibold"
-                        : "text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D]"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    {active && <span className="h-2 w-2 rounded-full bg-[#1ECAD3]" />}
-                  </Link>
-                );
-              })}
+            <div className="px-4 pb-5 pt-3 space-y-3 max-h-[calc(100dvh-74px)] overflow-y-auto">
+              <div className="grid grid-cols-2 gap-1.5">
+                {MAIN_LINKS.map((item) => {
+                  const active =
+                    pathname === "/"
+                      ? activeSection === item.sectionId
+                      : pathname === item.matchPath ||
+                        (item.matchPath === "/blog" && pathname.startsWith("/blog"));
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => {
+                        setActiveSection(item.sectionId);
+                        setMobileOpen(false);
+                      }}
+                      className={cn(
+                        "flex min-h-[42px] items-center justify-between rounded-xl px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
+                        active
+                          ? "bg-[#17595D] text-white font-semibold"
+                          : "bg-[#f8fbfa] text-[#232935] hover:bg-[#E7F1EF] hover:text-[#17595D]"
+                      )}
+                    >
+                      <span className="truncate">{item.label}</span>
+                      {active && <span className="h-2 w-2 shrink-0 rounded-full bg-[#1ECAD3]" />}
+                    </Link>
+                  );
+                })}
+              </div>
 
               {/* Quick Access to Full Standalone Pages */}
-              <div className="mt-3 border-t border-[#E7F1EF] pt-3">
-                <p className="px-2 pb-2 font-mono text-[10px] uppercase tracking-widest text-[#17595D]">
+              <div className="border-t border-[#E7F1EF] pt-3">
+                <p className="px-1 pb-2 font-mono text-[10px] uppercase tracking-widest text-[#17595D]">
                   Explore Full Pages
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -359,7 +363,7 @@ export function Navbar() {
                         aria-current={subActive ? "page" : undefined}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
-                          "flex min-h-[42px] items-center justify-center rounded-xl border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer",
+                          "flex min-h-[40px] items-center justify-center rounded-xl border px-2.5 py-2 text-center text-xs font-semibold transition-colors cursor-pointer",
                           subActive
                             ? "border-[#17595D] bg-[#E7F1EF] text-[#17595D]"
                             : "border-[#CDE0DD] bg-[#f7fbfa] text-[#232935] hover:border-[#17595D] hover:text-[#17595D]"
@@ -373,11 +377,11 @@ export function Navbar() {
               </div>
 
               <Link
-                href="/join"
+                href={settings.navbar.joinBtnHref || "/join"}
                 onClick={() => setMobileOpen(false)}
-                className="mt-3 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
+                className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#063F38] via-[#17595D] to-[#232935] px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
               >
-                <span>Join the Club · Membership Form</span>
+                <span>{settings.navbar.joinBtnLabel || "Join the Club"} · Membership Form</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
