@@ -11,7 +11,14 @@ import { getLiveCmsData } from "@/lib/cms";
 export const metadata: Metadata = {
   title: "Strategic Initiatives & Roadmap (2026–2027)",
   description:
-    "Explore GSTU Career Club’s six focus pillars and 13-month program calendar running from December 2026 through December 2027.",
+    "Explore GSTU Career Club’s six focus pillars and 13-month program calendar running from December 2026 through December 2027, including the Annual Campus Job Fair.",
+  alternates: { canonical: "/initiatives" },
+  openGraph: {
+    title: "Upcoming Initiatives & 2026–27 Roadmap | GSTU Career Club (GSTUCC)",
+    description:
+      "Six strategic focus pillars and upcoming 13-month event roadmap of GSTU Career Club at GSTU.",
+    url: "/initiatives",
+  },
 };
 
 export default async function InitiativesPage() {

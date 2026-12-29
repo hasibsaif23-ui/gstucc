@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   title: "About GSTUCC & GSTU",
   description:
     "Explore GSTU Career Club’s story since April 19, 2017, our vision and mission, our founding members, and an overview of Gopalganj Science & Technology University (GSTU).",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About GSTU Career Club (GSTUCC) & GSTU",
+    description:
+      "History, mission, vision, founding members, and milestones of GSTU Career Club at Gopalganj Science and Technology University since 2017.",
+    url: "/about",
+  },
 };
 
 export default async function AboutPage() {

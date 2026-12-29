@@ -61,9 +61,9 @@ export const HERO_GROUP_PHOTOS: HeroGroupPhoto[] = [
     id: "hero-2026-fpc-3",
     year: "2026",
     date: "Nov 2026",
-    title: "Freshers’ Presentation Competition 3.0 — Certificate Ceremony",
+    title: "Freshers’ Presentation Competition 2.0 — Certificate Ceremony",
     subtitle:
-      "Finalists, adjudicators, and club organizers celebrating certificate awardees of Freshers’ Presentation Competition 3.0.",
+      "Finalists, adjudicators, and club organizers celebrating certificate awardees of Freshers’ Presentation Competition 2.0.",
     category: "Competitions",
     image: "/images/events/new_fpc_3_0_certificates.webp",
   },
@@ -247,7 +247,7 @@ export const FEATURED_EVENTS: FeaturedEvent[] = [
   },
   {
     id: "fpc-3",
-    title: "Freshers’ Presentation Competition 3.0",
+    title: "Freshers’ Presentation Competition 2.0",
     date: "Oct – Nov 2026",
     venue: "Department Seminar Room & Auditorium",
     category: "Competitions",
@@ -728,7 +728,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: "gal-fpc-3",
-    title: "Freshers’ Presentation Competition 3.0 — Certificate Winners",
+    title: "Freshers’ Presentation Competition 2.0 — Certificate Winners",
     date: "November 2026",
     category: "Competitions",
     caption: "Finalists and certificate winners celebrating at the Department of Marketing seminar room.",
@@ -871,7 +871,7 @@ export const HISTORICAL_EVENTS_2017_2026: HistoricalEventItem[] = [
   { date: "Nov 25–27, 2026", title: "Online Poetry Recitation Competition", location: "Cultural Wing" },
   { date: "Nov 22, 2026", title: "বিতর্ক, একটি যৌক্তিক তত্ত্ব — Debating & Public Speaking Wing Session", location: "Google Meet" },
   { date: "Oct 31, 2026", title: "Workshop on Excel & Data Essentials: From Basics to Confidence (with Excel EduTech)", location: "Campus Seminar Room" },
-  { date: "Oct 18, 2026", title: "Freshers’ Presentation Competition 3.0", location: "Auditorium Hall" },
+  { date: "Oct 18, 2026", title: "Freshers’ Presentation Competition 2.0", location: "Auditorium Hall" },
   { date: "Oct 09, 2026", title: "Professional CV Writing Session with Litan Kumar Ghosal (PRAN-RFL HR)", location: "Training Hall" },
   { date: "Sep 15, 2026", title: "Grand Freshers’ Reception & Community Gala 2026", location: "Club Seminar Hall" },
   { date: "Sep 11, 2026", title: "Freshers’ Skill Development Masterclass", location: "Training Hall" },

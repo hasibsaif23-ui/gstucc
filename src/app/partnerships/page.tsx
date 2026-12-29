@@ -11,7 +11,14 @@ import { getLiveCmsData } from "@/lib/cms";
 export const metadata: Metadata = {
   title: "Collaborations & Partnerships",
   description:
-    "Explore 50+ corporate, training, educational, and inter-university club collaborations supporting GSTU Career Club programs.",
+    "Explore 50+ corporate, training, educational, and inter-university club collaborations supporting GSTU Career Club (GSTUCC) programs at GSTU.",
+  alternates: { canonical: "/partnerships" },
+  openGraph: {
+    title: "Corporate & Club Collaborations | GSTU Career Club (GSTUCC)",
+    description:
+      "50+ corporate recruiters, training partners, and inter-university clubs collaborating with GSTU Career Club.",
+    url: "/partnerships",
+  },
 };
 
 export default async function PartnershipsPage() {

@@ -106,7 +106,7 @@ export const CLUB_NOTICES: ClubNoticeItem[] = [
     id: "notice-fpc-3-2026",
     refNo: "GSTUCC/COMP/2026-11",
     date: "Oct 18 – Nov 2026",
-    title: "Freshers’ Presentation Competition 3.0 — BDT 10,000 Prize Pool",
+    title: "Freshers’ Presentation Competition 2.0 — BDT 10,000 Prize Pool",
     section: "Competition",
     group: "newest",
     venue: "Auditorium Hall",

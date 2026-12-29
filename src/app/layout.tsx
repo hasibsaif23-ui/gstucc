@@ -40,20 +40,26 @@ const SITE_URL = "https://gstucc.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "GSTU Career Club (GSTUCC)",
+  category: "education",
   title: {
-    default: "GSTU Career Club (GSTUCC) — Join and Grow with Us",
+    default:
+      "GSTU Career Club (GSTUCC) — Official Website | Gopalganj Science and Technology University",
     template: "%s | GSTU Career Club (GSTUCC)",
   },
   description:
-    "Official website of GSTU Career Club (GSTUCC) at Gopalganj Science and Technology University (GSTU). Empowering 5,000+ members and 3,000+ alumni through 500+ workshops, job fairs, competitions, research, and leadership programs since 2017.",
+    "Official website of GSTU Career Club (GSTUCC) at Gopalganj Science and Technology University. Explore 500+ career events, job fairs, 6 wings, executive committee, Find Membership directory, blog, and how to join.",
   keywords: [
     "GSTU Career Club",
     "GSTUCC",
-    "Career Club",
+    "GSTU Career Club official website",
     "Gopalganj Science and Technology University Career Club",
-    "GSTU Club",
+    "Career Club GSTU",
     "BSMRSTU Career Club",
     "GSTU Job Fair",
+    "GSTU Career Club Committee",
+    "GSTU Career Club Membership",
+    "GSTU Club",
     "GSTUCC Gopalganj",
     "Student Career Club Bangladesh",
   ],
@@ -136,6 +142,19 @@ const ORGANIZATION_JSON_LD = {
         "https://www.linkedin.com/company/gstu-career-club-gstucc/posts/",
         "https://www.youtube.com/@gstucareerclub",
       ],
+      memberOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Gopalganj Science and Technology University",
+        alternateName: ["GSTU", "BSMRSTU"],
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+8801776523864",
+        email: "careerclub@gstu.edu.bd",
+        contactType: "customer support",
+        areaServed: "BD",
+        availableLanguage: ["English", "Bengali"],
+      },
     },
     {
       "@type": "WebSite",
@@ -145,6 +164,57 @@ const ORGANIZATION_JSON_LD = {
       alternateName: ["GSTUCC", "GSTU Career Club"],
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}/committee?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What is GSTU Career Club (GSTUCC)?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "GSTU Career Club (GSTUCC) is the premier student-led, non-profit career development organization at Gopalganj Science and Technology University (GSTU), founded on April 19, 2017. With 5,000+ members, 3,000+ alumni, and 500+ programs, it prepares students for corporate careers, entrepreneurship, research, and higher studies.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can students join GSTU Career Club?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Students of Gopalganj Science and Technology University can apply for General Membership through the Join the Club page at https://gstucc.vercel.app/join using the official registration form or by contacting the club's official Facebook page.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are the six specialized wings of GSTU Career Club?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "GSTUCC operates six wings: School of Entrepreneurship Development, School of Spoken English & Communication, School of Research & Publications, Debating & Public Speaking Wing, Cultural, Mental Wellbeing & Creative Wing, and Foreign Affairs & Corporate Relations.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I verify or find a GSTU Career Club member?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Visitors can search current and past Executive Committee members, advisors, and club leaders by name, designation, department, or session using the Find Membership directory at https://gstucc.vercel.app/committee.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can companies or university clubs collaborate with GSTU Career Club?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Corporate recruiters, trainers, and university clubs can reach GSTU Career Club via email at careerclub@gstu.edu.bd, phone at 01776-523864, or through the Contact & Collaborate page at https://gstucc.vercel.app/contact.",
+          },
+        },
+      ],
     },
   ],
 };

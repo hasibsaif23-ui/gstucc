@@ -16,7 +16,14 @@ import { getLiveCmsData } from "@/lib/cms";
 export const metadata: Metadata = {
   title: "Collaborate & Contact",
   description:
-    "Collaborate with GSTU Career Club directly through Gmail or our official Facebook page.",
+    "Contact or collaborate with GSTU Career Club (GSTUCC) at Gopalganj Science and Technology University via Gmail (careerclub@gstu.edu.bd), phone (01776-523864), or our official Facebook page.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact & Collaborate | GSTU Career Club (GSTUCC)",
+    description:
+      "Reach GSTU Career Club for corporate partnerships, campus job fairs, seminars, and university club collaborations.",
+    url: "/contact",
+  },
 };
 
 export default async function ContactPage() {

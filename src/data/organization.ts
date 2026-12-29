@@ -155,7 +155,7 @@ export const CLUB_WINGS: WingInfo[] = [
     sourceLabel: "Public Speaking & Debate",
     status: "Active Wing",
     focus: "Parliamentary debate training, structured argumentation, stage confidence, and presentation contests.",
-    highlights: ["Parliamentary Debate Series (Dec 2026)", "Freshers’ Presentation Competition 2.0 & 3.0", "Mother Language Speech Contest"],
+    highlights: ["Parliamentary Debate Series (Dec 2026)", "Freshers’ Presentation Competition 2.0", "Mother Language Speech Contest"],
   },
   {
     code: "W.05",

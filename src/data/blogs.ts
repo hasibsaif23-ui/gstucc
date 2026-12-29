@@ -33,12 +33,12 @@ Never submit your first draft. Bring your CV to our upcoming Resume Building & 1
   {
     id: "blog-presentation-stage-confidence",
     slug: "from-first-year-nerves-to-stage-confidence",
-    title: "From First-Year Nerves to Stage Confidence: Lessons from Presentation Competition 3.0",
+    title: "From First-Year Nerves to Stage Confidence: Lessons from Presentation Competition 2.0",
     excerpt:
       "Practical slide design, storytelling structure, and rehearsal habits that helped first-year teams stand out before our adjudication panel.",
     content: `Stepping onto a seminar stage in your first year of university can feel intimidating—especially when presenting before faculty advisors, senior mentors, and a full hall of peers.
 
-Watching dozens of teams grow through Freshers' Presentation Competition 2.0 and 3.0 revealed that great presenters are rarely born fearless; they simply prepare differently:
+Watching dozens of teams grow through Freshers' Presentation Competition 2.0 revealed that great presenters are rarely born fearless; they simply prepare differently:
 
 • Open with a clear problem, not a wall of slides
 The strongest teams hook the room in the first 30 seconds by framing one relatable question before showing a single bullet point.

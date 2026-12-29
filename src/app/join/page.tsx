@@ -18,7 +18,14 @@ import { getLiveCmsData } from "@/lib/cms";
 export const metadata: Metadata = {
   title: "Join the Club",
   description:
-    "Apply to become a General Member of GSTU Career Club via our official Google Form or message us on Facebook.",
+    "Apply to become a General Member of GSTU Career Club (GSTUCC) at Gopalganj Science and Technology University via our official registration form or Facebook page.",
+  alternates: { canonical: "/join" },
+  openGraph: {
+    title: "Join GSTU Career Club (GSTUCC)",
+    description:
+      "Become a General Member of GSTU Career Club and unlock 6 specialized career wings, workshops, mentorship, and job fairs.",
+    url: "/join",
+  },
 };
 
 export default async function JoinClubPage() {
