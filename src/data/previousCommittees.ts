@@ -204,7 +204,14 @@ const EC_2021_22_ROWS: RawRosterRow[] = [
 ];
 
 const EC_2017_21_ROWS: RawRosterRow[] = [
-  ...FOUNDING_BODY.map((f): RawRosterRow => [f.name, f.title, "", "2017"]),
+  ...FOUNDING_BODY.map(
+    (f): RawRosterRow => [
+      f.name,
+      f.title,
+      "",
+      f.title === "Founding Adviser" ? "2017" : "2015-16",
+    ]
+  ),
   ["Naeem Hasan", "Human Resource Team (2020–21)"],
   ["Jarzis Ahammad", "Human Resource Team (2020–21)"],
   ["Nishat Ara Roshni", "Human Resource Team (2020–21)"],
